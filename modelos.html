@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de entrada · Guía Order Flow (Fabio Valentini)</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+
+<section class="page-hero">
+  <p class="crumbs reveal">Sección <b>3</b> de 7</p>
+  <h1>Los modelos de entrada, paso a paso</h1>
+  <p class="lead reveal">Cada modelo tiene: cuándo usarlo, los pasos con su clip o captura, un ejemplo resuelto de "cómo se hace" y trades reales del curso.</p>
+</section>
+<nav class="subnav" aria-label="En esta sección"><div class="wrap"><a href="#m1">1 · Reversión</a><a href="#m2">2 · Momentum</a><a href="#m3">3 · Absorción + agresión</a><a href="#m4">4 · Squeeze</a><a href="#m5">5 · Setup AAA</a><a href="#m6">6 · Filtro IB</a><a href="#m7">7 · Ejecución AAA</a><a href="#m8">8 · Fondeo 1:1</a><a href="#areas">Calificar un área</a><a href="#reglas">Reglas de lectura</a></div></nav>
+
+<main>
+<!-- ============ MODELO 1 ============ -->
+<section id="m1" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">01</span>
+    <div>
+      <p class="kicker">Modelo 1 · Pillar 1 · mercado en balance</p>
+      <h2>Reversión a la media en balance</h2>
+      <p class="sub">Funciona "muy bien cuando el mercado es estacionario". Se opera la absorción en un extremo del valor con los big trades y se busca la vuelta al centro (POC) o al otro extremo.</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <rect x="20" y="40" width="380" height="140" class="zone"/>
+      <line x1="20" y1="110" x2="400" y2="110" class="poc"/>
+      <text x="26" y="34" class="lbl">VAH</text><text x="26" y="198" class="lbl">VAL</text><text x="352" y="104" class="lbl">POC</text>
+      <path class="price" d="M30 100 L60 60 L90 120 L120 75 L150 150 L175 172 L200 160 L230 120 L260 100 L300 70"/>
+      <circle cx="175" cy="172" r="11" class="b pop" style="--d:1.2s"/>
+      <circle cx="160" cy="162" r="7" class="s pop" style="--d:1s"/>
+      <path class="arrow" d="M300 70 L360 52" />
+      <text x="180" y="200" class="lbl g">absorción en el VAL → POC → VAH</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>En balance, compradores y vendedores aceptan el precio dentro del valor. "En balance normalmente sostienen el piso y venden el techo" <a class="ts" data-v="1" data-t="6110">1:41:50</a>, así que la absorción en un extremo marca un muro que aguanta, con el POC como imán.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Buscar un 1:10 o un 1:20 en un día de balance. En las semanas laterales "cada ruptura vuelve adentro" y solo se consiguen 1:1 a 1:3 <a class="ts" data-v="1" data-t="3240">54:00</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · ejemplo resuelto</span>
+    <h4>Compra en el VAL de un día en balance (NQ)</h4>
+    <ol>
+      <li><b>Marca el valor de ayer.</b> Sesión cash anterior: VAH <span class="num">25.400</span>, POC <span class="num">25.350</span>, VAL <span class="num">25.300</span>. Hoy el precio abre en <span class="num">25.360</span>: está <b>dentro</b> del valor, así que el día es de balance y juegas a revertir.</li>
+      <li><b>Haz el profile framing.</b> Los últimos tres días cada VAL quedó más arriba: el valor se construye hacia arriba. Prefieres <b>comprar el piso</b> antes que vender el techo.</li>
+      <li><b>Espera en la zona.</b> El precio baja a 25.300. Entran ventas agresivas de 60 y 65 contratos que dejan mecha y no rompen; después aparece una compra de 70 y la vela cierra verde. La batalla la ganaron los compradores.</li>
+      <li><b>Entra y calcula.</b> Compra en <span class="num">25.305</span>, stop debajo de la zona en <span class="num">25.290</span> = 15 puntos = <span class="num">60 ticks</span>. Riesgo de 1.500 $ → 1.500 ÷ (60 × 5 $) = <span class="num">5 contratos</span>.</li>
+      <li><b>Objetivo.</b> Primero el POC: <span class="num">25.350</span> = 180 ticks = <span class="num">+4.500 $</span> (1:3). Como el framing es alcista, puedes dejar una parte hasta el VAH, 25.400.</li>
+      <li><b>Gestión.</b> Cuando el precio pasa el punto donde los vendedores quedaron absorbidos, mueve el stop a 25.305 (break-even). Si después pierdes un trade de 1R en un día lateral, paras.</li>
+    </ol>
+    <p class="res">Los precios son ilustrativos para practicar. La secuencia (valor → framing → batalla → entrada → POC) es la del video.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:c01" data-cap="Pillar 1 · 17:42 · Los modelos y el balance">
+        <span class="sn">Paso 1</span>
+        <h3>Confirma que el mercado está en balance</h3>
+        <p>La condición es que el precio esté <b>cerrado dentro de la sesión cash anterior</b>, entre su VAH y su VAL. Si es así, juegas a revertir a la media y no a seguir una tendencia.</p>
+        <a class="ts" data-v="1" data-t="1062">17:42</a>
+      </article>
+      <article class="step" data-media="v:c02" data-cap="Pillar 1 · 19:40 · Absorción arriba y abajo">
+        <span class="sn">Paso 2</span>
+        <h3>Elige el juego según el profile framing</h3>
+        <ul>
+          <li><b>Absorción en el piso (VAL)</b>: fade de la absorción para volver al <b>POC</b>.</li>
+          <li><b>Absorción en el techo (VAH)</b>: objetivo en el <b>VAL</b> y posible ruptura.</li>
+          <li>Si el profile framing va a tu favor, del piso puedes apuntar al <b>VAH</b> y hasta a la continuación. Si no, te conformas con el POC <a class="ts" data-v="1" data-t="1395">23:15</a>.</li>
+        </ul>
+        <a class="ts" data-v="1" data-t="1180">19:40</a>
+      </article>
+      <article class="step" data-media="v:c19" data-cap="Pillar 1 · 1:16:10 · Último punto de agresión y VAL del perfil fijo">
+        <span class="sn">Paso 3</span>
+        <h3>Ubícate en la curva</h3>
+        <p>Pregúntate si estás <b>alto o bajo en la curva</b>. En el VAL estás "bajo en la curva": el VAL suele ser un soporte fuerte y los compradores se van acumulando ahí. Marca también el <b>último punto de agresión</b>, el nivel que provocó la ruptura más importante.</p>
+        <p class="note">Un VAL es como una carretera: si la rompes por abajo vas al sur, si la rompes por arriba vas al norte <a class="ts" data-v="1" data-t="4860">1:21:00</a>.</p>
+        <a class="ts" data-v="1" data-t="4590">1:16:30</a>
+      </article>
+      <article class="step" data-media="v:c06" data-cap="Pillar 1 · 1:23:50 · La batalla en el VAL">
+        <span class="sn">Paso 4</span>
+        <h3>Espera a que alguien gane la batalla</h3>
+        <p>En la zona compradores y vendedores agresivos pelean (en el clip: 60 y 65 contratos). Es un <b>punto de decisión</b>. No entres a ciegas: espera una <b>victoria limpia</b>, por ejemplo vendedores absorbidos y una vela que cierra a favor.</p>
+        <a class="ts" data-v="1" data-t="5030">1:23:50</a>
+      </article>
+      <article class="step" data-media="i:p1_012530.jpg" data-cap="Pillar 1 · 1:25:30 · Entrada con stop ajustado (1:2,6)">
+        <span class="sn">Paso 5</span>
+        <h3>Entrada, stop y objetivo</h3>
+        <ul>
+          <li><b>Entrada:</b> dentro de la zona, cuando gana tu lado.</li>
+          <li><b>Stop:</b> justo detrás de la zona o de la agresión (stop ajustado).</li>
+          <li><b>Objetivo:</b> el POC (≈1:2 a 1:2,6) o el value area contrario.</li>
+        </ul>
+        <p class="note">Toca o pasa el mouse por los puntos numerados de la captura para ver qué es cada cosa.</p>
+      </article>
+      <article class="step" data-media="v:c20" data-cap="Pillar 1 · 1:41:20 · En balance hay que ser rápido">
+        <span class="sn">Paso 6</span>
+        <h3>En balance, muchos R chicos y rápidos</h3>
+        <p>"Si te posicionas bien y eres rápido, puedes cerrar el día en 3, 4 o 5R, a veces 7 u 8R, sin mucho esfuerzo." No hace falta agarrar el gran movimiento: suma 1:2, 1:2,5 o 1:3 <b>arriesgando solo la ganancia</b>.</p>
+        <ul>
+          <li>Te cubres detrás de la zona "baja en la curva", donde ya hubo un rechazo fuerte.</li>
+          <li>Si pierdes ese trade de 1R, paras el día: el mercado no está dando explosión.</li>
+        </ul>
+        <a class="ts" data-v="1" data-t="6080">1:41:20</a>
+      </article>
+      <article class="step" data-media="v:c07" data-cap="Pillar 1 · 2:11:40 · Dónde va el break-even">
+        <span class="sn">Paso 7</span>
+        <h3>Break-even en el nivel lógico</h3>
+        <p>El break-even o riesgo cero no va en un número cualquiera: va <b>donde los compradores fueron completamente absorbidos</b>, porque ahí es donde podrían volver a entrar los vendedores.</p>
+        <a class="ts" data-v="1" data-t="7900">2:11:40</a>
+      </article>
+      <article class="step" data-media="i:p1_021200.jpg" data-cap="Pillar 1 · 2:12:00 · Sesión de consolidación cerrada en verde">
+        <span class="sn">Paso 8</span>
+        <h3>Recicla la ganancia y sabe cuándo parar</h3>
+        <p>Después de un buen trade, el siguiente <b>arriesga solo parte de la ganancia (1R)</b>. En un día ultra lateral se pone un límite (por ejemplo, dos ejecuciones más) y se protege lo ganado. "Si puedes cerrar aunque sea 1R en los días más aburridos, serás un monstruo en los días de tendencia" <a class="ts" data-v="1" data-t="8040">2:14:00</a>.</p>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+  <div class="examples wrap">
+    <h3 class="ex-title reveal">Ejemplos reales del modelo 1</h3>
+    <div class="ex-grid">
+      <article class="ex reveal">
+        <img src="media/c19_poster.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag g">Largo · VAL</span><h4>VAL del perfil fijo con vendedores absorbidos</h4>
+        <dl><dt>Contexto</dt><dd>Precio en el value area low del perfil fijo</dd><dt>Gatillo</dt><dd>Vendedores absorbidos dos veces y compradores en dos puntos</dd><dt>Resultado</dt><dd>1:2,5 hasta el techo del rango</dd></dl>
+        <a class="ts" data-v="1" data-t="4570">1:16:10</a></div>
+      </article>
+      <article class="ex reveal">
+        <img src="media/p1_012530.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag g">Largo · batalla en el VAL</span><h4>60 contra 65 contratos, bajo en la curva</h4>
+        <dl><dt>Stop</dt><dd>67 ticks (−1.500 $ en la herramienta)</dd><dt>R:R</dt><dd>2,60</dd><dt>Gestión</dt><dd>A riesgo cero en menos de una vela. El día va en +5,5R</dd></dl>
+        <a class="ts" data-v="1" data-t="5030">1:23:50</a></div>
+      </article>
+      <article class="ex reveal">
+        <img src="media/c07_poster.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag r">Lo que no salió</span><h4>Primer stop del día y cierre en 4,5R</h4>
+        <dl><dt>Qué pasó</dt><dd>La absorción del área falló y salió el stop <a class="ts" data-v="1" data-t="6780">1:53:00</a></dd><dt>Después</dt><dd>Varios break-even y una salida en 1R</dd><dt>Cierre</dt><dd>+4,5R en un día de consolidación</dd></dl>
+        <a class="ts" data-v="1" data-t="9240">2:34:00</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO 2 ============ -->
+<section id="m2" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">02</span>
+    <div>
+      <p class="kicker">Modelo 2 · Pillar 1 y Pillar 2 · ruptura</p>
+      <h2>Momentum: ruptura de balance con speed of tape</h2>
+      <p class="sub">El balance se rompe y viene la explosión. La mejora que hizo, después de "más de 50 horas" de investigación, fue sumar a los big trades la <b>velocidad</b> con que entran las órdenes (speed of tape). Así filtra las rupturas falsas de un mercado lateral.</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <rect x="20" y="70" width="230" height="70" class="zone"/>
+      <path class="price" d="M25 110 L50 80 L75 130 L100 85 L125 130 L150 80 L175 128 L200 90 L225 125 L250 72 L290 40 L330 30 L400 8"/>
+      <g class="bars"><rect x="40" y="200" width="10" height="8"/><rect x="70" y="196" width="10" height="12"/><rect x="100" y="202" width="10" height="6"/><rect x="130" y="198" width="10" height="10"/><rect x="160" y="200" width="10" height="8"/><rect x="190" y="197" width="10" height="11"/><rect x="220" y="199" width="10" height="9"/><rect class="hot" x="250" y="160" width="10" height="48"/><rect class="hot" x="270" y="150" width="10" height="58"/><rect class="hot" x="290" y="170" width="10" height="38"/></g>
+      <circle cx="250" cy="72" r="12" class="b pop" style="--d:1.3s"/>
+      <text x="26" y="64" class="lbl">balance (perfil de sesión o fijo)</text>
+      <text x="290" y="150" class="lbl g">speed of tape</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>Cuando se rompe un nivel importante con participación, "todos esos vendedores tienen que cerrar" y empujan el precio rápido hasta la siguiente estación <a class="ts" data-v="1" data-t="3910">1:05:10</a>. La velocidad confirma que los grandes están detrás.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Comprar cualquier ruptura de un rango lateral. Sin speed of tape y sin big trades, la ruptura vuelve adentro y se lleva tu stop <a class="ts" data-v="1" data-t="3450">57:30</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · ejemplo resuelto</span>
+    <h4>Ruptura de un balance con velocidad (NQ)</h4>
+    <ol>
+      <li><b>Encuentra el balance.</b> Durante una hora el precio va y viene entre <span class="num">25.200</span> y <span class="num">25.260</span>. Traza un perfil fijo de A a B: VAH <span class="num">25.250</span>.</li>
+      <li><b>No hagas nada mientras no haya velocidad.</b> Las barras del speed of tape están bajas y las burbujas son chicas: cualquier ruptura ahí es un stop.</li>
+      <li><b>Detecta el gatillo.</b> Aparece una compra de <span class="num">124 contratos</span> en 25.255, la barra del speed of tape sale verde intensa y la vela cierra arriba del VAH. Hay aceptación afuera del balance.</li>
+      <li><b>Entra con stop lógico.</b> Orden limit en la mitad de la vela de control, <span class="num">25.258</span>. Stop debajo de esa vela, <span class="num">25.245</span> = 13 puntos = <span class="num">52 ticks</span>. Con 1.500 $ de riesgo: 1.500 ÷ (52 × 5) = 5,77 → <span class="num">5 contratos</span> (siempre redondea hacia abajo).</li>
+      <li><b>Objetivo en la siguiente estación.</b> El próximo nivel importante es el POC de ayer, <span class="num">25.300</span> = 168 ticks → <b>1:3,2</b>.</li>
+      <li><b>Gestión.</b> Cuando otra vela con velocidad limpia el máximo del rango, pasas a riesgo cero. Si vuelve adentro del balance sin velocidad, el análisis se invalidó.</li>
+    </ol>
+    <p class="res">Números ilustrativos. Lo esencial: <b>tamaño (big trades) + velocidad (speed of tape) + aceptación</b> afuera del balance, todo en la misma vela o zona.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:c04" data-cap="Pillar 1 · 50:05 · El modelo de momentum">
+        <span class="sn">Paso 1</span>
+        <h3>Identifica el balance</h3>
+        <p>Puede ser el <b>perfil de la sesión cash</b> (una o dos oportunidades al día) o, cuando tengas más nivel, un <b>perfil fijo</b> trazado de un punto A a un punto B sobre un swing.</p>
+        <a class="ts" data-v="1" data-t="3005">50:05</a>
+      </article>
+      <article class="step" data-media="i:p1_005200.jpg" data-cap="Pillar 1 · 52:00 · Perfil de sesión (SP) contra perfil fijo (FP)">
+        <span class="sn">Paso 2</span>
+        <h3>Usa el perfil fijo para tener más oportunidades</h3>
+        <p>Con el perfil fijo sobre cada swing (impulso → consolidación) dejas de depender de una o dos oportunidades por día y puedes tener <b>5 o 10</b>. Cuando el precio sale de esa distribución y la acepta afuera, suele venir un <b>movimiento impulsivo</b>.</p>
+        <a class="ts" data-v="1" data-t="3120">52:00</a>
+      </article>
+      <article class="step" data-media="v:c05" data-cap="Pillar 1 · 55:00 · El “truco”: speed of tape">
+        <span class="sn">Paso 3</span>
+        <h3>Confirma con big trades + speed of tape</h3>
+        <p>Necesitas un <b>clúster de agresión grande</b> en el nivel horizontal (big trades con filtro de 60 contratos) y, a la vez, un <b>clúster de velocidad</b> de órdenes en la misma dirección.</p>
+        <p class="note">Leerlo es fácil: mira solo las barras <b class="g">verde intenso</b> (para largos) o <b class="p">morado intenso</b> (para cortos) del speed of tape e ignora el resto. Úsalo como un histograma <a class="ts" data-v="1" data-t="3420">57:00</a>.</p>
+        <a class="ts" data-v="1" data-t="3300">55:00</a>
+      </article>
+      <article class="step" data-media="v:c16" data-cap="Pillar 1 · 57:00 · Sin speed of tape no hay movimiento">
+        <span class="sn">Paso 4</span>
+        <h3>Si no hay velocidad, no hay trade</h3>
+        <p>Un pico de agresión compradora en el speed of tape "te dice que la subasta terminó: espera una explosión al alza". Al revés, "miren qué baja es la actividad: si intentan tomar esta ruptura, van a tener muchas pérdidas".</p>
+        <p>El speed of tape <b>te deja fuera de los momentos inútiles</b>: solo entras en movimientos que tienen velocidad detrás.</p>
+        <a class="ts" data-v="1" data-t="3420">57:00</a>
+      </article>
+      <article class="step" data-media="i:p1_005700.jpg" data-cap="Pillar 1 · 57:00 · Cómo leer la captura">
+        <span class="sn">Paso 4 · en la captura</span>
+        <h3>Léelo en el gráfico</h3>
+        <ol class="mini">
+          <li>La <b>zona de agresión</b> donde empezó el movimiento queda marcada y el precio la respeta.</li>
+          <li>El <b>pico verde</b> del speed of tape coincide con la ruptura.</li>
+          <li>A la izquierda, la actividad es casi nula: una ruptura ahí era un stop asegurado.</li>
+        </ol>
+        <p class="note">Toca los puntos numerados de la captura para ver cada explicación.</p>
+      </article>
+      <article class="step" data-media="v:c17" data-cap="Pillar 1 · 1:00:40 · 124 contratos defendiendo el nivel">
+        <span class="sn">Paso 5</span>
+        <h3>Lee la pelea por el nivel</h3>
+        <p>El speed of tape estaba en manos de los vendedores y los compradores habían dejado de defender. De golpe entran <b>124 contratos horizontales</b> en una sola orden, más de 100 M de nocional, a defender el nivel.</p>
+        <p>"Estos son los que pueden comprarnos con un solo trade": a ellos miramos para tener ventaja. Con eso quedan definidos el piso y el techo del rango, y la subasta empieza.</p>
+        <a class="ts" data-v="1" data-t="3640">1:00:40</a>
+      </article>
+      <article class="step" data-media="i:p1_010100.jpg" data-cap="Pillar 1 · 1:01:00 · La orden de 124 contratos">
+        <span class="sn">Paso 5 · en la captura</span>
+        <h3>Burbuja grande + barra de velocidad</h3>
+        <p>La burbuja de <b>124</b> y la barra verde del speed of tape están en <b>la misma vela</b>. Eso es tamaño y velocidad a la vez: la confirmación que busca el modelo.</p>
+      </article>
+      <article class="step" data-media="v:c18" data-cap="Pillar 1 · 1:08:50 · Ruptura del máximo de la sesión cash">
+        <span class="sn">Paso 6</span>
+        <h3>La línea de no retorno y el squeeze</h3>
+        <p>Cuando se rompe un nivel importante con participación, los cortos tienen que cerrar y empujan el precio rápido hasta la <b>siguiente estación</b> (el próximo nivel). Desde la mitad de la vela de control ya tenías un 1:3. Con eso alcanza para el día.</p>
+        <p class="note">Setup secundario: con la ganancia del primer trade se puede buscar un 1:12 con break-even, pero <b>solo si rompe el máximo</b> <a class="ts" data-v="1" data-t="4260">1:11:00</a>.</p>
+        <a class="ts" data-v="1" data-t="3900">1:05:00</a>
+      </article>
+      <article class="step" data-media="i:p1_010900.jpg" data-cap="Pillar 1 · 1:09:00 · La ruptura en la captura">
+        <span class="sn">Paso 6 · en la captura</span>
+        <h3>Nivel blanco = punto de no retorno</h3>
+        <p>La línea blanca es el máximo de la sesión cash. Las dos zonas marcadas son los <b>dos puntos de batalla</b> donde se recarga. Si se rompen, la ganancia del primer trade financia el siguiente, con objetivo mucho más arriba <a class="ts" data-v="1" data-t="4200">1:10:00</a>. La barra verde alta del speed of tape es la vela de control que inició todo.</p>
+      </article>
+      <article class="step" data-media="v:c12" data-cap="Pillar 2 · 1:03:25 · Salida de la compresión">
+        <span class="sn">Paso 7</span>
+        <h3>El patrón de salida de compresión</h3>
+        <p>Compradores atascados arriba, vendedores atascados abajo y <b>resultado de los compradores confirmado</b>: sale una sola vela muy agresiva. Después el precio vuelve a <b>testear</b> y cierra la ineficiencia con absorción. Ese es tu punto de entrada.</p>
+        <p class="note">En el rango, Fabio espera y coloca ("stacking") una orden para capitalizar la explosión, pero solo con un punto de control claro: big trades arriba, o ruptura limpia y test <a class="ts" data-v="2" data-t="3660">1:01:00</a>.</p>
+        <a class="ts" data-v="2" data-t="3805">1:03:25</a>
+      </article>
+      <article class="step" data-media="v:c27" data-cap="Pillar 2 · 1:49:58 · La regla del micro gap">
+        <span class="sn">Paso 8</span>
+        <h3>Mira la vela que sigue al gap</h3>
+        <p>Cuando hay tanta presión que se abre un <b>micro gap</b> entre dos velas, lo importante es <b>la vela siguiente</b>:</p>
+        <ul>
+          <li>Si <b>rebalancea el gap y rechaza</b> (cierra a favor), viene un movimiento violento: es una vela catalizadora.</li>
+          <li>Si <b>se come el gap</b> hasta el inicio del movimiento, el impulso quedó absorbido.</li>
+        </ul>
+        <a class="ts" data-v="2" data-t="6598">1:49:58</a>
+      </article>
+      <article class="step" data-media="v:c28" data-cap="Pillar 2 · 1:05:00 · Riesgo cero en un minuto">
+        <span class="sn">Paso 9</span>
+        <h3>Riesgo cero en cuanto limpia el nivel</h3>
+        <p>Si entraste con precisión y el precio <b>limpia el nivel</b> (por ejemplo, rompe el techo), pasa a riesgo cero: si después rompe a la baja, el análisis quedó invalidado. "Es mejor tomar tres o cuatro break-even que perder dinero."</p>
+        <a class="ts" data-v="2" data-t="3900">1:05:00</a>
+      </article>
+      <article class="step" data-media="i:p2_010530.jpg" data-cap="Pillar 2 · 1:05:30 · La entrada en la captura">
+        <span class="sn">Paso 9 · en la captura</span>
+        <h3>Entrada en la zona, stop detrás</h3>
+        <p>El <b>255</b> es la agresión compradora que originó el movimiento. La compra entra en la zona donde los vendedores (burbuja morada) quedaron absorbidos, con el stop debajo de esa zona.</p>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+  <div class="examples wrap">
+    <h3 class="ex-title reveal">Ejemplos reales del modelo 2</h3>
+    <div class="ex-grid">
+      <article class="ex reveal">
+        <img src="media/p1_010100.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag g">Largo · ruptura de la cash</span><h4>124 contratos defienden y el precio rompe el máximo</h4>
+        <dl><dt>Gatillo</dt><dd>Orden de 124 contratos con speed of tape, y el nivel se acepta</dd><dt>Resultado</dt><dd>1:3 desde la mitad de la vela de control</dd><dt>Extra</dt><dd>Setup secundario de 1:12 con break-even, solo si rompe el máximo</dd></dl>
+        <a class="ts" data-v="1" data-t="3640">1:00:40</a></div>
+      </article>
+      <article class="ex reveal">
+        <img src="media/c12_poster.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag g">Largo · salida de compresión</span><h4>Atascados arriba y abajo, una vela y el test</h4>
+        <dl><dt>Gatillo</dt><dd>Compradores atascados arriba, vendedores abajo y resultado comprador</dd><dt>Entrada</dt><dd>En el test que cierra la ineficiencia con absorción</dd><dt>Gestión</dt><dd>Riesgo cero en un minuto</dd></dl>
+        <a class="ts" data-v="2" data-t="3805">1:03:25</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO 3 ============ -->
+<section id="m3" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">03</span>
+    <div>
+      <p class="kicker">Modelo 3 · Pillar 2 · "el trade que más dinero me dio en 2025"</p>
+      <h2>Absorción + agresión + re-test</h2>
+      <p class="sub">Son tres datos de order flow que apuntan en la misma dirección: absorción en el extremo, agresión contraria con resultado y re-test con nueva absorción. Es el mismo modelo de su sesión de 50.000 $ en YouTube.</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <line x1="20" y1="50" x2="400" y2="50" class="lvl"/>
+      <path class="price" d="M20 180 L60 120 L90 140 L130 62 L150 90 L175 56 L200 70 L225 140 L250 120 L280 160 L300 120 L325 60 L345 90 L380 190"/>
+      <circle cx="130" cy="60" r="10" class="b pop" style="--d:.9s"/>
+      <circle cx="175" cy="54" r="12" class="b pop" style="--d:1.1s"/>
+      <circle cx="215" cy="120" r="13" class="s pop" style="--d:1.4s"/>
+      <circle cx="325" cy="58" r="11" class="b pop" style="--d:1.8s"/>
+      <text x="100" y="40" class="lbl">1 · absorción (subasta fallida)</text>
+      <text x="228" y="110" class="lbl p">2 · agresión con resultado</text>
+      <text x="300" y="40" class="lbl">3 · re-test</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>Son <b>tres datos de order flow en la misma dirección</b>: compradores absorbidos, agresión vendedora con resultado y compradores absorbidos otra vez en el re-test. El stop va justo detrás del muro que ya probó que aguanta.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Entrar en la primera absorción sin esperar la agresión con resultado, o shortear en contra del sesgo "mientras la subasta sigue abierta" <a class="ts" data-v="2" data-t="6960">1:56:00</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · ejemplo resuelto</span>
+    <h4>Corto en la subasta fallida (NQ)</h4>
+    <ol>
+      <li><b>Ubicación.</b> El precio sube por encima del VAH (<span class="num">25.680</span>) hasta <span class="num">25.700</span>.</li>
+      <li><b>Dato 1, absorción.</b> Entran compras de 90 y 120 contratos y el precio no avanza: dejan mechas arriba. Marca la zona <span class="num">25.695–25.700</span>: subasta fallida.</li>
+      <li><b>Dato 2, agresión con resultado.</b> Una venta de 165 contratos baja el precio y la vela cierra en 25.680. Los vendedores bloquearon el movimiento (lock-in).</li>
+      <li><b>Dato 3, re-test.</b> El precio vuelve a 25.695. Los compradores meten unos 1.400 contratos en total y no rompen. Los tres datos apuntan abajo.</li>
+      <li><b>Entra y calcula.</b> Venta en <span class="num">25.690</span>, stop arriba de la zona en <span class="num">25.701</span> = 11 puntos = <span class="num">44 ticks</span>. Riesgo 1.500 $ → 1.500 ÷ (44 × 5) = 6,8 → <span class="num">6 contratos</span>.</li>
+      <li><b>Objetivos.</b> Parcial en la última agresión vendedora (<span class="num">25.650</span>). Final en el origen del movimiento o en el VAL (<span class="num">25.640</span>) = 200 ticks → <b>1:4,5</b>.</li>
+    </ol>
+    <p class="res">Números ilustrativos. El caso real del video está abajo, en "Ejemplo real": 165 contratos, stop de 42 ticks y R:R 4,88.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:c09" data-cap="Pillar 2 · 19:20 · Explicación del patrón">
+        <span class="sn">Paso 1</span>
+        <h3>Absorción en el extremo = subasta fallida</h3>
+        <p>Muchos compradores agresivos empujan y <b>no logran romper el techo</b>: quedan absorbidos por órdenes pasivas. Esa zona pasa a ser una <b>subasta fallida</b> (failed auction).</p>
+        <a class="ts" data-v="2" data-t="1160">19:20</a>
+      </article>
+      <article class="step" data-media="i:p2_002030.jpg" data-cap="Pillar 2 · 20:30 · El dibujo del patrón">
+        <span class="sn">Paso 2</span>
+        <h3>Agresión contraria con resultado (lock-in)</h3>
+        <p>La primera confirmación de que la absorción funcionó es que <b>aparecen vendedores agresivos y el precio se mueve</b>. Es decir, su esfuerzo tiene resultado. Con eso ya podrías tomar un corto.</p>
+        <a class="ts" data-v="2" data-t="1195">19:55</a>
+      </article>
+      <article class="step" data-media="v:c10" data-cap="Pillar 2 · 20:50 · Ejemplo real de ese día">
+        <span class="sn">Paso 3</span>
+        <h3>Re-test: compradores absorbidos otra vez</h3>
+        <p>El mejor trade es el <b>test del nivel</b> con la confirmación de que los compradores vuelven a ser absorbidos. En el ejemplo, después de la venta agresiva de <b>165 contratos</b>, el mercado intenta romper con unos 1.400 a 2.000 contratos en total y <b>falla siempre</b>.</p>
+        <a class="ts" data-v="2" data-t="1250">20:50</a>
+      </article>
+      <article class="step" data-media="i:p2_002130.jpg" data-cap="Pillar 2 · 21:30 · Corto con stop arriba de la zona">
+        <span class="sn">Paso 4</span>
+        <h3>Entrada, stop y objetivo</h3>
+        <ul>
+          <li><b>Entrada:</b> en el re-test, cuando la agresión colapsa.</li>
+          <li><b>Stop:</b> "súper pequeño", justo por encima de la zona.</li>
+          <li><b>Objetivo:</b> alrededor de <b>1:4,5</b>.</li>
+        </ul>
+        <p>En la captura, la herramienta de riesgo muestra un stop de 42 ticks (−1.499 $) y un objetivo de 205 ticks (+7.318 $): <b>R:R 4,88</b>. Toca los puntos para ver cada parte.</p>
+        <a class="ts" data-v="2" data-t="1280">21:20</a>
+      </article>
+      <article class="step" data-media="v:c21" data-cap="Pillar 2 · 23:00 · Los objetivos: última agresión y origen">
+        <span class="sn">Paso 5</span>
+        <h3>Dónde buscar los objetivos</h3>
+        <ol>
+          <li>El <b>último punto de agresión</b> de los vendedores, donde pueden intentar recargar. Ahí se ve si la batalla se rompe o no.</li>
+          <li>El <b>primer punto de agresión</b>, que es el <b>origen del movimiento</b>: desde ahí los compradores quedaron absorbidos y los vendedores tomaron el control.</li>
+        </ol>
+        <p class="note">Cómo marcar bien un nivel: fíjate en <b>la primera vez</b> que el mercado llega y en cómo rechaza. Eso muestra si hay órdenes en reposo <a class="ts" data-v="2" data-t="1560">26:00</a>.</p>
+        <a class="ts" data-v="2" data-t="1380">23:00</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+  <div class="examples wrap">
+    <h3 class="ex-title reveal">Ejemplo real del modelo 3</h3>
+    <div class="ex-grid">
+      <article class="ex reveal wide">
+        <img src="media/p2_002130.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag p">Corto · subasta fallida</span><h4>165 contratos vendedores y 1.400–2.000 compradores que nunca rompen</h4>
+        <dl><dt>Absorción</dt><dd>Compradores agresivos atascados en el techo</dd><dt>Lock-in</dt><dd>Venta agresiva de 165 contratos con resultado</dd><dt>Re-test</dt><dd>De 1.400 a 2.000 contratos de compra en total que fallan</dd><dt>Plan</dt><dd>Stop de 42 ticks (−1.499 $) y objetivo de 205 ticks (+7.318 $), R:R 4,88</dd><dt>Dato</dt><dd>Es el mismo modelo que su sesión de 50.000 $ del 2 de diciembre en YouTube</dd></dl>
+        <a class="ts" data-v="2" data-t="1250">20:50</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO 4 ============ -->
+<section id="m4" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">04</span>
+    <div>
+      <p class="kicker">Modelo 4 · Pillar 2</p>
+      <h2>Squeeze</h2>
+      <p class="sub">Un squeeze es una <b>aceleración repentina</b>: de un nivel salta casi directo al siguiente con una sola vela, porque muchos tienen que cerrar posiciones <a class="ts" data-v="2" data-t="2580">43:00</a>.</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <line x1="20" y1="120" x2="400" y2="120" class="lvl"/>
+      <path class="price" d="M20 170 L60 128 L85 160 L115 124 L140 165 L170 126 L195 150 L215 118 L230 100 L250 40 L300 25 L400 10"/>
+      <circle cx="85" cy="160" r="9" class="s pop" style="--d:.8s"/>
+      <circle cx="140" cy="165" r="10" class="s pop" style="--d:1s"/>
+      <circle cx="195" cy="150" r="9" class="s pop" style="--d:1.2s"/>
+      <circle cx="230" cy="100" r="12" class="b pop" style="--d:1.5s"/>
+      <text x="26" y="112" class="lbl">nivel atacado 3-4 veces</text>
+      <text x="60" y="200" class="lbl p">vendedores absorbidos</text>
+      <text x="260" y="70" class="lbl g">squeeze ↑</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>Cada toque consume órdenes del muro. Cuando cede, los que estaban del otro lado tienen que cerrar todos juntos, y eso produce la aceleración. Un nivel sostenido por ~25 M de nocional, si se rompe, "dispara fuerte" <a class="ts" data-v="2" data-t="2550">42:30</a>.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Seguir apostando en contra después de 3 o 4 toques fallidos ("solo quieres tener razón"), o querer el súper francotirador de 1:10 en vez del 1:4 o 1:5 que da el mercado.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · con los números reales del video</span>
+    <h4>El squeeze del 22 de enero, cuenta por cuenta</h4>
+    <ol>
+      <li><b>Nivel atacado.</b> Los vendedores atacan la zona 3 o 4 veces: <span class="num">97 contratos absorbidos</span> y otros <span class="num">75</span> sin resultado. El muro comprador aguanta.</li>
+      <li><b>Gatillo.</b> Aparece la compra más fuerte del tramo, <span class="num">255 contratos</span>, y la vela cierra verde arriba del clúster.</li>
+      <li><b>Stop corto.</b> El stop va justo debajo del área: <span class="num">11 ticks</span>. Con 1.500 $ de riesgo: 1.500 ÷ (11 × 5 $) = <span class="num">27,27 contratos</span>. Es lo que muestra la caja de riesgo del video.</li>
+      <li><b>Objetivo.</b> El siguiente nivel, a <span class="num">54 ticks</span>: 54 × 5 $ × 27,27 = <span class="num">+7.363 $</span> → <b>1:4,9</b>.</li>
+      <li><b>Regla de oro.</b> Toma el 1:4 o 1:5 que da el mercado. Si quieres un 1:10, la probabilidad baja mucho.</li>
+    </ol>
+    <p class="res">Fíjate en el tamaño: con un stop tan corto, el mismo riesgo de 1.500 $ permite 27 contratos. Por eso marcar el nivel con precisión vale tanto como elegir el setup.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:c22" data-cap="Pillar 2 · 29:55 · El cuarto toque">
+        <span class="sn">Paso 1</span>
+        <h3>Cada ataque debilita el nivel</h3>
+        <p>"Cada vez que atacas el nivel, el nivel se vuelve más débil, porque se van llenando otras órdenes." Cuenta los toques. Al tercero o cuarto, la defensa empieza a fallar.</p>
+        <p>Mira además el contexto: si el valor de la sesión dice que vamos arriba, apuesta a que el nivel ceda hacia ese lado.</p>
+        <a class="ts" data-v="2" data-t="1795">29:55</a>
+      </article>
+      <article class="step" data-media="i:p2_003200.jpg" data-cap="Pillar 2 · 32:00 · El clúster que se rompe">
+        <span class="sn">Paso 1 · en la captura</span>
+        <h3>Los bloques de decisión</h3>
+        <p>Las cajas marcan dónde el mercado tomó una decisión. Las burbujas moradas son vendedores que entraron y no movieron el precio. Las verdes, arriba, son compradores con resultado.</p>
+      </article>
+      <article class="step" data-media="v:c11" data-cap="Pillar 2 · 31:00 · El patrón de squeeze">
+        <span class="sn">Paso 2</span>
+        <h3>Vendedores absorbidos + compradores premiados</h3>
+        <p>Los vendedores agresivos quedan <b>absorbidos</b>, los compradores tienen <b>resultado</b> (la vela cierra alcista) y se <b>rompe el nivel</b> con un clúster grande. "Este es el patrón que suelo tomar: el squeeze."</p>
+        <a class="ts" data-v="2" data-t="1860">31:00</a>
+      </article>
+      <article class="step" data-media="v:c23" data-cap="Pillar 2 · 32:15 · El test y el tercer toque">
+        <span class="sn">Paso 3</span>
+        <h3>El test: ¿la agresión tiene resultado?</h3>
+        <p>En el nivel de test hubo <b>97 vendedores absorbidos</b> y otros <b>75 contratos</b> vendedores <b>sin resultado</b>. Esa es la confirmación: los vendedores no pueden con el muro.</p>
+        <a class="ts" data-v="2" data-t="1935">32:15</a>
+      </article>
+      <article class="step" data-media="i:p2_003330.jpg" data-cap="Pillar 2 · 33:30 · 1:3,9 y 1:5 al tercer toque">
+        <span class="sn">Paso 4</span>
+        <h3>Stop debajo del área, objetivo en el siguiente nivel</h3>
+        <p>Con el stop cubierto por debajo de la zona, en el ejemplo sale un <b>1:3,9</b> y, al tercer toque, un <b>1:5</b>. En la herramienta: stop de 11 ticks (−1.500 $) y objetivo de +7.363 $. Aunque entres un poco tarde, el recorrido sigue siendo bueno.</p>
+        <p class="note">El <b>255</b> es la agresión compradora más fuerte de todo el tramo. Si quieres hacerlo "estúpidamente simple", toma el nivel horizontal con el número más grande <a class="ts" data-v="2" data-t="2100">35:00</a>.</p>
+        <a class="ts" data-v="2" data-t="1950">32:30</a>
+      </article>
+      <article class="step" data-media="v:c24" data-cap="Pillar 2 · 35:50 · Flexibilidad y home run">
+        <span class="sn">Paso 5</span>
+        <h3>No seas codicioso ni terco</h3>
+        <ul>
+          <li>"Mientras más codicioso eres con el objetivo, menos probable es que se alcance" <a class="ts" data-v="2" data-t="2010">33:30</a>.</li>
+          <li>Si el mercado te contradice tres veces y sigues shorteando, "solo quieres tener razón" <a class="ts" data-v="2" data-t="2160">36:00</a>.</li>
+          <li>Si buscas el <b>home run</b> (riesgo/beneficio enorme), cuenta con un win rate de ~30-35 %. Vas a ver más rojo.</li>
+        </ul>
+        <a class="ts" data-v="2" data-t="2150">35:50</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+  <div class="examples wrap">
+    <h3 class="ex-title reveal">Ejemplo real del modelo 4</h3>
+    <div class="ex-grid">
+      <article class="ex reveal wide">
+        <img src="media/p2_003330.jpg" alt="" loading="lazy">
+        <div class="ex-body"><span class="ex-tag g">Largo · squeeze</span><h4>97 vendedores absorbidos y 75 contratos sin resultado</h4>
+        <dl><dt>Nivel</dt><dd>Clúster donde el mercado ya decidió, atacado varias veces</dd><dt>Gatillo</dt><dd>Vendedores absorbidos y compradores premiados con la vela cerrando alcista</dd><dt>Plan</dt><dd>Stop debajo del área (11 ticks, −1.500 $). Objetivo de 1:3,9, y de 1:5 al tercer toque</dd><dt>Lección</dt><dd>"No siempre necesitas hacer 1:3 o 1:4"; si eres codicioso, baja la probabilidad</dd></dl>
+        <a class="ts" data-v="2" data-t="1935">32:15</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELO 5 (Pillar 3) ============ -->
+<section id="m5" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">05</span>
+    <div>
+      <p class="kicker">Modelo 5 · Pillar 3 · día direccional</p>
+      <h2>El setup AAA: clúster de delta y golpe al muro</h2>
+      <p class="sub">Su setup de máxima calidad en un día con dirección clara: el nivel sale de las <b>órdenes ejecutadas</b> (el clúster de delta del perfil del swing), y la entrada llega cuando el precio vuelve ahí y los vendedores quedan absorbidos: el "punch to the wall".</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <g class="bars"><rect x="20" y="60" width="40" height="8"/><rect x="20" y="74" width="60" height="8"/><rect class="hot" x="20" y="120" width="110" height="10"/><rect class="hot" x="20" y="136" width="90" height="10"/><rect x="20" y="152" width="50" height="8"/></g>
+      <path class="price" d="M150 190 L175 150 L190 128 L215 60 L240 40 L265 70 L285 125 L300 134 L320 100 L350 50 L400 20"/>
+      <rect x="140" y="118" width="200" height="30" class="zone"/>
+      <circle cx="295" cy="132" r="12" class="s pop" style="--d:1.4s"/>
+      <circle cx="190" cy="128" r="12" class="b pop" style="--d:1s"/>
+      <text x="22" y="52" class="lbl">perfil del swing A→B</text>
+      <text x="150" y="172" class="lbl p">golpe al muro</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>Tiene cuatro datos a favor a la vez: <b>dirección</b> del día, un <b>nivel objetivo</b> sacado de órdenes ejecutadas (el pico de delta), <b>absorción</b> de los vendedores cuando vuelven, y el <b>muro de liquidez pasiva</b> que lo sostiene. "Es muy difícil perder dinero con este setup."</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Confundir cualquier rechazo con una subasta fallida. Si es el <b>primer toque</b> y queda absorbido, es absorción, no subasta fallida. Subasta fallida es cuando intentan romper un máximo o mínimo y fallan <a class="ts" data-v="p3" data-t="1160">19:20</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · ejemplo resuelto</span>
+    <h4>AAA largo en un día alcista (NQ)</h4>
+    <ol>
+      <li><b>Dirección.</b> El profile framing es largo y la apertura sale con fuerza hacia arriba: es un día direccional. Solo buscas largos.</li>
+      <li><b>Perfil del swing.</b> Traza un perfil fijo desde el inicio del impulso (A) hasta el máximo (B). Mira la columna de <b>delta</b>: los dos picos de delta positivo más grandes están en <span class="num">26.040–26.050</span>. Esa es tu zona de demanda, no un nivel inventado.</li>
+      <li><b>Espera el regreso.</b> El precio corrige hasta 26.050. Los vendedores agresivos meten mucho volumen (burbujas moradas) y <b>no logran bajar</b>: mucho esfuerzo, ningún resultado.</li>
+      <li><b>Entrada.</b> Agresivo: limit en el primer test, <span class="num">26.050</span>. Conservador: espera que los compradores rompan el origen del movimiento vendedor y entra en la aceptación.</li>
+      <li><b>Stop y tamaño.</b> Stop debajo del clúster, <span class="num">26.035</span> = 15 puntos = 60 ticks. Riesgo 1.400 $ → 1.400 ÷ (60 × 5 $) = <span class="num">4 contratos</span> (4,67 redondeado hacia abajo).</li>
+      <li><b>Break-even cercano.</b> Pon el break-even en el nivel más próximo que, si se pierde, invalida la idea. "El break-even es un intento gratis."</li>
+      <li><b>Salida.</b> Ve sacando ganancia en los muros (números redondos como <span class="num">26.100</span>) y cierra cuando el speed of tape cambia de lado y los vendedores empiezan a tener resultado.</li>
+    </ol>
+    <p class="res">En el video, un trade parecido arriesgó <b>1.400 $ para ganar 3.750 $</b> con cero velas de drawdown, y la sesión cerró en +5,5R con un riesgo máximo de 1.400 $.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:d06" data-cap="Pillar 3 · 45:50 · Setup AAA (1)">
+        <span class="sn">Paso 1</span>
+        <h3>Día direccional y perfil del swing</h3>
+        <p>Primero necesitas un <b>día direccional</b>. Después traza un perfil fijo del swing, del punto A al B. Los <b>picos de delta</b> (agresión ejecutada) marcan la mejor demanda: "es el nivel que cualquiera puede identificar de forma objetiva".</p>
+        <a class="ts" data-v="p3" data-t="2750">45:50</a>
+      </article>
+      <article class="step" data-media="i:p3_004740.jpg" data-cap="Pillar 3 · 47:40 · Los dos pasos en la pizarra">
+        <span class="sn">Paso 1 · en la pizarra</span>
+        <h3>Paso 1: el perfil. Paso 2: esperar la absorción</h3>
+        <p>En la pizarra: a la izquierda, el perfil del swing con el <b>POC alto</b>, el <b>low volume node</b> y los dos <b>deltas positivos</b> grandes. A la derecha, el precio vuelve a esa zona y los <b>vendedores quedan absorbidos</b>.</p>
+        <p class="note">Su definición: "Absorción = mucho esfuerzo, sin resultado, por grandes jugadores pasivos."</p>
+      </article>
+      <article class="step" data-media="v:d07" data-cap="Pillar 3 · 46:55 · Setup AAA (2): golpe al muro">
+        <span class="sn">Paso 2</span>
+        <h3>El golpe al muro</h3>
+        <p>Cuando el precio vuelve, los vendedores venden muchos contratos <b>sin resultado</b> porque los compradores pasivos protegen el nivel. El mercado "recarga sobre la liquidez pasiva": eso es el <b>punch to the wall</b>.</p>
+        <p>Tres datos: dirección, nivel de delta y absorción en la vuelta.</p>
+        <a class="ts" data-v="p3" data-t="2815">46:55</a>
+      </article>
+      <article class="step" data-media="v:d03" data-cap="Pillar 3 · 18:55 · Dos formas de entrar">
+        <span class="sn">Paso 3</span>
+        <h3>Elige cómo entrar</h3>
+        <div class="vs">
+          <div><b>Agresivo</b><p>Orden limit en el <b>primer test</b> del nivel. Mejor precio y stop más corto, pero a veces no te llena.</p></div>
+          <div><b>Conservador</b><p>Esperar la <b>aceptación y ruptura</b> del origen del movimiento contrario. Más confirmación y peor precio.</p></div>
+        </div>
+        <p>Antes de entrar, mide si el espacio hasta el objetivo vale el riesgo: aquí era 1:2,5 a 1:3.</p>
+        <a class="ts" data-v="p3" data-t="1135">18:55</a>
+      </article>
+      <article class="step" data-media="v:d01" data-cap="Pillar 3 · 13:20 · Squeeze y break-even">
+        <span class="sn">Paso 4</span>
+        <h3>Break-even muy cerca: el intento gratis</h3>
+        <p>Si la ruptura no tiene continuación (los compradores fallan la subasta), vuelves a cero en el nivel cercano y no pierdes nada. Así "transformas un stop loss en un riesgo cero".</p>
+        <a class="ts" data-v="p3" data-t="800">13:20</a>
+      </article>
+      <article class="step" data-media="v:d05" data-cap="Pillar 3 · 40:00 · Salir cuando cambia el control">
+        <span class="sn">Paso 5</span>
+        <h3>Sal cuando los vendedores toman el control</h3>
+        <p>No esperes el objetivo a ciegas. Fabio fue sacando ganancia en cada muro ("cada 100 cuenta") y cerró cuando los vendedores empezaron a tener resultado: arriesgó 1.400 $, ganó 3.750 $ y no tuvo ninguna vela en contra.</p>
+        <a class="ts" data-v="p3" data-t="2400">40:00</a>
+      </article>
+      <article class="step" data-media="v:d08" data-cap="Pillar 3 · 49:05 · Riesgo/beneficio invertido">
+        <span class="sn">Paso 6</span>
+        <h3>No te quedes por terquedad</h3>
+        <p>Quedarte en el trade cuando el mercado dice lo contrario es "arriesgar 4.000 $ de ganancia para ganar 200 más": un riesgo/beneficio invertido.</p>
+        <a class="ts" data-v="p3" data-t="2945">49:05</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+</section>
+<!-- ============ MODELO 6 (Pillar 4) ============ -->
+<section id="m6" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">06</span>
+    <div>
+      <p class="kicker">Modelo 6 · Pillar 4 (14-abr-2026) · el filtro que va antes de todo</p>
+      <h2>El filtro de sesgo: operar a favor del IB</h2>
+      <p class="sub">Antes de cualquier setup, Fabio decide <b>de qué lado se puede operar</b>. El IB (balance inicial, los primeros 30 minutos de la sesión cash) marca la dirección. Este filtro es el que evita quemar la cuenta "vendiendo un mercado que está demasiado arriba".</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <rect x="20" y="90" width="120" height="60" class="zone"/>
+      <path class="price" d="M20 130 L45 100 L70 140 L95 95 L120 135 L140 92 L170 70 L200 85 L230 50 L260 64 L290 30 L330 40 L400 10"/>
+      <path class="arrow" d="M150 88 L210 40"/>
+      <circle cx="200" cy="85" r="10" class="b pop" style="--d:1.2s"/>
+      <circle cx="260" cy="64" r="10" class="b pop" style="--d:1.5s"/>
+      <text x="24" y="168" class="lbl">IB · 30 min</text>
+      <text x="215" y="110" class="lbl g">solo largos</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>"Si desde mañana operas solo en la dirección del IB, ayer habrías perdido cero." En días movidos por fundamentales hubo <b>61–71 absorciones arriba y ninguna funcionó</b>: el filtro te saca de esas trampas.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Pensar que el mercado "está demasiado arriba" y vender cada absorción del techo. Un chico de 19 años quemó su cuenta con 20–30 cortos seguidos en un día alcista <a class="ts" data-v="p4a" data-t="720">12:00</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · rutina antes de operar</span>
+    <h4>Decidir el lado del día en 5 preguntas</h4>
+    <ol>
+      <li><b>¿Ayer el NASDAQ se movió más de un 2 %?</b> Si es así, hoy observas y no operas: el mercado suele volverse rotacional.</li>
+      <li><b>¿Qué dicen los fundamentales y el COT?</b> Por ejemplo: gestores de activos muy largos (en el video, +26.000 contratos) y el retail corto → <b>no vendas en corto</b>.</li>
+      <li><b>¿Dónde cierra el IB?</b> Espera <span class="num">30 minutos</span> después de la apertura. Si el precio rompe el máximo del IB, el día es largo. Si rompe el mínimo, es corto.</li>
+      <li><b>¿El día es de tendencia o rotacional?</b> Si las rupturas tienen continuación, es tendencia: momentum a favor. Si cada ruptura vuelve adentro ("el esfuerzo no tiene resultado"), es rotacional: opera dentro del rango, del VAL al techo.</li>
+      <li><b>¿Todo apunta al mismo lado?</b> Perfil de las velas, última ruptura del value area, IB. Si sí, solo buscas setups de ese lado. Si no, te quedas afuera o reduces el tamaño.</li>
+    </ol>
+    <p class="res">Ejemplo del 14 de abril: día anterior muy alcista, COT largo, IB que rompe al alza. Resultado: <b>solo largos</b>. Las absorciones del techo no se operan aunque se vean "perfectas".</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:g08" data-cap="Pillar 4 · 4:58 · El mercado nunca está demasiado arriba">
+        <span class="sn">Paso 1</span>
+        <h3>Saca el ego: el mercado es justo</h3>
+        <p>"El mercado nunca está demasiado arriba ni demasiado abajo: está poniendo precio a la información." Si los fundamentales cambian (por ejemplo, se calma una guerra), el precio recupera todo con violencia. Tu trabajo es ver <b>quién controla</b>, no opinar.</p>
+        <a class="ts" data-v="p4a" data-t="298">4:58</a>
+      </article>
+      <article class="step" data-media="v:g03" data-cap="Pillar 4 · 26:25 · La regla del 2 %">
+        <span class="sn">Paso 2</span>
+        <h3>La regla del 2 %</h3>
+        <p>Regla de su cuenta: si el NASDAQ se mueve <b>más de un 2 % en una sesión</b>, la sesión siguiente <b>observa y no opera</b>. Es como una banda elástica: después de estirarse tanto, el regreso es violento y el día se vuelve rotacional.</p>
+        <a class="ts" data-v="p4a" data-t="1585">26:25</a>
+      </article>
+      <article class="step" data-media="v:g10" data-cap="Pillar 4 · 1:13:45 · Señales para no vender en corto">
+        <span class="sn">Paso 3</span>
+        <h3>Tres filtros para no ir contra el mercado</h3>
+        <ol class="mini">
+          <li><b>Fundamentales:</b> el impulso de la noticia (por ejemplo, la guerra) se está deshaciendo.</li>
+          <li><b>COT:</b> los grandes muy largos mientras el retail está corto.</li>
+          <li><b>IB:</b> rompió hacia arriba.</li>
+        </ol>
+        <p>"Con filtros, algunos días ganarás menos. Sin filtros, en los días de volatilidad extrema le regalas dinero al mercado."</p>
+        <a class="ts" data-v="p4a" data-t="4425">1:13:45</a>
+      </article>
+      <article class="step" data-media="v:g09" data-cap="Pillar 4 · 56:40 · Operar solo a favor del IB">
+        <span class="sn">Paso 4</span>
+        <h3>Opera solo en la dirección del IB</h3>
+        <p>Cuando el perfil de las velas, la última ruptura del value area y el IB son largos, <b>no se considera ningún corto</b>, por más linda que se vea la absorción del techo. El IB cierra a los 30 minutos: antes no lo uses.</p>
+        <a class="ts" data-v="p4a" data-t="3400">56:40</a>
+      </article>
+      <article class="step" data-media="v:g01" data-cap="Pillar 4 · 19:05 · Día rotacional y reglas del momentum">
+        <span class="sn">Paso 5</span>
+        <h3>¿Tendencia o rotación? Las reglas del momentum</h3>
+        <p>Un trade de momentum necesita tres cosas:</p>
+        <ol class="mini">
+          <li><b>Sesgo claro:</b> un lado controla la subasta.</li>
+          <li><b>Pie en el acelerador:</b> están dispuestos a comprar en el techo del rango.</li>
+          <li><b>Nivel de protección limpio:</b> por ejemplo, el mínimo de la vela de ruptura.</li>
+        </ol>
+        <p>Si el esfuerzo no tiene resultado y el precio vuelve adentro, el día es <b>rotacional</b>: deja el momentum y opera dentro del rango.</p>
+        <a class="ts" data-v="p4a" data-t="1145">19:05</a>
+      </article>
+      <article class="step" data-media="v:g02" data-cap="Pillar 4 · 20:35 · Setup dentro del rango">
+        <span class="sn">Paso 6</span>
+        <h3>En días rotacionales: dentro del rango</h3>
+        <p>No anticipes la ruptura. Espera el <b>value area low</b> con el punto de máxima agresión compradora, a favor de la tendencia. Es un trade más chico (1:3) que el de momentum (hasta 5R), pero más seguro en un día que va y viene.</p>
+        <a class="ts" data-v="p4a" data-t="1235">20:35</a>
+      </article>
+      <article class="step" data-media="v:g14" data-cap="Pillar 4 · 1:56:20 · La regla del sesgo">
+        <span class="sn">Paso 7</span>
+        <h3>La regla escrita: máximo 2 balas en contra</h3>
+        <p>"Si la primera batalla (el IB) la ganan los compradores, se priorizan los AAA de compra." Las reversiones en contra se permiten, pero con <b>menos riesgo</b> y un <b>máximo de 2 por sesión</b>. Los AAA siempre van a favor de la dirección del día.</p>
+        <a class="ts" data-v="p4a" data-t="6980">1:56:20</a>
+      </article>
+      <article class="step" data-media="v:g15" data-cap="Pillar 4 · 1:58:00 · Delta outliers">
+        <span class="sn">Paso 8</span>
+        <h3>Si el IB todavía no decide: delta outliers</h3>
+        <p>Con el mercado en compresión y sin dirección clara, busca en la distribución los <b>delta outliers</b>: los niveles horizontales con la agresión más extrema. Son los únicos lugares donde vale la pena entrar mientras el día se define.</p>
+        <a class="ts" data-v="p4a" data-t="7080">1:58:00</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+</section>
+
+<!-- ============ MODELO 7 (Pillar 4) ============ -->
+<section id="m7" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">07</span>
+    <div>
+      <p class="kicker">Modelo 7 · Pillar 4 (14-abr-2026) · cómo entrar dentro del área</p>
+      <h2>Tres formas de ejecutar en el área AAA</h2>
+      <p class="sub">Ya tienes el sesgo (Modelo 6) y el área calificada (el nivel de máxima agresión). Falta el gatillo exacto. Fabio da tres modelos de ejecución: <b>candle framing (delta flip)</b>, <b>reward de los Deep Trades</b> y <b>alineación con el IB + Nasdaq Effort</b>.</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <rect x="20" y="150" width="380" height="34" class="zone"/>
+      <rect x="60" y="60" width="26" height="80" style="fill:rgba(168,107,255,.55)"/>
+      <rect x="110" y="100" width="26" height="60" style="fill:rgba(168,107,255,.45)"/>
+      <rect x="160" y="120" width="26" height="40" style="fill:rgba(168,107,255,.3)"/>
+      <rect x="210" y="96" width="26" height="62" style="fill:rgba(62,224,122,.7)"/>
+      <text x="56" y="52" class="lbl p">−18 %</text><text x="108" y="92" class="lbl p">−4 %</text><text x="158" y="112" class="lbl p">0 %</text><text x="206" y="88" class="lbl g">+10 % flip</text>
+      <path class="arrow" d="M250 120 L330 50"/>
+      <text x="24" y="204" class="lbl">área AAA (máxima agresión)</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>El área te dice <b>dónde</b>. El gatillo te dice <b>cuándo</b> el otro lado se agotó: el delta pasa de −18 % a −4 % (el auto frena) y luego a +10 % (acelera hacia tu lado). Entras cuando el control cambió de verdad.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Comprar en el área mientras los vendedores todavía tienen <b>resultado</b> (venden fuerte y el precio baja), o comprar una vela alcista cuyo big trade no movió nada. "¿Quién controla la subasta? Los vendedores."</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · ejemplo resuelto</span>
+    <h4>Delta flip en el VAL (gráfico de 40 de rango)</h4>
+    <ol>
+      <li><b>Área.</b> El sesgo del día es largo (IB al alza). El nivel de máxima agresión compradora del rango está en <span class="num">25.720</span>, que coincide con el VAL.</li>
+      <li><b>Lee el delta de cada vela</b> (candle framing): mientras el precio baja al área, las velas marcan <span class="num">−18 %</span>, luego <span class="num">−4 %</span>. Los vendedores se están frenando.</li>
+      <li><b>El flip.</b> Aparece una vela alcista con <span class="num">+10 %</span> de delta. Si además el porcentaje sube en la siguiente (+4 % → +17 %), el "auto acelera": es la mejor vela.</li>
+      <li><b>Entrada A (mejor R:R):</b> limit en el <b>value area low de la vela del flip</b>, por ejemplo <span class="num">25.722</span>, con el stop debajo del área, <span class="num">25.714</span> (8 puntos = 32 ticks). Puede que no te llene.</li>
+      <li><b>Entrada B (más segura de llenar):</b> compra por encima de la vela del flip, con un stop más grande.</li>
+      <li><b>Objetivo:</b> el muro siguiente, donde antes hubo liquidez pasiva absorbiendo. No un R:R fijo.</li>
+    </ol>
+    <p class="res">Alternativa con Deep Trades: si en el área los vendedores meten big trades y quedan <b>absorbidos</b>, ese es su setup favorito (el de mayor R:R): objetivo, el otro lado del rango. La confirmación extra es el <b>block and reload</b>: vendedores absorbidos y compradores con resultado en la misma vela.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:g13" data-cap="Pillar 4 · 46:40 · Qué es un triple A">
+        <span class="sn">Paso 1</span>
+        <h3>Califica el área como AAA</h3>
+        <p>Un triple A tiene: <b>nivel calificado por delta</b> (máxima agresión), idealmente un <b>value area low</b> y un <b>rechazo</b>. Después eliges cómo ejecutarlo: con absorción o con candle framing.</p>
+        <a class="ts" data-v="p4a" data-t="2800">46:40</a>
+      </article>
+      <article class="step" data-media="v:g06" data-cap="Pillar 4 · 43:40 · El nivel de máxima agresión">
+        <span class="sn">Paso 2</span>
+        <h3>El nivel no es subjetivo</h3>
+        <p>"En todo este rango, es el nivel con la <b>mayor agresión</b> de los participantes. Funciona en cualquier activo: cripto, petróleo, oro." Y para salir: el nivel donde antes hubo <b>liquidez pasiva absorbiendo</b>, el muro.</p>
+        <a class="ts" data-v="p4a" data-t="2620">43:40</a>
+      </article>
+      <article class="step" data-media="v:e01" data-cap="Pillar 4 · parte 2 · 4:50 · Candle framing">
+        <span class="sn">Ejecución 1</span>
+        <h3>Candle framing: el delta de cada vela</h3>
+        <p>Cada vela tiene su mini perfil y su porcentaje de delta. Con <b>−18 %</b> los vendedores están fuertes: no compres. Con <b>−4 %</b> los vendedores se están frenando: es un agotamiento.</p>
+        <a class="ts" data-v="p4b" data-t="290">4:50</a>
+      </article>
+      <article class="step" data-media="v:e02" data-cap="Pillar 4 · parte 2 · 6:12 · El delta flip">
+        <span class="sn">Ejecución 1 · el flip</span>
+        <h3>El flip y dos formas de entrar</h3>
+        <p>El flip es una vela alcista con delta positivo (por ejemplo, +10 %).</p>
+        <div class="vs">
+          <div><b>Prioriza el R:R</b><p>Limit en el VAL de la vela del flip (el inicio del movimiento). R:R extremo, pero a veces no te llena.</p></div>
+          <div><b>Prioriza el llenado</b><p>Compra por encima de la vela, con un stop más grande.</p></div>
+        </div>
+        <a class="ts" data-v="p4b" data-t="372">6:12</a>
+      </article>
+      <article class="step" data-media="v:g05" data-cap="Pillar 4 · 36:25 · El delta como acelerador">
+        <span class="sn">Ejecución 1 · el acelerador</span>
+        <h3>Lee el delta como el acelerador de un auto</h3>
+        <p>Un flip con <b>0 %</b> cambia la subasta pero frena. Si el delta va subiendo (<b>+4 % → +17 %</b>), acelera: es la mejor vela. Si baja de 17 % a 4 %, se detuvo.</p>
+        <a class="ts" data-v="p4a" data-t="2185">36:25</a>
+      </article>
+      <article class="step" data-media="i:g04_poster.jpg" data-cap="Pillar 4 · 33:00 · Candle framing en el gráfico de 40 de rango">
+        <span class="sn">Ejecución 1 · en el gráfico</span>
+        <h3>Así se ve en la plataforma</h3>
+        <p>Cada vela del gráfico de 40 de rango muestra su perfil, el porcentaje de delta (arriba, en verde o morado) y el volumen. Fíjate en cómo el value area de cada vela va bajando: <b>se construye valor más abajo</b>, así que los vendedores controlan hasta que aparece el flip.</p>
+      </article>
+      <article class="step" data-media="v:e03" data-cap="Pillar 4 · parte 2 · 8:00 · ¿Quién tiene resultado?">
+        <span class="sn">Ejecución 2</span>
+        <h3>Deep Trades: ¿quién tiene resultado?</h3>
+        <ul>
+          <li>Vendedores agresivos con volumen en el cuerpo y el precio baja: <b>no compres</b>.</li>
+          <li>Vela alcista con un big trade débil sin resultado: <b>no compres</b>, todavía mandan los vendedores.</li>
+        </ul>
+        <a class="ts" data-v="p4b" data-t="480">8:00</a>
+      </article>
+      <article class="step" data-media="v:e04" data-cap="Pillar 4 · parte 2 · 9:25 · Absorción y block and reload">
+        <span class="sn">Ejecución 2 · el favorito</span>
+        <h3>Vendedores absorbidos en tu área</h3>
+        <p>Big trades vendedores <b>absorbidos</b> dentro del área AAA: "mi setup favorito, el de mayor riesgo/beneficio". Objetivo: el otro lado del rango.</p>
+        <p class="note"><b>Block and reload:</b> en la misma vela se absorbe a los vendedores y los compradores tienen resultado. Es una confirmación excelente para continuación.</p>
+        <a class="ts" data-v="p4b" data-t="565">9:25</a>
+      </article>
+      <article class="step" data-media="v:g11" data-cap="Pillar 4 · 1:25:40 · Order Track">
+        <span class="sn">Herramienta</span>
+        <h3>Order Track: vela de frenado y vela de confianza</h3>
+        <ul>
+          <li><b>Vela de frenado (stopping candle):</b> su value area está más abajo (intentan bajar), pero cierra compradora con los vendedores absorbidos. Frena el avance.</li>
+          <li><b>Vela de confianza (trust candle):</b> el delta está arriba de todo. Confirma quién ganó la batalla.</li>
+          <li><b>Entrada:</b> en el value area del origen del movimiento.</li>
+        </ul>
+        <p>Cuando aparece la trust candle a tu favor, puedes <b>reducir el riesgo un 30–35 %</b> subiendo el stop <a class="ts" data-v="p4a" data-t="6280">1:44:40</a>.</p>
+        <a class="ts" data-v="p4a" data-t="5140">1:25:40</a>
+      </article>
+      <article class="step" data-media="v:h29" data-cap="Fundamentals 7 · 15-jun · Frenar el tren">
+        <span class="sn">Herramienta · footprint</span>
+        <h3>Frenar el tren: agresión, frenado, reversa</h3>
+        <p>En el footprint, un giro tiene tres tiempos:</p>
+        <ol class="mini">
+          <li><b>El tren va:</b> delta fuerte a favor del movimiento (por ejemplo −267).</li>
+          <li><b>El tren frena:</b> delta mucho menor y la vela cierra al revés (−49, pero vela verde). Hubo absorción.</li>
+          <li><b>Reversa:</b> aparece delta del otro lado (+71) y el precio toma la nueva dirección.</li>
+        </ol>
+        <p>Si entras en el paso 1, estás intentando frenar un tren con la mano. La entrada va en el paso 3.</p>
+        <a class="ts" data-v="f07" data-t="1940">32:20</a>
+      </article>
+      <article class="step" data-media="v:h21" data-cap="Fundamentals 5 · 01-jun · El cambio de valor confirma">
+        <span class="sn">Herramienta · candle frame</span>
+        <h3>La absorción avisa, el cambio de valor confirma</h3>
+        <p>Una vela con delta a favor que igual es rechazada es la <b>primera</b> información, pero no alcanza. La confirmación completa llega cuando además <b>el POC y el value area de la vela se desplazan</b> hacia tu lado.</p>
+        <a class="ts" data-v="f05" data-t="2040">34:00</a>
+      </article>
+      <article class="step" data-media="v:h28" data-cap="Fundamentals 7 · 15-jun · Un AAA por día">
+        <span class="sn">La disciplina</span>
+        <h3>Una oportunidad AAA por día</h3>
+        <p>"Una oportunidad por día así, no tres, cuatro o cinco." Un nivel fuerte, una línea de presión compradora y el Nasdaq Effort a favor: pasas a riesgo cero en la primera ruptura y lo dejas correr. En las zonas laterales, las demás señales te devuelven parte de la ganancia.</p>
+        <a class="ts" data-v="f07" data-t="1460">24:20</a>
+      </article>
+      <article class="step" data-media="v:e05" data-cap="Pillar 4 · parte 2 · 12:58 · IB + Nasdaq Effort">
+        <span class="sn">Ejecución 3</span>
+        <h3>"No brainer": IB + Nasdaq Effort</h3>
+        <p>Tomas el sesgo del IB y entras en las áreas del <b>Nasdaq Effort</b> (zonas de control comprador) en esa dirección. Ese día, dos áreas testeadas sin drawdown y una en stop: dos trades de R:R enorme contra un solo stop.</p>
+        <a class="ts" data-v="p4b" data-t="778">12:58</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+</section>
+<!-- ============ MODELO 8 (Pillar 4 + Prop Scalping) ============ -->
+<section id="m8" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">08</span>
+    <div>
+      <p class="kicker">Modelo 8 · Pillar 4 + Prop Scalping Model Test · cuentas de fondeo</p>
+      <h2>El modelo para fondeo: la ametralladora 1:1</h2>
+      <p class="sub">Un modelo de <b>alta tasa de acierto</b> con riesgo/beneficio 1:1, pensado para pasar y cobrar cuentas de fondeo. Se entra en el <b>flip del value area de la vela</b> (gráfico de 40 de rango) a favor de la tendencia. "Un setup de 1:5 o cinco de 1:1 dan el mismo dinero."</p>
+    </div>
+    <svg class="diagram draw" viewBox="0 0 420 220" aria-hidden="true">
+      <rect x="40" y="70" width="24" height="90" style="fill:rgba(168,107,255,.45)"/><line x1="34" y1="130" x2="70" y2="130" class="lvl"/>
+      <rect x="90" y="90" width="24" height="90" style="fill:rgba(168,107,255,.45)"/><line x1="84" y1="150" x2="120" y2="150" class="lvl"/>
+      <rect x="140" y="70" width="24" height="100" style="fill:rgba(62,224,122,.7)"/><line x1="134" y1="100" x2="170" y2="100" class="poc"/>
+      <rect x="190" y="50" width="24" height="70" style="fill:rgba(62,224,122,.55)"/>
+      <rect x="240" y="30" width="24" height="70" style="fill:rgba(62,224,122,.55)"/>
+      <path class="arrow" d="M170 100 L300 100"/>
+      <circle cx="152" cy="100" r="9" class="b pop" style="--d:1.2s"/>
+      <text x="136" y="196" class="lbl g">flip: limit en el VA, 1:1</text>
+    </svg>
+  </div>
+  <div class="why wrap">
+    <div class="why-card ok reveal"><span>Por qué funciona</span><p>Cuando una vela cierra por encima de su value area y da vuelta la secuencia de value areas bajistas, "esa vela pone el estándar": su value area tiende a quedar intacto como soporte. Con objetivo 1:1, el precio solo necesita un empujón a favor de la tendencia para pagar.</p></div>
+    <div class="why-card bad reveal"><span>Error común</span><p>Usarlo contra la tendencia o fuera de horario. Fabio lo prueba en el pre-market y en las <b>dos primeras horas</b> después de la apertura. Y "no se puede vender" mientras el value area que creó la ruptura siga protegido por los compradores <a class="ts" data-v="pst" data-t="1795">29:55</a>.</p></div>
+  </div>
+  <div class="howto-wrap"><div class="howto reveal">
+    <span>Cómo se hace · reglas y cálculo</span>
+    <h4>Una sesión con el modelo de fondeo</h4>
+    <ol>
+      <li><b>Prepara el gráfico:</b> NQ en <span class="num">40 de rango</span>, con el perfil de volumen total, el value area y el delta de cada vela. Sirve cualquier plataforma de order flow que muestre esto.</li>
+      <li><b>Define el sesgo:</b> solo operas en la dirección de la tendencia del día (el IB o el último flip a favor). "Esperar a que el semáforo se ponga verde."</li>
+      <li><b>Espera el flip:</b> después de varias velas con el value area cada vez más bajo, una vela con absorción de vendedores <b>cierra por encima de su value area</b>, y si es posible con el delta acelerando (por ejemplo +4 % → +17 %).</li>
+      <li><b>Pon la orden:</b> limit en el value area de esa vela, stop debajo del área. Riesgo fijo de <span class="num">1.000 $</span> y objetivo de <span class="num">1.000 $</span>. Con un stop de 25 ticks: 1.000 ÷ (25 × 5 $) = <span class="num">8 minis NQ</span>, u 80 micros MNQ.</li>
+      <li><b>Repite</b> en cada nuevo flip a favor: "ametralladora 1:1".</li>
+      <li><b>Corta el día</b> con <b>3 stops seguidos</b> (el mercado no da expansión) o al llegar a <b>+6R</b> (objetivo cumplido).</li>
+    </ol>
+    <p class="res">Backtest del video: el primer día cerró en <b>+1R</b> porque llegaron 3 stops seguidos y se cortó. El segundo día fue sumando trades de 1:1 hasta acercarse al límite de +6R. La curva de capital queda más estable que con trades de 1:5, que es justo lo que piden las cuentas de fondeo.</p>
+  </div></div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:g04" data-cap="Pillar 4 · 32:50 · La ametralladora de la auction market theory">
+        <span class="sn">Paso 1</span>
+        <h3>La idea del modelo</h3>
+        <p>"Cuando la subasta se da vuelta, pones la orden en el value area low con el stop arriba, y vas 1:1." La usó cuando necesitaba una tasa de acierto altísima, y por eso sirve para cuentas de fondeo.</p>
+        <a class="ts" data-v="p4a" data-t="1970">32:50</a>
+      </article>
+      <article class="step" data-media="v:i01" data-cap="Prop Scalping · 0:00 · Reglas del modelo">
+        <span class="sn">Paso 2</span>
+        <h3>Las reglas y el flip que "pone el estándar"</h3>
+        <p>Riesgo de 1.000 $ y take profit de 1.000 $. La señal es la vela que, después de varios value areas a la baja, <b>acepta por encima</b> de su value area: su VA debería quedar intacto como soporte.</p>
+        <a class="ts" data-v="pst" data-t="0">0:00</a>
+      </article>
+      <article class="step" data-media="i:i01_poster.jpg" data-cap="Prop Scalping · el gráfico de 40 de rango con perfil por vela">
+        <span class="sn">Paso 2 · en el gráfico</span>
+        <h3>Qué mirar en cada vela</h3>
+        <p>Cada vela muestra su perfil de volumen, su value area y su delta. Busca la secuencia: value areas que bajan → absorción de vendedores → <b>la vela cierra por encima de su VA</b>. Esa es la vela del flip.</p>
+      </article>
+      <article class="step" data-media="v:i02" data-cap="Prop Scalping · 2:00 · Primer trade y horario">
+        <span class="sn">Paso 3</span>
+        <h3>Orden limit y horario</h3>
+        <p>Limit en el área donde se dio vuelta la subasta, stop debajo y órdenes de salida que se activan al llenar. Primer trade: +990 $. Funciona mejor en el <b>pre-market</b> y en las <b>dos primeras horas</b> después de la apertura.</p>
+        <a class="ts" data-v="pst" data-t="120">2:00</a>
+      </article>
+      <article class="step" data-media="v:g05" data-cap="Pillar 4 · 36:25 · El delta como acelerador">
+        <span class="sn">Paso 4</span>
+        <h3>Elige las velas que aceleran</h3>
+        <p>Un flip con 0 % de delta frena. Las mejores velas para el 1:1 son las que <b>aceleran</b>: el delta crece de una vela a otra.</p>
+        <a class="ts" data-v="p4a" data-t="2185">36:25</a>
+      </article>
+      <article class="step" data-media="v:i03" data-cap="Prop Scalping · 8:25 · Flip para un corto">
+        <span class="sn">Paso 5</span>
+        <h3>También funciona hacia abajo</h3>
+        <p>Absorción en el techo, el value area pasa de arriba a abajo y la vela cierra abajo: corto con el stop arriba de la vela del flip. En la apertura, con tanta volatilidad, conviene esperar ruptura y test.</p>
+        <a class="ts" data-v="pst" data-t="505">8:25</a>
+      </article>
+      <article class="step" data-media="v:i04" data-cap="Prop Scalping · 12:35 · Tres stops seguidos">
+        <span class="sn">Paso 6</span>
+        <h3>Tres stops seguidos: se cierra el día</h3>
+        <p>Aunque la sesión siga en positivo (+1R), tres pérdidas seguidas significan que el mercado no da expansión: se protege el P&L y se termina. "Deja que el mercado decida cuánto te quiere dar hoy."</p>
+        <a class="ts" data-v="pst" data-t="755">12:35</a>
+      </article>
+      <article class="step" data-media="v:i05" data-cap="Prop Scalping · 29:55 · No vender contra el VA protegido">
+        <span class="sn">Paso 7</span>
+        <h3>No vendas mientras el VA de la ruptura esté protegido</h3>
+        <p>Aunque arriba haya compradores absorbidos, si el value area que creó la ruptura sigue defendido y los value areas vendedores no se desplazan (están todos horizontales), <b>no hay corto</b>. Primero tienen que romper esa zona.</p>
+        <a class="ts" data-v="pst" data-t="1795">29:55</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+</section>
+<!--NEW-MODELS-->
+
+<!-- ============ CALIFICAR ÁREAS ============ -->
+<section id="areas" class="model">
+  <div class="model-head wrap">
+    <span class="big-n">05</span>
+    <div>
+      <p class="kicker">Pillar 2 · dónde se puede operar</p>
+      <h2>Las 4 formas de calificar un área</h2>
+      <p class="sub">Ningún modelo se ejecuta en cualquier lado. Primero se <b>califica el área</b> y después se espera el gatillo de order flow.</p>
+    </div>
+  </div>
+  <div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="v:c13" data-cap="Pillar 2 · 1:32:30 · Profile framing y Deep Trades">
+        <span class="sn">Forma 1</span>
+        <h3>Por profile framing</h3>
+        <p>Una zona sensible desde el perfil: <b>VAH, VAL o POC</b>.</p>
+        <span class="sn">Forma 2</span>
+        <h3>Por interacción de órdenes (Deep Trades)</h3>
+        <p>Si los vendedores fueron absorbidos con fuerza dos veces en un nivel horizontal, esa es una <b>zona de compra fuerte</b>, aunque el precio esté dentro de un rango.</p>
+        <a class="ts" data-v="2" data-t="5550">1:32:30</a>
+      </article>
+      <article class="step" data-media="v:c14" data-cap="Pillar 2 · 1:34:10 · Fade contra fade confirmado">
+        <span class="sn">Dos formas de ejecutar</span>
+        <h3>Fade contra fade confirmado</h3>
+        <div class="vs">
+          <div><b>Fade (francotirador)</b><p>Entras contra la absorción con el stop arriba y buscas el inicio del movimiento. Win rate de 35 a 40 %, pero con un riesgo/beneficio enorme.</p></div>
+          <div><b>Fade confirmado</b><p>Esperas a que los agresivos contrarios <b>tomen el control</b> del área que calificaste y entonces entras. Win rate más alto.</p></div>
+        </div>
+        <a class="ts" data-v="2" data-t="5650">1:34:10</a>
+      </article>
+      <article class="step" data-media="i:p2_013830.jpg" data-cap="Pillar 2 · 1:38:30 · La lista en la pizarra">
+        <span class="sn">Forma 3</span>
+        <h3>Por delta profile de rango fijo</h3>
+        <p>Traza un perfil de delta sobre el rango que te interesa y mira dónde se concentró la agresión de cada lado.</p>
+        <a class="ts" data-v="2" data-t="5730">1:35:30</a>
+      </article>
+      <article class="step" data-media="v:c15" data-cap="Pillar 2 · 1:38:15 · Área controlada (price action)">
+        <span class="sn">Forma 4</span>
+        <h3>Por el origen del movimiento (área controlada)</h3>
+        <p>Viene de su etapa de price action. Una oferta (supply) <b>controla el precio mientras no se rompa</b>, y lo mismo una demanda. Cuando la oferta se rompe, deja de importar y manda la demanda.</p>
+        <a class="ts" data-v="2" data-t="5895">1:38:15</a>
+      </article>
+      <article class="step" data-media="v:c30" data-cap="Pillar 2 · 1:39:40 · El flip de control">
+        <span class="sn">Forma 4 · continuación</span>
+        <h3>El "flip"</h3>
+        <p>Si hay una oferta arriba y una demanda abajo y la demanda se rompe, controla la oferta y sigues buscando cortos mientras la estructura lo confirme, tomando parciales porque puede revertir. Cuando la demanda vuelve a romper hacia arriba, el control pasa a los compradores. Estas áreas dan setups muy buenos <b>si las combinas con order flow</b> (absorción o agotamiento).</p>
+        <a class="ts" data-v="2" data-t="6000">1:40:00</a>
+      </article>
+      <article class="step" data-media="i:p2_021230.jpg" data-cap="Pillar 2 · 2:12:30 · Deep Effort: zonas de menor resistencia">
+        <span class="sn">Herramienta extra</span>
+        <h3>Deep Effort</h3>
+        <p>Es un estudio propio de su plataforma, basado en el grosor del libro de órdenes: marca dónde le resulta <b>fácil</b> a un lado mover el precio, el camino de menor resistencia. La zona deja de valer cuando se rompe. Él avisa que no hay que depender de un solo indicador <a class="ts" data-v="2" data-t="8040">2:14:00</a>.</p>
+        <a class="ts" data-v="2" data-t="7340">2:02:20</a>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><p class="cap"></p></div>
+  </div>
+</section>
+
+<!-- ============ REGLAS DE LECTURA ============ -->
+<section id="reglas" class="wrap rules">
+  <h2 class="reveal">Reglas de lectura que repite en los dos videos</h2>
+  <div class="grid3">
+    <div class="rule reveal"><h4>Esfuerzo contra resultado</h4><p>El delta es el <b>esfuerzo</b>. Lo que importa es el <b>resultado</b>: cómo cierra la vela. Mucho volumen que no rompe el nivel y deja una mecha significa que pusieron volumen y fallaron.</p><a class="ts" data-v="2" data-t="3360">56:00</a></div>
+    <div class="rule reveal"><h4>El primer toque manda</h4><p>La capacidad de marcar bien un nivel sale del <b>primer rechazo</b>: ahí se ven las órdenes en reposo.</p><a class="ts" data-v="2" data-t="1560">26:00</a></div>
+    <div class="rule reveal"><h4>Micro gap = catalizador</h4><p>Un micro gap entre dos velas es volumen ineficiente. Si la vela siguiente lo rebalancea y cierra a favor, suele ser una <b>vela de explosión</b>. Si se come el gap, el movimiento quedó absorbido.</p><a class="ts" data-v="2" data-t="6600">1:50:00</a></div>
+    <div class="rule reveal"><h4>Gráfico de rango si está lateral</h4><p>Cuando el mercado está muy lateral cambia el gráfico de 1 minuto por uno de 40 o de 80 de rango. El análisis es el mismo, pero el speed of tape se ve más limpio.</p><a class="ts" data-v="2" data-t="4560">1:16:00</a></div>
+    <div class="rule reveal"><h4>No uses figuras chartistas</h4><p>Para él, la mayoría de las figuras de price action clásicas "no funcionan" cuando las miras de forma cuantitativa. Lo que lee son <b>órdenes</b>.</p><a class="ts" data-v="2" data-t="4440">1:14:00</a></div>
+    <div class="rule reveal"><h4>Con noticias, espera el cierre</h4><p>Con un pico de volatilidad, no ejecutes en medio de la vela: espera a que <b>un lado domine</b> por completo y a que la vela cierre.</p><a class="ts" data-v="2" data-t="7080">1:58:00</a></div>
+    <div class="rule reveal"><h4>La zona muerta</h4><p>Los big trades aparecen en el <b>techo</b> o en el <b>piso</b> del rango. En el medio no hay actividad de los grandes: no hay nada que hacer ni motivo para arriesgar dinero.</p><a class="ts" data-v="p3" data-t="1010">16:50</a></div>
+    <div class="rule reveal"><h4>Números redondos = muros</h4><p>En el NASDAQ, los niveles redondos (<b>26.100, 26.200, 26.300</b>) tienen mucho poder porque ahí están las opciones. Úsalos como objetivo y espera rechazo al primer toque.</p><a class="ts" data-v="p3" data-t="3690">1:01:30</a></div>
+    <div class="rule reveal"><h4>Horario: Nueva York, no Londres</h4><p>Londres no le da el mismo momentum y lo deja atrapado. Además, después de la apertura de Nueva York espera unos <b>30 minutos</b> a que el precio se estabilice.</p><a class="ts" data-v="p3" data-t="1330">22:10</a></div>
+    <div class="rule reveal"><h4>Un solo activo</h4><p>"No operes 34 activos: hazte bueno en uno." Uno solo puede pagar tus cuentas. Él eligió el NASDAQ.</p><a class="ts" data-v="p3" data-t="3995">1:06:35</a></div>
+  </div>
+</section>
+</main>
+
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot">
+  <p>Guía de estudio hecha a partir de las grabaciones del curso de Fabio Valentini. Las traducciones y los subtítulos son una interpretación del audio original en inglés y pueden tener errores de transcripción. El propio Fabio repite que el contenido es educativo y que no es asesoría financiera.</p>
+</footer>
+
+<script src="clips.js?v=10"></script>
+<script src="clips2.js?v=10"></script>
+<script src="subs.js?v=10"></script>
+<script src="subs2.js?v=10"></script>
+<script src="subs3.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

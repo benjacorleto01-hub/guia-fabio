@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de clips · Guía Order Flow (Fabio Valentini)</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+
+<section class="page-hero">
+  <p class="crumbs reveal">Sección <b>6</b> de 7</p>
+  <h1>Biblioteca de clips y fichas</h1>
+  <p class="lead reveal">Todos los clips cortados de los videos, con subtítulos en español, y la ficha de cada sesión. Solo se ven los fragmentos importantes, nunca el video completo.</p>
+</section>
+<nav class="subnav" aria-label="En esta sección"><div class="wrap"><a href="#clips">Clips</a><a href="#fichas">Fichas por video</a></div></nav>
+
+<main>
+<section id="clips" class="wrap">
+  <h2 class="reveal">Clips</h2>
+  <p class="sub reveal">Haz clic en un clip para verlo con subtítulos. El botón de esquina lo pone en pantalla completa sin perder los subtítulos.</p>
+  <div class="lib-tools"><input id="clipFilter" type="search" placeholder="Buscar un tema: squeeze, VAL, speed of tape, COT…" aria-label="Buscar clips"></div>
+  <div id="clipLibrary"></div>
+</section>
+<!-- ============ FICHAS ============ -->
+<section id="fichas" class="wrap">
+  <h2 class="reveal">Las fichas de cada video</h2>
+  <p class="sub reveal">Una ficha por sesión, con los timestamps de cada regla (formato h:mm:ss del video original).</p>
+  <div class="fichas">
+    <details class="ficha reveal" open>
+      <summary><span class="vid">Pillar 1</span> Martes 20-ene-2026 · NQ (NASDAQ) · resultado +4,5R en día de consolidación</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Reversión a la media en balance</b> (el principal del día) y <b>momentum</b> (ruptura de balance). Al principio presenta 3 modelos y dice que el de tendencia lo dejará para otra sesión <a class="ts" data-v="1" data-t="1062">17:42</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>Balance y consolidación. Precio cerrado dentro de la sesión cash anterior <a class="ts" data-v="1" data-t="1080">18:00</a>. Desde mediados de diciembre hasta el 10 de enero las rupturas regresaban al rango <a class="ts" data-v="1" data-t="3180">53:00</a>. El día anterior fue feriado bancario <a class="ts" data-v="1" data-t="8400">2:20:00</a>.</td></tr>
+        <tr><th>Sesión</th><td>Sesión cash de Nueva York (usa el perfil de la sesión cash y no el precio de apertura ni el de cierre <a class="ts" data-v="1" data-t="4440">1:14:00</a>). Al final de NY ya no se apunta al value area high <a class="ts" data-v="1" data-t="8880">2:28:00</a>.</td></tr>
+        <tr><th>Ubicación</th><td>VAH, VAL y POC de la sesión cash. El POC de la sesión que causó la ruptura <a class="ts" data-v="1" data-t="1440">24:00</a>. El VAL que se solapa con el VAH anterior <a class="ts" data-v="1" data-t="1320">22:00</a>. El perfil fijo de A a B sobre un swing <a class="ts" data-v="1" data-t="3060">51:00</a>. El último punto de agresión <a class="ts" data-v="1" data-t="4560">1:16:00</a>.</td></tr>
+        <tr><th>Confirmación order flow</th><td>Big trades con filtro de 60 contratos. Absorción en el extremo. Speed of tape con velas verde intenso o morado intenso <a class="ts" data-v="1" data-t="3420">57:00</a>. Una orden de 124 contratos horizontales, más de 100 M de nocional <a class="ts" data-v="1" data-t="3660">1:01:00</a>. Compradores que se acumulan en el VAL <a class="ts" data-v="1" data-t="4740">1:19:00</a>.</td></tr>
+        <tr><th>Entrada</th><td>En la zona marcada, después de ver quién gana la batalla <a class="ts" data-v="1" data-t="5040">1:24:00</a>. Para comprar, mejor "bajo en la curva" (cerca del VAL) <a class="ts" data-v="1" data-t="4680">1:18:00</a>.</td></tr>
+        <tr><th>Stop</th><td>Detrás de la zona o de la agresión. Stop ajustado, a veces de una sola vela <a class="ts" data-v="1" data-t="5340">1:29:00</a>.</td></tr>
+        <tr><th>Objetivo</th><td>POC con 1:2, o el value area contrario. En momentum desde 1:3 hasta 1:10 o 1:20 <a class="ts" data-v="1" data-t="5280">1:28:00</a>.</td></tr>
+        <tr><th>Gestión</th><td>Break-even muy rápido. Riesgo cero en el nivel donde se absorbió a los compradores <a class="ts" data-v="1" data-t="7920">2:12:00</a>. Toma 1:3 y arriesga solo la ganancia en el siguiente trade (1R) <a class="ts" data-v="1" data-t="4380">1:13:00</a>. Saca la ganancia del mercado <a class="ts" data-v="1" data-t="4920">1:22:00</a>.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>Rupturas sin speed of tape <a class="ts" data-v="1" data-t="3480">58:00</a>. Comprar en "tierra de nadie". "Atrapar el cuchillo" mientras los vendedores mandan <a class="ts" data-v="1" data-t="7320">2:02:00</a>. Mercado ultra lateral: solo dos ejecuciones más y se para <a class="ts" data-v="1" data-t="7080">1:58:00</a>.</td></tr>
+      </table>
+    </details>
+    <details class="ficha reveal">
+      <summary><span class="vid p">Pillar 2</span> Jueves 22-ene-2026 · NQ (NASDAQ) · tres trades largos con riesgo cero rápido</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Absorción + agresión + re-test</b> <a class="ts" data-v="2" data-t="1160">19:20</a>. <b>Squeeze</b> <a class="ts" data-v="2" data-t="1860">31:00</a>. <b>Momentum</b> al salir de una compresión <a class="ts" data-v="2" data-t="3840">1:04:00</a>. Las 4 formas de calificar un área <a class="ts" data-v="2" data-t="5550">1:32:30</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>Profile framing alcista: el valor se construye hacia arriba <a class="ts" data-v="2" data-t="5040">1:24:00</a>. La apertura rechaza el máximo y forma una subasta fallida <a class="ts" data-v="2" data-t="1020">17:00</a>.</td></tr>
+        <tr><th>Sesión</th><td>Primero Londres (poco volumen <a class="ts" data-v="2" data-t="1340">22:20</a>) y después la cash de Nueva York. Noticias con un pico de volatilidad <a class="ts" data-v="2" data-t="6840">1:54:00</a>.</td></tr>
+        <tr><th>Ubicación</th><td>El nivel de absorción más importante del gráfico <a class="ts" data-v="2" data-t="1440">24:00</a>. El origen del movimiento (primer punto de agresión) <a class="ts" data-v="2" data-t="1380">23:00</a>. El POC virgen <a class="ts" data-v="2" data-t="5100">1:25:00</a>. VAH, VAL o POC como zonas sensibles.</td></tr>
+        <tr><th>Confirmación order flow</th><td>Absorción en el techo, venta agresiva de 165 contratos y entre 1.400 y 2.000 contratos de compra que no rompen <a class="ts" data-v="2" data-t="1250">20:50</a>. Speed of tape. CVD <a class="ts" data-v="2" data-t="6300">1:45:00</a>. Deep Effort, que muestra el camino de menor resistencia <a class="ts" data-v="2" data-t="7340">2:02:20</a>.</td></tr>
+        <tr><th>Entrada</th><td>En el re-test del nivel, o con una orden limit en la zona de control y el stop detrás de la agresión <a class="ts" data-v="2" data-t="8520">2:22:00</a>. Si hay noticias, espera al cierre de la vela <a class="ts" data-v="2" data-t="7080">1:58:00</a>.</td></tr>
+        <tr><th>Stop</th><td>Por encima o por debajo de la zona: "stop súper pequeño" <a class="ts" data-v="2" data-t="1265">21:05</a>.</td></tr>
+        <tr><th>Objetivo</th><td>1:4,5 en el modelo 3. Entre 1:3,9 y 1:5 en el squeeze <a class="ts" data-v="2" data-t="1950">32:30</a>. Primero la última agresión vendedora y después el origen del movimiento.</td></tr>
+        <tr><th>Gestión</th><td>Riesgo cero en un minuto <a class="ts" data-v="2" data-t="3930">1:05:30</a>. Parcial en el primer nivel <a class="ts" data-v="2" data-t="4200">1:10:00</a>. Máximo 3 stops al día <a class="ts" data-v="2" data-t="4210">1:10:10</a>. Riesgo fijo en dólares ajustando los contratos <a class="ts" data-v="2" data-t="8340">2:19:00</a>. Usa la ganancia acumulada del día para arriesgar en el siguiente trade <a class="ts" data-v="2" data-t="4800">1:20:00</a>.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>Contra tendencia <a class="ts" data-v="2" data-t="2520">42:00</a>. Momentum justo en el VAH o el VAL dentro de un balance <a class="ts" data-v="2" data-t="2880">48:00</a>. Muy cerca de un muro <a class="ts" data-v="2" data-t="5790">1:36:30</a>. Contra el sesgo mientras la subasta sigue abierta <a class="ts" data-v="2" data-t="6960">1:56:00</a>. Con el estado emocional alterado <a class="ts" data-v="2" data-t="730">12:10</a>.</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+<section class="wrap fichas-extra">
+  <div class="fichas">
+    <details class="ficha reveal">
+      <summary><span class="vid">Pillar 3</span> Fin de enero 2026 (sesión del martes) · NQ · día direccional alcista · +5,5R con riesgo máximo de 1.400 $</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Setup AAA</b>: día direccional, perfil del swing, clúster de delta y golpe al muro <a class="ts" data-v="p3" data-t="2750">45:50</a>. Scalp de apertura y squeeze <a class="ts" data-v="p3" data-t="800">13:20</a>. Intento de momentum con 0,5R que salió en stop <a class="ts" data-v="p3" data-t="4500">1:15:00</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>Profile framing largo, igual que el día anterior <a class="ts" data-v="p3" data-t="360">6:00</a>. Precio en zona de descubrimiento, por encima de 26.000.</td></tr>
+        <tr><th>Sesión</th><td>Cash de Nueva York. No opera Londres y espera 30 min después de la apertura <a class="ts" data-v="p3" data-t="1325">22:05</a>.</td></tr>
+        <tr><th>Ubicación</th><td>Techo y piso del rango (nunca el medio, la "zona muerta") <a class="ts" data-v="p3" data-t="1010">16:50</a>. El origen del movimiento. El clúster de máxima agresión compradora <a class="ts" data-v="p3" data-t="3240">54:00</a>. Números redondos 26.100 y 26.200 <a class="ts" data-v="p3" data-t="3690">1:01:30</a>.</td></tr>
+        <tr><th>Confirmación order flow</th><td>Absorción de vendedores, CVD como medida de presión <a class="ts" data-v="p3" data-t="600">10:00</a>, speed of tape, gaps entre velas <a class="ts" data-v="p3" data-t="4030">1:07:10</a>.</td></tr>
+        <tr><th>Entrada</th><td>Limit en el primer test (agresivo) o aceptación y ruptura (conservador) <a class="ts" data-v="p3" data-t="1150">19:10</a>.</td></tr>
+        <tr><th>Stop</th><td>Muy ajustado, con el punto de invalidación cerca. En el squeeze de 0,5R lo sacaron.</td></tr>
+        <tr><th>Objetivo</th><td>1:2,5 a 1:3 en los trades de rango. En el trade principal, salida escalonada: 1.400 $ de riesgo y 3.750 $ de ganancia <a class="ts" data-v="p3" data-t="2460">41:00</a>.</td></tr>
+        <tr><th>Gestión</th><td>Break-even muy cerca ("un intento gratis") <a class="ts" data-v="p3" data-t="870">14:30</a>. Sacar dinero del mercado en cada muro ("cada 100 cuenta") <a class="ts" data-v="p3" data-t="2010">33:30</a>. Salir cuando el control cambia de lado <a class="ts" data-v="p3" data-t="2400">40:00</a>.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>En la zona muerta del rango. En Londres. Los primeros 30 min después de la apertura. Cuando el speed of tape está muerto <a class="ts" data-v="p3" data-t="4440">1:14:00</a>.</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+<section class="wrap fichas-extra">
+  <div class="fichas">
+    <details class="ficha reveal">
+      <summary><span class="vid p">Pillar 4</span> 14-abr-2026 (partes 1 y 2) · NQ · día alcista después de una sesión de tendencia muy fuerte · masterclass de ejecución</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Filtro de sesgo con el IB</b> <a class="ts" data-v="p4a" data-t="3400">56:40</a>. <b>Tres modelos de ejecución en el área AAA</b>: candle framing / delta flip <a class="ts" data-v="p4b" data-t="290">P2 4:50</a>, reward de los Deep Trades <a class="ts" data-v="p4b" data-t="480">P2 8:00</a>, IB + Nasdaq Effort <a class="ts" data-v="p4b" data-t="778">P2 12:58</a>. <b>Modelo para fondeo 1:1</b> <a class="ts" data-v="p4a" data-t="1970">32:50</a>. Setup dentro del rango contra momentum <a class="ts" data-v="p4a" data-t="1235">20:35</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>El día anterior fue de tendencia sin retrocesos, empujado por fundamentales (se calma una guerra). Hoy hay compresión y luego un día rotacional <a class="ts" data-v="p4a" data-t="1145">19:05</a>. Gamma positiva, COT muy largo.</td></tr>
+        <tr><th>Sesión</th><td>Cash de Nueva York. El IB se forma en los primeros 30 min <a class="ts" data-v="p4a" data-t="1320">22:00</a>. Espera unos minutos después de la apertura por el slippage <a class="ts" data-v="p4a" data-t="120">2:00</a>.</td></tr>
+        <tr><th>Ubicación</th><td>El nivel de máxima agresión del rango <a class="ts" data-v="p4a" data-t="2620">43:40</a>. El VAL de la distribución, las áreas del Nasdaq Effort y el value area de cada vela (candle framing).</td></tr>
+        <tr><th>Confirmación order flow</th><td>Porcentaje de delta por vela, de −18 % a −4 % y luego un flip a +10 % <a class="ts" data-v="p4b" data-t="372">P2 6:12</a>. Big trades absorbidos. Block and reload. Order Track con vela de frenado y vela de confianza <a class="ts" data-v="p4a" data-t="5140">1:25:40</a>.</td></tr>
+        <tr><th>Entrada</th><td>Limit en el value area low de la vela del flip, o por encima de la vela. En fondeo: limit en el VAL/VAH de la vela que da vuelta la subasta.</td></tr>
+        <tr><th>Stop</th><td>Debajo del área o del value area de la vela. Con la vela de confianza, se reduce el riesgo un 30–35 %.</td></tr>
+        <tr><th>Objetivo</th><td>El muro siguiente, donde hubo liquidez pasiva absorbiendo. No usa un R:R fijo <a class="ts" data-v="p4a" data-t="1860">31:00</a>. En el modelo de fondeo, 1:1.</td></tr>
+        <tr><th>Gestión</th><td>Tomar ganancia en el muro: "la protección del capital es el mismo proceso que ganar dinero" <a class="ts" data-v="p4a" data-t="2700">45:00</a>. Evitar el "trofeo" de cazar el techo <a class="ts" data-v="p4a" data-t="1440">24:00</a>.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>Después de una sesión con un movimiento de más del 2 % <a class="ts" data-v="p4a" data-t="1585">26:25</a>. Contra el IB. Antes de que cierre el IB. Contra un momentum vendedor fuerte aunque estés en el área <a class="ts" data-v="p4a" data-t="5640">1:34:00</a>. Sin retroceso, "en medio de la nada" <a class="ts" data-v="p4a" data-t="4860">1:21:00</a>.</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+<section class="wrap fichas-extra">
+  <div class="fichas">
+    <details class="ficha reveal">
+      <summary><span class="vid">Prop Scalping</span> Backtest del modelo para fondeo · NQ en 40 de rango · cuenta de simulación · dos sesiones</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Ametralladora 1:1 en el flip del value area de la vela</b> <a class="ts" data-v="pst" data-t="0">0:00</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>A favor de la tendencia del día. Funciona mejor cuando hay drift o tendencia, y sufre en mercado lateral <a class="ts" data-v="pst" data-t="740">12:20</a>.</td></tr>
+        <tr><th>Sesión</th><td>Pre-market y las dos primeras horas después de la apertura de Nueva York <a class="ts" data-v="pst" data-t="200">3:20</a>.</td></tr>
+        <tr><th>Ubicación</th><td>El value area de la vela que da vuelta la secuencia (la que "pone el estándar") y la zona donde se dio vuelta la subasta.</td></tr>
+        <tr><th>Confirmación order flow</th><td>Absorción de vendedores, cierre por encima del VA, delta acelerando y compradores pasivos recargando en el nivel <a class="ts" data-v="pst" data-t="1050">17:30</a>.</td></tr>
+        <tr><th>Entrada</th><td>Orden limit en el value area de la vela del flip, o ruptura y test en la apertura <a class="ts" data-v="pst" data-t="530">8:50</a>.</td></tr>
+        <tr><th>Stop</th><td>Debajo del área o de la vela del flip. Riesgo fijo de 1.000 $.</td></tr>
+        <tr><th>Objetivo</th><td>1:1 (1.000 $).</td></tr>
+        <tr><th>Gestión</th><td>Corta el día con 3 stops seguidos o al llegar a +6R <a class="ts" data-v="pst" data-t="60">1:00</a>. Resultado: día 1 en +1R (cortado por 3 stops), día 2 cerca del límite de +6R.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>Contra la tendencia. Fuera del pre-market y de las dos primeras horas. Cuando el value area de la ruptura sigue protegido por el otro lado <a class="ts" data-v="pst" data-t="1795">29:55</a>.</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+<section class="wrap fichas-extra">
+  <div class="fichas">
+    <details class="ficha reveal">
+      <summary><span class="vid">Fundamentals 1–10</span> Serie semanal "Profile Framing + Fundamentals" · 20-abr a 06-jul-2026 · sesgo de la semana (swing), no scalping</summary>
+      <table>
+        <tr><th>Modelo</th><td><b>Método semanal de 4 pasos</b>: COT → profile framing → nivel y escenarios → IB + order flow <a class="ts" data-v="f04" data-t="860">F4 14:20</a>. Ver la línea de tiempo en <a href="fundamentos.html#semanas">Fundamentos</a>.</td></tr>
+        <tr><th>Condición de mercado</th><td>Abril–mayo: rally alcista tras el alto el fuego; 5 de junio: caída del 3,9 % <a class="ts" data-v="f06" data-t="65">F6 1:05</a>; mayo–julio: rango de dos meses alrededor de 29.000–31.000.</td></tr>
+        <tr><th>Sesión</th><td>Perfiles de la sesión cash (horario regular). Fabio solo opera Nueva York <a class="ts" data-v="f03" data-t="1260">F3 21:00</a>.</td></tr>
+        <tr><th>Ubicación</th><td>VAH, VAL y POC de los perfiles cash, gaps sin rebalancear, low volume nodes, números redondos (30.000, 31.000, 32.000) y el POC de delta del movimiento <a class="ts" data-v="f03" data-t="1455">F3 24:15</a>.</td></tr>
+        <tr><th>Confirmación</th><td>COT (non-commercials): sesgo de largo plazo + cambio de la última publicación <a class="ts" data-v="f03" data-t="265">F3 4:25</a>. Flip del perfil: cierre de la cash por debajo o por encima de todo el perfil <a class="ts" data-v="f02" data-t="175">F2 2:55</a>.</td></tr>
+        <tr><th>Entrada</th><td>Desde ventaja (en el rebalanceo hacia la zona), nunca persiguiendo. Con order flow: Nasdaq Effort, big trades, golpe al muro.</td></tr>
+        <tr><th>Stop</th><td>La invalidación del plan: una cash que cierra del otro lado del nivel clave <a class="ts" data-v="f06" data-t="840">F6 14:00</a>.</td></tr>
+        <tr><th>Objetivo</th><td>Gaps y niveles sin rebalancear, el VAH o VAL contrario, los números redondos, y la proyección o el extended average del IB <a class="ts" data-v="f06" data-t="1730">F6 28:50</a>.</td></tr>
+        <tr><th>Gestión</th><td>No FOMO <a class="ts" data-v="f06" data-t="715">F6 11:55</a>. Candle frame para subir el stop <a class="ts" data-v="f06" data-t="2040">F6 34:00</a>. En rango, ping-pong con objetivos cortos <a class="ts" data-v="f10" data-t="1320">F10 22:00</a>.</td></tr>
+        <tr><th>Cuándo NO operar</th><td>Contra el profile framing <a class="ts" data-v="f02" data-t="60">F2 1:00</a>. Por noticias <a class="ts" data-v="f05" data-t="1130">F5 18:50</a>. Con stops finos dentro de un rango <a class="ts" data-v="f10" data-t="1820">F10 30:20</a>. Feriados de EE. UU. Y con expectativas de verano: julio y agosto, menos volumen <a class="ts" data-v="f08" data-t="1790">F8 29:50</a>.</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+<!--NEW-FICHAS-->
+</main>
+
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot">
+  <p>Guía de estudio hecha a partir de las grabaciones del curso de Fabio Valentini. Las traducciones y los subtítulos son una interpretación del audio original en inglés y pueden tener errores de transcripción. El propio Fabio repite que el contenido es educativo y que no es asesoría financiera.</p>
+</footer>
+
+<script src="clips.js?v=10"></script>
+<script src="clips2.js?v=10"></script>
+<script src="subs.js?v=10"></script>
+<script src="subs2.js?v=10"></script>
+<script src="subs3.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

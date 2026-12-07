@@ -1,0 +1,181 @@
+// Subtítulos en español de los clips (traducción propia del audio original en inglés).
+// Formato: [inicio_seg, fin_seg, "texto"] relativo al inicio de cada clip.
+window.SUBS = {
+  c01: [
+    [0, 4.6, "Creo que me llevará unos 20, máximo 30 minutos explicar el modelo"],
+    [4.6, 10.2, "y después pasamos a la práctica."],
+    [10.2, 16.2, "Prácticamente tienen tres modelos. Quiero que guarden esto."],
+    [16.2, 24.6, "Tienen el modelo en el que el mercado está en fase de balance."],
+    [24.6, 39, "Este modelo funciona muy bien cuando el precio queda cerrado dentro de la sesión cash anterior."],
+    [39, 48.8, "Y con esto se puede ganar mucho dinero operando la absorción en el techo con los big trades."],
+    [48.8, 50.3, "¿Cuántos de ustedes hicieron esto?"],
+    [50.3, 60, "Miren el chat: ya están exprimiendo la absorción de los vendedores en la caída."]
+  ],
+  c02: [
+    [0, 4.9, "Así les será muy fácil recibir mi apoyo."],
+    [4.9, 8.4, "Ahora estoy hablando de la sesión cash."],
+    [8.4, 12.7, "Lo hago fácil, denme un segundo y les doy esta explicación."],
+    [12.7, 19.2, "Esta es la fase alcista, esta es la fase bajista."],
+    [19.2, 25.8, "La otra oportunidad que pueden tener es esta:"],
+    [25.8, 34.2, "Tienen absorción en el techo: uno, dos."],
+    [34.2, 46.1, "Tienen absorción en el piso: hacen fade de la absorción del piso para volver aquí…"],
+    [46.1, 54, "…o sea, al POC. Pero con la absorción del techo quieren ir al value area low…"],
+    [54, 57.2, "…y a una posible ruptura."],
+    [57.2, 59.5, "¿Por qué?"],
+    [59.5, 65, "Se lo explico: para decidir si juegan este juego con la sesión cash…"]
+  ],
+  c03: [
+    [0, 0.9, "Esta plantilla es la que uso para hacer profile framing."],
+    [0.9, 8.5, "Cuando hacemos profile framing queremos entender quién domina el mercado."],
+    [8.5, 20.4, "Si esta es la distribución gaussiana de la sesión del lunes…"],
+    [20.4, 31.4, "…esta es la del martes, y esta es la del miércoles…"],
+    [31.4, 41.9, "¿Qué me está diciendo el mercado? Díganmelo en el chat."],
+    [41.9, 47.4, "El valor se está construyendo hacia arriba. Si el valor sube, hago profile framing…"],
+    [47.4, 54.5, "…y marco las mejores zonas: marco este value area low, que además se solapa…"],
+    [54.5, 60.7, "…con el value area high anterior. Y si al día siguiente el mercado vuelve a este VAL…"],
+    [60.7, 66.9, "…de la sesión cash, no solo tengo el regreso al POC, también tengo…"],
+    [66.9, 71, "…el movimiento hasta el value area high y la continuación."],
+    [71, 75, "Exactamente aquí es cuando quiero usar este modelo. ¿Queda claro?"]
+  ],
+  c04: [
+    [0, 5.2, "…en cómo profundizar en la micro-mecánica: la interacción de las órdenes…"],
+    [5.2, 12.7, "…y su ubicación. Para los que lo siguen, el modelo de momentum era este:"],
+    [12.7, 25.1, "Tenemos un balance. Puede ser el perfil de sesión, es decir, la sesión cash actual."],
+    [25.1, 30.6, "La sesión cash empieza aquí y muestra al mercado moviéndose así…"],
+    [30.6, 39.7, "…y luego lo rompen. Y cuando lo rompen, tienen un posible setup de momentum."],
+    [39.7, 48, "Cuando se vuelvan avanzados, estos modelos funcionan increíble…"],
+    [48, 52.6, "…porque están construidos sobre el lenguaje del mercado, no sobre…"],
+    [52.6, 60.7, "…optimizar parámetros. Ya avanzados, también pueden usar el perfil fijo (fixed profile)."],
+    [60.7, 65, "¿Cuántos usan el perfil fijo? Es increíble, increíble porque…"]
+  ],
+  c05: [
+    [0, 10.7, "…es el estudio de la velocidad de estos participantes. Así que le agregué la confluencia de…"],
+    [10.7, 19.1, "…la velocidad de las órdenes, lo que se llama speed of tape. ¿Quieren ver qué clase de truco es?"],
+    [19.1, 28.2, "Vamos a lo de hoy. Miren este truco: abren el gráfico y en el nivel…"],
+    [28.2, 33.2, "…que les muestro, esta fue la mejor oportunidad de hoy en la apertura."],
+    [33.2, 40.7, "Lamentablemente estaba preparando el live, así que no tuve tiempo. Pero…"],
+    [40.7, 50.9, "…cuando ven que el mercado les da no solo un nivel de agresión grande y fuerte…"],
+    [50.9, 59.8, "…sino además un clúster de velocidad de órdenes de compra: miren cuántos bloques hay…"],
+    [59.8, 68.7, "…y cómo se confirman estos big trades. Miren este 60, bloqueó el nivel."],
+    [68.7, 74.8, "Miren estas órdenes grandes, miren este speed of tape. ¿Qué les dice el mercado?"],
+    [74.8, 80, "No solo tienen un clúster increíble de órdenes agresivas en este nivel…"]
+  ],
+  c06: [
+    [0, 1.4, "…romper el value area low y bajar, porque los compradores intentaron salvar el precio…"],
+    [1.4, 10, "…pero fallaron. Recuerden que marcamos toda esta zona: aquí…"],
+    [10, 16, "…es donde quieren entender la batalla. Esto es de 1 minuto; también pueden usar…"],
+    [16, 28, "…el gráfico de rango. ¿Me comentan esto? 60 y 65: el 65 abajo de la vela…"],
+    [28, 32.6, "…el 60 en el cuerpo. La vela cierra vendedora. Miren cuánto están peleando…"],
+    [32.6, 41.7, "…están decidiendo, es un punto de decisión. Están bajos en la curva…"],
+    [41.7, 51.7, "…y no solo eso, además el mercado, en este caso…"],
+    [51.7, 69.7, "…está sobreextendido a la baja. Este es un momento para esperar…"],
+    [69.7, 80.2, "…a que alguien gane la batalla limpiamente. ¿Quién ganó esta batalla?"],
+    [80.2, 88.2, "¿Quién ganó? Digamos que tomaron un break-even y 3R…"],
+    [88.2, 90, "¿Es un 1:2 que pueden intentar? Claro que sí."]
+  ],
+  c07: [
+    [0, 4.1, "Tomo un vaso de agua y vuelvo. ¿Qué están haciendo? Vean lo importante que es…"],
+    [4.1, 10.8, "…enmarcar el nivel, y también entender dónde…"],
+    [10.8, 17.1, "…poner el break-even. Adivinen: nos sacó en cero, en cero. Seguimos…"],
+    [17.1, 28.3, "…con 3,5R de ganancia. ¿Por qué puse el break-even y el punto de riesgo cero en 65?"],
+    [28.3, 41.4, "¿Qué creen? Porque aquí es donde los compradores fueron completamente absorbidos."],
+    [41.4, 48.2, "Así que es un nivel donde podías esperar ver a los vendedores…"],
+    [48.2, 60, "…volver a entrar. Veamos dónde estamos en el marco (frame)…"]
+  ],
+  c08: [
+    [0, 3.3, "De todo esto, solo necesitan tres reglas. Síganlas y les prometo…"],
+    [3.3, 8.3, "…que al menos van a sobrevivir. Aunque no sepan analizar…"],
+    [8.3, 13, "…ni convertir lo que enseño en una ventaja, al menos no van a dañar…"],
+    [13, 22.8, "…su cuenta. Primer punto: no el resultado del día, sino el proceso del día."],
+    [22.8, 37.7, "Segundo punto: los detonantes emocionales se pagan en dólares, sin descuento."],
+    [37.7, 42.3, "Si no estás en condiciones de ir al mercado —discutiste con tu familia…"],
+    [42.3, 46.6, "…con tu pareja, con tu padre— te quedas fuera del mercado. No hay vuelta."],
+    [46.6, 52.9, "La única vez que perdí más de lo esperado en mi vida…"],
+    [52.9, 58.9, "…fue cuando perdí a alguien de mi familia. Operé enojado…"],
+    [58.9, 65, "…sin que me importara nada, y perdí el triple del drawdown máximo… no del día, de la semana."]
+  ],
+  c09: [
+    [0, 2.8, "…dónde está el lock-in de los vendedores. Este es un patrón que también quiero…"],
+    [2.8, 7.9, "…cubrir hoy. Me tomo un minuto para explicarlo, porque es el patrón…"],
+    [7.9, 15.5, "…que me hizo ganar muchísimo dinero el año pasado. Es este:"],
+    [15.5, 21.7, "Digamos que tienen una absorción aquí: muchos compradores agresivos empujando…"],
+    [21.7, 32.1, "…que no logran romper el techo. Esto se vuelve una subasta fallida (failed auction)."],
+    [32.1, 37.4, "Luego, la primera confirmación de que esta absorción funcionó es cuando…"],
+    [37.4, 45.1, "…aparece agresión de vendedores agresivos que…"],
+    [45.1, 51.6, "…bloquean (lock-in) el movimiento. Tenemos compradores absorbidos y vendedores agresivos con resultado."],
+    [51.6, 59.1, "Podemos tomar un corto. El trade que más dinero me dio en 2025…"],
+    [59.1, 67.7, "…es el test de este nivel con la confirmación de compradores absorbidos."],
+    [67.7, 78.8, "Razonen conmigo: absorción en el techo, agresión que tiene resultado…"],
+    [78.8, 85.9, "…compradores sin continuación, agresión premiada y compradores absorbidos otra vez."],
+    [85.9, 90, "Tienen tres datos de order flow apuntando en la misma dirección."]
+  ],
+  c10: [
+    [0, 8.9, "Esto es lo que les quería mostrar. Si no está claro, pregunten. Absorción…"],
+    [8.9, 16.5, "…en el techo, vendedores agresivos: 165 contratos, muy fuerte. El mercado intenta romper…"],
+    [16.5, 24.9, "…este nivel con unos 1.400–2.000 contratos en total, y falla siempre. Esta es su oportunidad…"],
+    [24.9, 31.7, "…de entrar con un stop loss súper pequeño: se cubren por encima de la zona…"],
+    [31.7, 40.2, "…y apuntan a un 1:4,5. Alguien en el chat notó que es exactamente…"],
+    [40.2, 46.2, "…el mismo modelo que usé en la sesión de 50.000 $ en YouTube: absorción…"],
+    [46.2, 54.6, "…en el techo y entrada cuando la agresión colapsa. Esto es de hoy."],
+    [54.6, 55, "La sesión de YouTube fue el 2 de diciembre."]
+  ],
+  c11: [
+    [0, 6.9, "…cada vez que ven que su nivel no aguanta y los vendedores fueron absorbidos…"],
+    [6.9, 13.8, "…como aquí, por ejemplo. ¿Qué les dice esta información, este bloque?"],
+    [13.8, 33.5, "¿Sube o no? ¿Squeeze al alza o no? Estos compradores fueron premiados, la vela…"],
+    [33.5, 38.9, "…cerró alcista, rompimos este nivel y hay un clúster enorme entre aquí y…"],
+    [38.9, 48.9, "…la zona de abajo. Están haciendo squeeze del techo. ¿Estos vendedores, absorbidos o no?"],
+    [48.9, 52.6, "Este es el patrón que suelo tomar: el squeeze. ¿Vendedores absorbidos?"],
+    [52.6, 63, "Absorbidos. Vean cómo se comporta el mercado: vendedor absorbido…"],
+    [63, 70.3, "…compradores confirmados. Aunque entren aquí y no aquí, sigue siendo un gran recorrido."],
+    [70.3, 75, "No siempre necesitan hacer 1:3 o 1:4. Veamos el siguiente nivel…"]
+  ],
+  c12: [
+    [0, 6, "…objetivo final, hay un movimiento más grande."],
+    [6, 17.6, "¿Cómo escalo cuando tengo razón? Ya lo expliqué; ahora quiero ver cómo se desarrolla el precio y el volumen."],
+    [17.6, 30.3, "Recuérdenme que falta: gestión de posición, el tercer modelo y el Deep Effort."],
+    [30.3, 37.1, "Chicos, lo que les dije: cuando salen de una fase de compresión tienen momentum."],
+    [37.1, 45, "Miren esta sola vela, qué agresiva es, qué agresiva…"],
+    [45, 54.8, "Lo que les dijo el mercado: compradores atascados arriba, vendedores…"],
+    [54.8, 61.8, "…atascados abajo, resultado de los compradores confirmado, y ahora el mercado viene a…"],
+    [61.8, 72.9, "…testear: cierra la ineficiencia, toca el nivel y lo cierra con esta absorción."],
+    [72.9, 81.1, "Así que aquí habría estado su punto de llenado (fill)…"],
+    [81.1, 85, "Miren esta agresión de vendedores, el speed of tape: los vendedores están cargando…"]
+  ],
+  c13: [
+    [0, 3.7, "…un punto de control de los vendedores que marcamos. Claro, lo repito."],
+    [3.7, 11.7, "Los tres catalizadores principales que miro son estos: primero necesito un…"],
+    [11.7, 27.1, "…área que pueda calificar desde el profile framing: el value area high, el value area…"],
+    [27.1, 34.6, "…low o el POC. O sea, una zona sensible desde el punto de vista del profile framing."],
+    [34.6, 47.7, "La segunda forma es la observación de la interacción de órdenes usando…"],
+    [47.7, 58.8, "…los Deep Trades. Ejemplo: aquí tengo una absorción muy fuerte…"],
+    [58.8, 66.2, "…de los vendedores, dos veces. Para mí esta es una zona de compra fuerte."],
+    [66.2, 72.8, "Esta zona horizontal es de compra fuerte, aunque esté encerrado en este rango."],
+    [72.8, 79.1, "Si estoy aquí y veo el resultado con esta agresión, esta es…"],
+    [79.1, 84.4, "…una zona de compra fuerte. Si estoy aquí y veo la absorción, es zona de compra fuerte."],
+    [84.4, 100, "Así puedo usar esto para calificar mi área. Les doy algunos ejemplos…"]
+  ],
+  c14: [
+    [0, 5.1, "Así puedo calificar mi área. Ejemplo: si aquí…"],
+    [5.1, 22.1, "…tengo absorción constante de órdenes de compra agresivas en el techo, tengo o bien…"],
+    [22.1, 31.5, "…el fade de reversión: si quieren ser francotiradores con un sistema sostenible…"],
+    [31.5, 37.8, "…aunque su win rate sea más bajo, operan el fade con stop loss arriba…"],
+    [37.8, 43.7, "…e intentan tomar el inicio del movimiento por un riesgo/beneficio enorme."],
+    [43.7, 54.7, "Si quieren un win rate alto, como hoy, operan el confirmed fade…"],
+    [54.7, 62.6, "…setup. El confirmed fade es esperar a que los vendedores agresivos…"],
+    [62.6, 68.7, "…tomen el control del movimiento que ustedes calificaron: hubo distribución, control…"],
+    [68.7, 79.4, "…de los vendedores, marcan esta zona y entonces entran."],
+    [79.4, 80, "La tercera forma de calificar un área es el delta profile de rango fijo…"]
+  ],
+  c15: [
+    [0, 4.1, "…vienen del price action, les encanta y son buenos operándolo…"],
+    [4.1, 9.6, "…y dicen: «Fabio, quiero mi modelo de price action, pero ejecutado con precisión»."],
+    [10.5, 18.2, "Pueden razonar con el área controlada. ¿Qué es un área controlada? Se lo explico."],
+    [20.3, 28.4, "Déjenme dibujar aquí y se lo explico."],
+    [32.4, 43, "Área controlada es el estudio del área que está controlando el precio."],
+    [43, 51.4, "Ejemplo: esta oferta (supply)…"],
+    [54, 65.5, "…controla el precio mientras no la rompamos. Esta demanda controla el área…"],
+    [66.8, 78.8, "…mientras no la rompamos. ¿Cuándo puedo decir que esta demanda pesa más que esta oferta?"],
+    [78.8, 85, "Cuando este nivel se rompe."]
+  ]
+};

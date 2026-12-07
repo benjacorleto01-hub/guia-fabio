@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist · Guía Order Flow (Fabio Valentini)</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+
+<section class="page-hero">
+  <p class="crumbs reveal">Sección <b>7</b> de 7</p>
+  <h1>Checklist, diferencias y glosario</h1>
+  <p class="lead reveal">Lo que tiene que cumplirse antes de dar clic, los puntos donde los videos dicen cosas distintas (con su fecha) y el vocabulario básico.</p>
+</section>
+<nav class="subnav" aria-label="En esta sección"><div class="wrap"><a href="#checklist">Checklist</a><a href="#diferencias">Diferencias entre videos</a><a href="#glosario">Glosario</a></div></nav>
+
+<main>
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist" class="wrap">
+  <h2 class="reveal">Checklist de entrada</h2>
+  <p class="sub reveal">Tiene que cumplirse todo antes de dar clic. Lo que marques queda guardado en este navegador.</p>
+  <div class="check reveal">
+    <h4>A · Antes de la sesión (sesgo)</h4>
+    <label><input type="checkbox"> Revisé el COT de la semana (non-commercials): sesgo de largo plazo y cambio de la última publicación en S&amp;P, NASDAQ, Dow y Russell.</label>
+    <label><input type="checkbox"> Hice el profile framing de las sesiones cash: sé si el valor se construye arriba, abajo o en balance, y si el POC sube o baja.</label>
+    <label><input type="checkbox"> Tengo escritos el nivel clave de la semana y dos escenarios, con el punto de invalidación (cierre de la cash del otro lado).</label>
+    <label><input type="checkbox"> Ayer el NASDAQ no se movió más de un 2 % (si se movió, hoy solo observo).</label>
+    <label><input type="checkbox"> Mi estado emocional está bien y no llegué a 3 stop loss hoy.</label>
+    <h4>B · En la sesión (dirección y ubicación)</h4>
+    <label><input type="checkbox"> Esperé los primeros 30 minutos y marqué el máximo y el mínimo del IB.</label>
+    <label><input type="checkbox"> El trade va a favor del IB y del profile framing (si es en contra: menos riesgo y máximo 2 por sesión).</label>
+    <label><input type="checkbox"> Sé si el día es de tendencia (momentum) o rotacional (dentro del rango) y elegí el modelo que corresponde.</label>
+    <label><input type="checkbox"> El área está calificada: VAH, VAL o POC, el nivel de máxima agresión (delta outlier), absorción previa o el origen del movimiento.</label>
+    <label><input type="checkbox"> No estoy en la zona muerta del rango ni pegado a un muro de órdenes en contra.</label>
+    <h4>C · Gatillo de order flow</h4>
+    <label><input type="checkbox"> Veo <b>absorción</b> (esfuerzo sin resultado) del lado contrario: un golpe al muro.</label>
+    <label><input type="checkbox"> Veo que mi lado toma el control: big trades con resultado, delta flip acelerando, vela de confianza o área del Nasdaq Effort.</label>
+    <label><input type="checkbox"> Para momentum: hay <b>speed of tape</b> (barras verde o morado intenso).</label>
+    <label><input type="checkbox"> Si hay noticias o mucha volatilidad: esperé el cierre de la vela y no estoy operando la noticia.</label>
+    <h4>D · Plan del trade</h4>
+    <label><input type="checkbox"> El stop va detrás de la zona o de la agresión, y el tamaño sale del riesgo fijo: contratos = riesgo ÷ (ticks × 5 $).</label>
+    <label><input type="checkbox"> El objetivo es un nivel real: POC, VA contrario, muro de liquidez, número redondo, nivel de protección o extended average.</label>
+    <label><input type="checkbox"> Sé dónde paso a break-even (el nivel cercano que confirma la idea) y dónde tomo el primer parcial.</label>
+    <label><input type="checkbox"> Sé qué me hace salir antes: cuando el otro lado empieza a tener resultado.</label>
+    <div class="check-foot"><span id="checkCount">0 / 18</span><button id="checkReset">Reiniciar</button></div>
+  </div>
+</section>
+
+<!-- ============ CONTRADICCIONES ============ -->
+<section id="diferencias" class="wrap">
+  <h2 class="reveal">Diferencias entre los videos</h2>
+  <p class="sub reveal">Los videos no se contradicen en las reglas de fondo, pero hay matices. Se dejan separados, con la fecha de cada sesión, para que no se mezclen:</p>
+  <div class="diffs">
+    <div class="diff reveal"><h4>Objetivo: muchos R chicos o un trade enorme</h4><p><b>20-ene (P1):</b> presenta las dos opciones como válidas, sumar 1:2 y 1:3 o buscar un 1:20 para hacer la semana <a class="ts" data-v="1" data-t="4920">1:22:00</a>.<br><b>22-ene (P2):</b> dice que él personalmente <b>no</b> sostiene el trade por todo el movimiento porque devolver la ganancia "lo vuelve loco". Prefiere varios 1:3 a 1:5 <a class="ts" data-v="2" data-t="5340">1:29:00</a>.</p></div>
+    <div class="diff reveal"><h4>Momentum dentro de un balance</h4><p><b>20-ene (P1):</b> en un mercado lateral las rupturas sin speed of tape hacen perder dinero <a class="ts" data-v="1" data-t="3480">58:00</a>.<br><b>22-ene (P2):</b> se puede, pero <b>no justo</b> en el VAH o el VAL, porque las órdenes agresivas chocan con el muro de órdenes limit y te dejan en consolidación <a class="ts" data-v="2" data-t="2880">48:00</a>.</p></div>
+    <div class="diff reveal"><h4>Límite del día</h4><p><b>20-ene (P1):</b> en un día ultra lateral se fija "máximo dos ejecuciones más" para proteger lo ganado <a class="ts" data-v="1" data-t="7080">1:58:00</a>.<br><b>22-ene (P2):</b> la regla general es un máximo de 3 stop loss al día <a class="ts" data-v="2" data-t="4210">1:10:10</a>.</p></div>
+    <div class="diff reveal"><h4>Win rate del fade (dentro del mismo P2)</h4><p><b>22-ene (P2):</b> en un momento dice ~30-35 % <a class="ts" data-v="2" data-t="2190">36:30</a> y más adelante 35-40 % <a class="ts" data-v="2" data-t="5970">1:39:30</a>. Tómalo como un rango aproximado de 30-40 %.</p></div>
+    <div class="diff reveal"><h4>Reversión contra la tendencia</h4><p><b>20-ene (P1):</b> en un día de balance, el modelo principal es la reversión a la media dentro del valor, del VAL al POC <a class="ts" data-v="1" data-t="1080">18:00</a>.<br><b>14-abr (P4):</b> si el IB lo ganó un lado, se priorizan los AAA a favor y las reversiones en contra se limitan a <b>2 por sesión</b> con menos riesgo <a class="ts" data-v="p4a" data-t="6980">1:56:20</a>. No es una contradicción: en abril el mercado pasó a ser de tendencia y agregó el filtro del IB.</p></div>
+    <div class="diff reveal"><h4>Objetivo: niveles o R:R fijo</h4><p><b>14-abr (P4):</b> "no me gusta ir con un R:R fijo", el objetivo es el nivel sensible siguiente <a class="ts" data-v="p4a" data-t="1860">31:00</a>.<br><b>Prop Scalping (backtest):</b> el modelo de fondeo usa <b>1:1 fijo</b> a propósito, porque busca una tasa de acierto alta <a class="ts" data-v="pst" data-t="0">0:00</a>. Son dos modelos distintos para objetivos distintos.</p></div>
+    <div class="diff reveal"><h4>La sesión de Londres</h4><p><b>Fin de enero (P3):</b> no opera Londres porque no le da momentum y se queda atrapado <a class="ts" data-v="p3" data-t="1325">22:05</a>. <b>04-may (F3):</b> repite que solo opera Nueva York.<br><b>14-abr (P4):</b> cuenta que el día anterior hizo un "sniper" en Londres con su cuenta chica de pruebas <a class="ts" data-v="p4a" data-t="0">0:00</a>. La regla general sigue siendo Nueva York; Londres fue una excepción.</p></div>
+    <div class="diff reveal"><h4>Gráfico para el IB y la ejecución</h4><p><b>22-ene (P2):</b> 1 minuto, y 40 u 80 de rango cuando el mercado está lateral <a class="ts" data-v="2" data-t="4560">1:16:00</a>. <b>04-may (F3):</b> "solo 1 minuto y 40 de rango".<br><b>25-may (F4):</b> para el IB recomienda <b>5 minutos o 40 de rango</b>, porque en 1 minuto hay muchas rupturas falsas <a class="ts" data-v="f04" data-t="1260">21:00</a>. Usa 5 min para el IB y 1 min o rango para ejecutar.</p></div>
+    <div class="diff reveal"><h4>Cuándo se mueve el NASDAQ</h4><p><b>14-abr (P4) y antes:</b> el IB funciona porque la tendencia sale en la sesión de Nueva York.<br><b>15-jun (F7):</b> en los últimos 6–9 meses gran parte del recorrido del NASDAQ llegó <b>de noche</b> ("la olla a presión"), y está estudiando una variante del IB que proyecte la noche <a class="ts" data-v="f07" data-t="820">13:40</a>. Es una observación nueva, todavía sin un modelo cerrado.</p></div>
+  </div>
+</section>
+
+<!-- ============ GLOSARIO ============ -->
+<section id="glosario" class="wrap">
+  <h2 class="reveal">Glosario rápido</h2>
+  <dl class="gloss reveal">
+    <dt>Absorción</dt><dd>Agresión (órdenes de mercado) que no mueve el precio porque órdenes limit pasivas la frenan. Es esfuerzo sin resultado.</dd>
+    <dt>Agresión con resultado</dt><dd>Órdenes de mercado grandes que sí mueven el precio y hacen que la vela cierre a su favor.</dd>
+    <dt>Big trades / Deep Trades</dt><dd>Burbujas que marcan órdenes agresivas filtradas por tamaño (él usa 60 contratos en NQ). Verde son compradores y morado son vendedores.</dd>
+    <dt>Speed of tape</dt><dd>Histograma de la velocidad a la que entran las órdenes. Solo cuentan las barras de color intenso.</dd>
+    <dt>Profile framing</dt><dd>Comparar los perfiles de volumen de cada sesión para saber hacia dónde se construye el valor.</dd>
+    <dt>VAH / VAL / POC</dt><dd>Value area high y low (zona con ~70 % del volumen) y point of control (el precio con más volumen).</dd>
+    <dt>Subasta fallida</dt><dd>Intento de romper un extremo que es absorbido y no tiene continuación.</dd>
+    <dt>Squeeze</dt><dd>Aceleración repentina cuando un nivel cede y los atrapados tienen que cerrar.</dd>
+    <dt>Bajo/alto en la curva</dt><dd>Dónde está el precio dentro de la distribución del perfil: cerca del VAL o cerca del VAH.</dd>
+    <dt>COT non-commercial</dt><dd>Posicionamiento de los especuladores grandes en el informe semanal de la CFTC.</dd>
+    <dt>IB (initial balance)</dt><dd>El rango de los primeros 30 minutos de la sesión cash. Su ruptura marca el sesgo del día. Tiene niveles estadísticos: nivel de protección, proyección y extended average.</dd>
+    <dt>Extended average</dt><dd>Objetivo estadístico lejano del IB. Se alcanza menos del 35–40 % de las veces, más seguido si vas a favor del profile framing.</dd>
+    <dt>Día rotacional / de tendencia</dt><dd>Rotacional: el esfuerzo no tiene resultado y las rupturas vuelven adentro. De tendencia: las rupturas continúan. Cambia qué modelo usar.</dd>
+    <dt>Nasdaq Effort / Deep Effort</dt><dd>Estudio de Deep Charts basado en el volume spread analysis: marca las áreas donde un lado mueve el precio con poco esfuerzo (control comprador o vendedor). Se usa para el timing.</dd>
+    <dt>Candle framing / candle frame</dt><dd>El profile framing aplicado a cada vela: perfil, value area y porcentaje de delta de la vela.</dd>
+    <dt>Delta flip</dt><dd>Vela que pasa a delta positivo (o negativo) después de una racha del otro lado. Si el porcentaje crece de una vela a otra, "acelera".</dd>
+    <dt>Vela de frenado / de confianza</dt><dd>(Order Track) Frenado: intenta ir hacia un lado y cierra al revés con absorción. Confianza (trust candle): el delta está en el extremo a favor; confirma quién ganó.</dd>
+    <dt>Block and reload</dt><dd>En la misma vela se absorbe a un lado y el otro tiene resultado. Confirma continuación.</dd>
+    <dt>Golpe al muro (punch to the wall)</dt><dd>Agresión repetida contra un nivel que no logra moverlo porque hay liquidez pasiva del otro lado.</dd>
+    <dt>Delta outlier</dt><dd>El nivel horizontal con la agresión más extrema de una distribución. Es el área de mayor probabilidad cuando no hay dirección.</dd>
+    <dt>Zona muerta</dt><dd>El medio del rango, donde no aparecen big trades. No se opera.</dd>
+    <dt>Commercials / non-commercials / non-reportable</dt><dd>Coberturistas (van contra la tendencia) / especuladores grandes y direccionales (los que se siguen) / retail (suele equivocarse).</dd>
+    <dt>Persistencia de sesión</dt><dd>La tendencia del NASDAQ a construir sobre la sesión cash anterior más seguido de lo que revierte.</dd>
+    <dt>Naranja / gris (plantilla de perfil)</dt><dd>Naranja: valor aceptado (value area). Gris: intento de precio que nadie aceptó (cola).</dd>
+  </dl>
+</section>
+</main>
+
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot">
+  <p>Guía de estudio hecha a partir de las grabaciones del curso de Fabio Valentini. Las traducciones y los subtítulos son una interpretación del audio original en inglés y pueden tener errores de transcripción. El propio Fabio repite que el contenido es educativo y que no es asesoría financiera.</p>
+</footer>
+
+<script src="clips.js?v=10"></script>
+<script src="clips2.js?v=10"></script>
+<script src="subs.js?v=10"></script>
+<script src="subs2.js?v=10"></script>
+<script src="subs3.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

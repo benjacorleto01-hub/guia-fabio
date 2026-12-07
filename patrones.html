@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrones (PDF) · Guía Order Flow (Fabio Valentini)</title>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+
+<section class="page-hero">
+  <p class="crumbs reveal">Sección <b>5</b> de 7</p>
+  <h1>Patrones de los PDFs, explicados</h1>
+  <p class="lead reveal">Los dos documentos del curso: <b>"Neural pattern recognition"</b> (sus publicaciones con los patrones dibujados) y <b>"Setups Unconscious Competence"</b> (8 escenarios sobre gráficos reales). Los PDFs casi no tienen texto, solo títulos y etiquetas: aquí va cada imagen con la lectura paso a paso según los modelos de los videos.</p>
+</section>
+<nav class="subnav" aria-label="En esta sección"><div class="wrap"><a href="#leer">Cómo leer los gráficos</a><a href="#neural">Neural pattern recognition</a><a href="#escenarios">Los 8 escenarios</a><a href="#tamano">Calcular el tamaño</a></div></nav>
+
+<main>
+
+<section id="leer" class="wrap">
+  <h2 class="reveal">Antes de empezar: cómo leer estos gráficos</h2>
+  <div class="grid3">
+    <div class="rule reveal"><h4>Burbujas verdes</h4><p><b>Compradores agresivos</b> (órdenes a mercado que compran) filtrados por tamaño. El número es la cantidad de contratos: Fabio filtra desde 60 en NQ.</p></div>
+    <div class="rule reveal"><h4>Burbujas moradas / rojas</h4><p><b>Vendedores agresivos</b>. En los dibujos del PDF 1 son rojas; en los gráficos reales de Deep Charts son moradas.</p></div>
+    <div class="rule reveal"><h4>Burbuja sin resultado = absorción</h4><p>Si aparece una burbuja grande y el precio <b>no avanza</b> hacia ese lado (deja mecha o se da vuelta), alguien con órdenes limit la absorbió. Ese nivel es un <b>muro</b>.</p></div>
+    <div class="rule reveal"><h4>Burbuja con resultado = agresión</h4><p>Si la burbuja empuja el precio y la vela cierra a su favor, es <b>agresión con resultado</b>: ese lado tiene el control.</p></div>
+    <div class="rule reveal"><h4>Cajas de colores</h4><p>Las zonas marcadas son niveles horizontales donde pasó algo importante (absorción, agresión). Son los lugares donde se busca la entrada o el objetivo.</p></div>
+    <div class="rule reveal"><h4>Caja verde y roja</h4><p>Es la herramienta de riesgo: rojo es el stop, verde es el objetivo. Arriba dice "BUY/SELL contratos | R:R" y abajo el riesgo en dólares y en ticks.</p></div>
+  </div>
+</section>
+
+<section id="neural" class="wrap">
+  <h2 class="reveal">Neural pattern recognition</h2>
+  <p class="sub reveal">Publicaciones de Fabio (27 de enero y 11 de marzo) con los patrones en su forma más limpia. Úsalos para "entrenar el ojo": son los mismos modelos de la sección Modelos, dibujados sin ruido.</p>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/aaa.jpg" alt="Setup AAA+ de 2026: venta en compradores absorbidos sobre el VAH"><figcaption>Neural pattern recognition · 11 de marzo · "Mi AAA+ para 2026"</figcaption></figure>
+    <div>
+      <span class="tag-src">Su setup favorito</span>
+      <h3>El AAA+: compradores absorbidos arriba del value area high</h3>
+      <p>Lo que escribe: compradores absorbidos arriba de la distribución del perfil, por encima del value area high, con un <b>test que confirma la absorción con big trades</b>, y el take profit en el VAL. "Si solo pudiera operar un setup toda la vida, sería este."</p>
+      <div class="howto">
+        <span>Cómo se hace</span>
+        <h4>Paso a paso con los números del gráfico</h4>
+        <ol>
+          <li>Traza el perfil de la distribución (de la sesión o un perfil fijo sobre el rango). Marca el <b>VAH</b>, el <b>POC</b> y el <b>VAL</b>.</li>
+          <li>Espera que el precio <b>salga por encima del VAH</b>. Ahí aparecen compradores agresivos (burbujas verdes) que <b>no logran seguir subiendo</b>: están absorbidos. Marca esa zona.</li>
+          <li>No vendas todavía. Espera que el precio <b>vuelva a testear</b> la zona y que aparezcan otra vez big trades compradores sin resultado. Esa es la confirmación.</li>
+          <li>Vende en el test con el stop justo arriba de la zona. En el gráfico: <span class="num">SELL 4,84 contratos</span>, stop de <span class="num">62 ticks = −1.500 $</span>.</li>
+          <li>Objetivo en el <b>VAL</b>, al otro lado de la distribución: <span class="num">314 ticks = +7.599 $</span>.</li>
+        </ol>
+        <p class="res">Resultado: R:R de <b>5,06</b>. Arriesgas 1.500 $ para buscar 7.600 $, con el stop protegido por un muro que ya demostró que aguanta dos veces.</p>
+      </div>
+      <p>Es el <a href="modelos.html#m3">Modelo 3 (absorción + agresión + re-test)</a> ubicado en el mejor lugar posible: fuera del valor, donde el precio "no debería" quedarse.</p>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/squeeze.jpg" alt="Dibujo del squeeze"><figcaption>Neural pattern recognition · 27 de enero · "Squeeze example"</figcaption></figure>
+    <div>
+      <span class="tag-src">Squeeze</span>
+      <h3>Agresión compradora repetida y una nueva absorción más arriba</h3>
+      <ul>
+        <li><b>"Multiple buyers aggression":</b> varias burbujas verdes en el mismo nivel horizontal (la caja verde). Los compradores defienden y empujan.</li>
+        <li><b>"New higher absorption":</b> más arriba aparecen vendedores (rojo) que no logran bajar el precio: quedan absorbidos <b>por encima</b> de la zona anterior.</li>
+        <li><b>"Entry":</b> la entrada va en esa absorción nueva. El precio sale disparado porque los vendedores atrapados tienen que cerrar.</li>
+      </ul>
+      <div class="howto">
+        <span>Cómo se hace</span>
+        <h4>Checklist rápido del squeeze</h4>
+        <ol>
+          <li>Busca un nivel donde los compradores agresivos aparecieron <b>dos o más veces</b>.</li>
+          <li>Espera un retroceso pequeño donde los vendedores agresivos queden <b>absorbidos más arriba</b> que la vez anterior (mínimos crecientes con absorción).</li>
+          <li>Entra en esa absorción. El stop va debajo de la zona de agresión compradora.</li>
+          <li>Objetivo: el siguiente nivel o muro. En los videos estos trades dan entre 1:3,9 y 1:5.</li>
+        </ol>
+      </div>
+      <p>Más detalle y clips en <a href="modelos.html#m4">Modelo 4 · Squeeze</a>.</p>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/failed_auction.jpg" alt="Dibujo de failed auction en tendencia"><figcaption>Neural pattern recognition · 27 de enero · "Failed auction in run"</figcaption></figure>
+    <div>
+      <span class="tag-src">Subasta fallida</span>
+      <h3>Subasta fallida dentro de una tendencia</h3>
+      <ul>
+        <li><b>"Failed auction":</b> abajo hay una burbuja de venta muy grande que no logra continuar. Los vendedores empujaron y el precio no siguió bajando.</li>
+        <li><b>"Buy cap":</b> enseguida aparece agresión compradora que tapa la caída. Ahí va la <b>entrada</b>.</li>
+        <li><b>"BE point":</b> el nivel de arriba (la caja verde con compradores anteriores). Cuando el precio llega ahí, pasas el stop a <b>break-even</b>.</li>
+        <li>A la izquierda está la escalera de volumen por precio. Muestra dónde se concentró la actividad.</li>
+      </ul>
+      <div class="howto">
+        <span>Cómo se hace</span>
+        <h4>En una tendencia alcista</h4>
+        <ol>
+          <li>Confirma que el mercado va a favor (profile framing alcista, valor construyéndose arriba).</li>
+          <li>Espera un retroceso con <b>una venta agresiva grande que no tiene resultado</b>.</li>
+          <li>Entra cuando los compradores responden (la "tapa"), con el stop debajo de la burbuja de venta fallida.</li>
+          <li>Pasa a break-even en el primer nivel de compradores de arriba y deja correr hacia el máximo.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/abs_aggr.jpg" alt="Dibujo absorción más agresión con entrada y stop"><figcaption>Neural pattern recognition · 27 de enero · "Absorption + Aggression"</figcaption></figure>
+    <div>
+      <span class="tag-src">Absorción + agresión</span>
+      <h3>Dónde va el stop y dónde va la entrada</h3>
+      <ul>
+        <li>Abajo, dentro de la caja verde, una venta grande queda <b>absorbida</b>: ese es el piso. El <b>STOP</b> va debajo de esa absorción.</li>
+        <li><b>"Buyers aggression":</b> los compradores toman el control y el precio sube con resultado.</li>
+        <li><b>"New higher absorption":</b> en el retroceso, los vendedores vuelven a quedar absorbidos, pero más arriba. Ahí está la <b>ENTRY</b>.</li>
+      </ul>
+      <div class="howto">
+        <span>Cómo se hace</span>
+        <h4>Ejemplo con números (NQ mini)</h4>
+        <ol>
+          <li>Absorción de vendedores en <span class="num">25.600</span>. Ahí defines el piso.</li>
+          <li>Los compradores empujan a <span class="num">25.640</span>. Vuelve a <span class="num">25.620</span> y otra venta queda absorbida: <b>entrada en 25.620</b>.</li>
+          <li>Stop debajo de la primera absorción: <span class="num">25.597</span>, es decir <span class="num">23 puntos = 92 ticks</span>.</li>
+          <li>Con riesgo de 1.500 $: contratos = 1.500 / (92 × 5 $) ≈ <span class="num">3 minis</span>.</li>
+        </ol>
+        <p class="res">Los precios de este ejemplo son ilustrativos, para practicar el cálculo. La lógica es la del dibujo.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/abs_frame.jpg" alt="Dibujo absorption frame"><figcaption>Neural pattern recognition · 27 de enero · "Absorption frame"</figcaption></figure>
+    <div>
+      <span class="tag-src">Marco de absorción</span>
+      <h3>El nivel donde empezó el movimiento vuelve a funcionar</h3>
+      <p>Una burbuja compradora grande inicia la subida. Después de un techo, el precio regresa <b>a ese mismo nivel</b> (la caja verde) y ahí las ventas quedan absorbidas.</p>
+      <p>Es la regla del <b>origen del movimiento</b>: el nivel desde donde arrancó la agresión es el primer lugar donde hay que esperar defensa. Marca siempre la zona donde nació el impulso.</p>
+    </div>
+  </article>
+</section>
+
+<section id="escenarios" class="wrap">
+  <h2 class="reveal">Setups Unconscious Competence: los 8 escenarios</h2>
+  <p class="sub reveal">"Competencia inconsciente" es cuando reconoces el setup sin pensarlo. El documento muestra 8 situaciones reales de NQ con etiquetas cortas. Abajo, qué enseña cada una.</p>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc1.jpg" alt="Escenario 1"><figcaption>Escenario 1 · "Liquidity wall" y "Buyers aggression: momentum setups"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 1</span>
+      <h3>Muro de liquidez abajo y agresión compradora que inicia el momentum</h3>
+      <ol>
+        <li><b>Liquidity wall:</b> abajo varias ventas (64, 95, 161, 115) chocan con la caja verde y no la rompen. Es un muro de órdenes limit compradoras.</li>
+        <li>El precio sube y en la línea roja (resistencia) aparece una agresión compradora fuerte: <b>255 y 139</b> contratos que rompen y se sostienen.</li>
+        <li>Esa zona pasa a ser el <b>punto de entrada de momentum</b>: cuando el precio la testea desde arriba, los compradores vuelven a defender (97, 75) y sigue subiendo.</li>
+      </ol>
+      <p>Modelo relacionado: <a href="modelos.html#m2">Momentum</a>.</p>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc2.jpg" alt="Escenario 2"><figcaption>Escenario 2 · "Punch to the wall" y "Failed auction"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 2</span>
+      <h3>Dos golpes al muro y la subasta fallida</h3>
+      <ol>
+        <li><b>Punch to the wall (1):</b> la venta de 69 contratos toca la caja verde y deja una mecha larga. El muro aguanta.</li>
+        <li>El precio se queda pegado al nivel con velas pequeñas: los vendedores no pueden.</li>
+        <li><b>Punch to the wall (2) + failed auction:</b> otro intento (60) queda absorbido y enseguida entran compradores (81, 62). La subasta bajista falló.</li>
+        <li>Entrada larga después de la agresión compradora, con el stop debajo de la caja.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc3.jpg" alt="Escenario 3"><figcaption>Escenario 3 · Compra 4,84 contratos, R:R 3,74</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 3</span>
+      <h3>Largo desde la zona de absorción, R:R 3,74</h3>
+      <ol>
+        <li>Zona verde abajo: los vendedores (60) quedan absorbidos.</li>
+        <li>Agresión compradora (81, 62) y luego otra venta absorbida (106, 62) un poco más arriba: es un <b>mínimo más alto con absorción</b>.</li>
+        <li>Compra en esa absorción: <span class="num">BUY 4,84</span>, stop de <span class="num">62 ticks (−1.500 $)</span>.</li>
+        <li>Objetivo en la línea blanca de arriba: <b>R:R 3,74</b>. En la subida, los compradores siguen apareciendo (60, 117, 61).</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc4.jpg" alt="Escenario 4"><figcaption>Escenario 4 · "Understand deeply the take profit area"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 4</span>
+      <h3>Entender a fondo la zona de take profit</h3>
+      <p>Arriba hay una zona roja donde los compradores grandes (<b>251, 98, 64</b>) se metieron y el precio no subió más: es una zona de <b>compradores absorbidos</b>. Desde ahí sale una caída fuerte.</p>
+      <p>La lección: antes de entrar largo, mira <b>qué hay arriba</b>. Si en tu camino hay una zona así, ese es tu take profit (no más allá), porque ahí hay un muro de vendedores pasivos. Y si ya estás en esa zona, es el lugar del corto del <a href="#neural">AAA+</a>.</p>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc5.jpg" alt="Escenario 5"><figcaption>Escenario 5 · "We're close to the wall" y "Sign of absorption"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 5</span>
+      <h3>Hay absorción, pero el muro está demasiado cerca</h3>
+      <ol>
+        <li><b>Sign of absorption:</b> abajo los vendedores (86, 60) quedan absorbidos en la caja verde. Es una señal larga válida.</li>
+        <li><b>We're close to the wall:</b> pero arriba, muy cerca, está la zona roja (y la línea blanca). El recorrido hasta el muro es corto.</li>
+        <li>Resultado: el R:R no compensa. Fabio lo dice en Pillar 2: "estás muy cerca del muro, no es un setup inteligente".</li>
+        <li>Solo si el muro <b>se rompe con agresión</b> se abre el momentum, y entonces se opera la ruptura, no la absorción de abajo.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc6.jpg" alt="Escenario 6"><figcaption>Escenario 6 · Compra 7,89 contratos, R:R 5,50</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 6</span>
+      <h3>Largo con R:R 5,50</h3>
+      <ol>
+        <li>Antes hubo una venta grande absorbida (319, 104): los vendedores no lograron bajar.</li>
+        <li>En la línea verde aparecen compradores grandes (<b>259</b>) y otra venta absorbida (108).</li>
+        <li>Compra: <span class="num">BUY 7,89</span>, stop de <span class="num">38 ticks (−1.499 $)</span>. Al ser un stop más corto, se pueden usar más contratos con el mismo riesgo.</li>
+        <li>Objetivo en la línea roja: <span class="num">209 ticks = +8.245 $</span>, <b>R:R 5,50</b>. Arriba aparece después un 310 comprador y un 502 vendedor: ahí está el techo.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc7.jpg" alt="Escenario 7"><figcaption>Escenario 7 · "Major absorption"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 7</span>
+      <h3>La absorción mayor: el nivel que manda en el día</h3>
+      <p>Arriba a la izquierda los compradores meten <b>259, 273 y 104</b> contratos y el precio colapsa (165 vendedor, 250 comprador sin resultado). La zona roja queda como <b>absorción mayor</b>.</p>
+      <p>Horas después el precio vuelve exactamente ahí: aparecen 310 compradores y 502 vendedores, y el precio <b>se da vuelta otra vez</b>. Los niveles de absorción grandes no "se olvidan": se respetan durante horas.</p>
+    </div>
+  </article>
+
+  <article class="pat reveal">
+    <figure><img src="media/pdf/sc8.jpg" alt="Escenario 8"><figcaption>Escenario 8 · "Top of the day"</figcaption></figure>
+    <div>
+      <span class="tag-src">Escenario 8</span>
+      <h3>El máximo del día sale de esa zona</h3>
+      <p>Continuación del escenario 7: el rechazo en la zona de absorción mayor (310 / 502) termina siendo el <b>máximo del día</b> y el precio baja toda la sesión.</p>
+      <p>La lección: cuando un muro de absorción ya probado vuelve a rechazar con big trades, puede ser el giro de todo el día. Es el lugar del corto del <a href="#neural">AAA+</a> y del <a href="modelos.html#m3">Modelo 3</a>.</p>
+    </div>
+  </article>
+</section>
+
+<section id="tamano" class="wrap">
+  <h2 class="reveal">Cómo calcular el tamaño (lo que hacen todas las cajas de riesgo)</h2>
+  <div class="howto reveal">
+    <span>Cómo se hace</span>
+    <h4>Riesgo fijo en dólares, contratos variables</h4>
+    <ol>
+      <li>En NQ (E-mini Nasdaq) <b>1 tick = 0,25 puntos = 5 $ por contrato</b>. En el micro (MNQ) 1 tick = 0,50 $.</li>
+      <li>Decide tu riesgo fijo por trade. Fabio usa ~1.500 $ en estos ejemplos (en el video, 2.500 $).</li>
+      <li>Mide el stop en ticks desde la entrada hasta detrás de la zona.</li>
+      <li><b>Contratos = riesgo $ ÷ (ticks de stop × 5 $)</b>.</li>
+    </ol>
+    <p class="res">Comprobación con el PDF: escenario 3, 1.500 ÷ (62 × 5) = <b>4,84 contratos</b>. Escenario 6, 1.500 ÷ (38 × 5) = <b>7,89 contratos</b>. El AAA+: 62 ticks × 5 $ × 4,84 = 1.500 $ de riesgo, y 314 ticks × 5 $ × 4,84 = 7.599 $ de objetivo. Un stop más corto permite más contratos con el mismo riesgo: por eso la precisión del nivel importa tanto.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot">
+  <p>Imágenes tomadas de los PDFs del curso. Las explicaciones son la lectura de esta guía según los modelos que Fabio enseña en los videos; los PDFs solo traen títulos y etiquetas cortas.</p>
+</footer>
+
+<script src="clips.js?v=10"></script>
+<script src="clips2.js?v=10"></script>
+<script src="subs.js?v=10"></script>
+<script src="subs2.js?v=10"></script>
+<script src="subs3.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>
