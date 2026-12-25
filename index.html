@@ -3,90 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía Order Flow · Modelos de entrada de Fabio Valentini</title>
-<link rel="stylesheet" href="style.css?v=10">
+<title>Guía Order Flow</title>
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div id="progress"></div>
 <header class="topbar"></header>
 
-<section class="hero">
-  <p class="kicker reveal">Guía de estudio del curso de order flow de Fabio Valentini (Deep Charts)</p>
+<main class="hub">
+  <p class="kicker reveal">Estudio de order flow</p>
   <h1 class="reveal">Leer el <em class="g">volumen</em>,<br>no adivinar el <em class="p">precio</em>.</h1>
-  <p class="lead reveal">Los modelos de entrada del curso, explicados paso a paso y con ejemplos resueltos de cómo se hacen. Cada paso tiene su clip del video con subtítulos en español o su captura marcada.</p>
-  <div class="hero-stats reveal">
-    <div><b data-count="16">0</b><span>videos estudiados</span></div>
-    <div><b data-count="8">0</b><span>modelos de entrada</span></div>
-    <div><b data-count="107" id="clipCount">0</b><span>clips con subtítulos</span></div>
+  <p class="lead reveal">Los mejores momentos de cada video, recortados, con subtítulos y con lo que hay que hacer paso a paso. Elige un apartado.</p>
+  <div class="doors">
+    <a class="door reveal" href="fabio.html">
+      <img src="media/p1_010900.jpg" alt="">
+      <h2>Fabio Valentini</h2>
+      <p>Solo su curso: fundamentos, 8 modelos de entrada, gestión, patrones, biblioteca de clips y checklist.</p>
+      <span class="go">Entrar →</span>
+    </a>
+    <a class="door v reveal" href="variado.html">
+      <img src="media/or01_poster.jpg" alt="">
+      <h2>Variado</h2>
+      <p>Videos de otros creadores de order flow: ruptura del rango de apertura y gatillos de entrada.</p>
+      <span class="go">Entrar →</span>
+    </a>
   </div>
-  <svg class="hero-svg draw" viewBox="0 0 900 220" aria-hidden="true">
-    <rect x="40" y="70" width="460" height="90" class="zone"/>
-    <line x1="40" y1="115" x2="500" y2="115" class="poc"/>
-    <path class="price" d="M40 140 L70 95 L95 150 L125 85 L150 145 L180 90 L205 150 L240 80 L270 140 L300 95 L330 150 L360 85 L390 145 L420 90 L450 150 L480 100 L510 60 L560 75 L600 30 L650 45 L700 15 L760 20 L860 5"/>
-    <circle cx="450" cy="150" r="10" class="b pop" style="--d:1.6s"/>
-    <circle cx="510" cy="60" r="12" class="b pop" style="--d:1.9s"/>
-    <circle cx="600" cy="30" r="9" class="b pop" style="--d:2.2s"/>
-    <text x="48" y="64" class="lbl">BALANCE</text>
-    <text x="520" y="110" class="lbl g">RUPTURA + SPEED OF TAPE</text>
-  </svg>
-  <a class="scroll-hint" href="#mapa">Baja para empezar ↓</a>
-</section>
-
-<div class="marquee" aria-hidden="true"><div>
-  ABSORCIÓN · AGRESIÓN · BIG TRADES · SPEED OF TAPE · PROFILE FRAMING · POC · VALUE AREA · SQUEEZE · RIESGO CERO · ABSORCIÓN · AGRESIÓN · BIG TRADES · SPEED OF TAPE · PROFILE FRAMING · POC · VALUE AREA · SQUEEZE · RIESGO CERO ·
-</div></div>
-
-<main>
-<section id="mapa" class="wrap">
-  <h2 class="reveal">Mapa de la guía</h2>
-  <p class="sub reveal">Siete secciones, en el orden en que conviene estudiarlas. Al final de cada sección hay un botón para pasar a la siguiente.</p>
-  <div class="map cards">
-    <a href="fundamentos.html" class="card reveal"><span class="n">01</span><h3>Fundamentos</h3><p>Profile framing, el COT y el método semanal de 4 pasos, con la línea de tiempo de las 10 semanas: lo que leyó Fabio y lo que pasó.</p><span class="tag">Empieza aquí</span></a>
-    <a href="modelos.html" class="card reveal"><span class="n">02</span><h3>Modelos de entrada</h3><p>8 modelos: reversión en balance, momentum, absorción + agresión, squeeze, setup AAA, filtro de sesgo con el IB, ejecución en el área y el modelo 1:1 para fondeo. Cada uno con un ejemplo resuelto.</p><span class="tag">El núcleo</span></a>
-    <a href="ejecucion.html" class="card reveal"><span class="n">03</span><h3>Gestión y mente</h3><p>Tamaño de posición, break-even, riesgo cero, límite de stops, y las reglas mentales para no destruir la cuenta.</p><span class="tag">Proteger el capital</span></a>
-    <a href="patrones.html" class="card reveal"><span class="n">04</span><h3>Patrones (PDF)</h3><p>Los dos documentos del curso explicados imagen por imagen: su setup AAA+ y los 8 escenarios de "Unconscious Competence".</p><span class="tag">Entrenar el ojo</span></a>
-    <a href="biblioteca.html" class="card reveal"><span class="n">05</span><h3>Biblioteca de clips</h3><p>Todos los clips con subtítulos, con buscador, y la ficha de cada video con sus timestamps.</p><span class="tag">Consulta rápida</span></a>
-    <a href="checklist.html" class="card reveal hot"><span class="n">✓</span><h3>Checklist</h3><p>Lo que tiene que cumplirse antes de dar clic, las diferencias entre videos y el glosario.</p><span class="tag">Antes de operar</span></a>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="reveal">Cómo usar esta guía</h2>
-  <div class="how-use">
-    <div class="reveal"><p><b>Baja despacio.</b> En las secciones con pasos, el clip o la captura de la derecha cambia según el paso que estás leyendo.</p></div>
-    <div class="reveal"><p><b>Activa el sonido</b> con el botón de arriba si quieres escuchar a Fabio. Los subtítulos en español salen siempre.</p></div>
-    <div class="reveal"><p><b>Pantalla completa</b> con el botón de la esquina del video: así los subtítulos siguen visibles.</p></div>
-    <div class="reveal"><p><b>Los minutos con ▶</b> abren el clip de ese momento. Los que tienen ⏱ son solo una referencia al video original.</p></div>
-    <div class="reveal"><p><b>Las cajas amarillas "Cómo se hace"</b> son ejemplos resueltos, con números, para practicar el modelo por tu cuenta.</p></div>
-    <div class="reveal"><p><b>Usa el checklist</b> antes de cada trade. Lo que marques queda guardado en tu navegador.</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="reveal">Material estudiado</h2>
-  <div class="vid-list reveal">
-    <div><b>Orderflow Pillar 1</b><span>20-ene-2026 · reversión en balance y momentum</span></div>
-    <div><b>Orderflow Pillar 2</b><span>22-ene-2026 · absorción + agresión, squeeze, gestión, reglas mentales</span></div>
-    <div><b>Orderflow Pillar 3</b><span>Fin de enero 2026 · el setup AAA, subasta fallida, salida de trades</span></div>
-    <div><b>Orderflow Pillar 4 (partes 1 y 2)</b><span>14-abr-2026 · filtro de sesgo con el IB y 3 modelos de ejecución</span></div>
-    <div><b>Prop Scalping Model Test</b><span>Backtest del modelo 1:1 para cuentas de fondeo</span></div>
-    <div><b>Profile Framing + Fundamentals</b><span>10 sesiones semanales, del 20-abr al 06-jul-2026 · COT y profile framing</span></div>
-    <div><b>Neural pattern recognition (PDF)</b><span>Patrones dibujados y su setup AAA+ de 2026</span></div>
-    <div><b>Setups Unconscious Competence (PDF)</b><span>8 escenarios sobre gráficos reales</span></div>
-  </div>
-</section>
 </main>
 
-<nav class="page-nav" aria-label="Secciones"></nav>
 <footer class="wrap foot">
-  <p>Guía de estudio hecha a partir de las grabaciones y documentos del curso de Fabio Valentini. Las traducciones y los subtítulos son una interpretación del audio original en inglés y pueden tener errores de transcripción. El propio Fabio repite que el contenido es educativo y que no es asesoría financiera.</p>
+  <p>Material educativo. No es asesoría financiera. Los subtítulos salen de una transcripción automática y pueden tener errores.</p>
 </footer>
 
-<script src="clips.js?v=10"></script>
-<script src="clips2.js?v=10"></script>
-<script src="subs.js?v=10"></script>
-<script src="subs2.js?v=10"></script>
-<script src="subs3.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

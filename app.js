@@ -13,24 +13,41 @@
   }
 
   /* ---------- shared header (same on every page) ---------- */
-  var PAGES = [
-    ['index.html', 'Inicio'],
-    ['fundamentos.html', 'Fundamentos'],
-    ['modelos.html', 'Modelos'],
-    ['ejecucion.html', 'Gestión y mente'],
-    ['patrones.html', 'Patrones (PDF)'],
-    ['biblioteca.html', 'Biblioteca de clips'],
-    ['checklist.html', 'Checklist']
-  ];
+  // Dos apartados separados. Para sumar un video a "Variado": crear su página y agregarla aquí y en variado.html.
+  var SECTIONS = {
+    fabio: [
+      ['fabio.html', 'Inicio'],
+      ['fundamentos.html', 'Fundamentos'],
+      ['modelos.html', 'Modelos'],
+      ['ejecucion.html', 'Gestión y mente'],
+      ['patrones.html', 'Patrones (PDF)'],
+      ['biblioteca.html', 'Biblioteca de clips'],
+      ['checklist.html', 'Checklist']
+    ],
+    variado: [
+      ['variado.html', 'Todos los videos'],
+      ['orb.html', 'Ruptura del rango de apertura'],
+      ['gatillos.html', 'Gatillos de entrada']
+    ]
+  };
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (here.indexOf('.') < 0) here += '.html'; // hosts that hide the extension
+  var section = Object.keys(SECTIONS).filter(function (k) { return SECTIONS[k].some(function (p) { return p[0] === here; }); })[0] || '';
+  var PAGES = SECTIONS[section] || [];
+  if (section) document.body.dataset.section = section;
   var top = document.querySelector('header.topbar');
   if (top) {
     top.innerHTML =
-      '<a href="index.html" class="brand"><span class="dot"></span>Guía Order Flow</a>' +
+      '<a href="index.html" class="brand"><span class="dot"></span><span class="brand-t">Guía Order Flow</span></a>' +
+      '<div class="switch" role="navigation" aria-label="Apartados">' +
+        '<a href="fabio.html"' + (section === 'fabio' ? ' class="on"' : '') + '>Fabio Valentini</a>' +
+        '<a href="variado.html"' + (section === 'variado' ? ' class="on"' : '') + '>Variado</a>' +
+      '</div>' +
       '<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>' +
       '<nav>' + PAGES.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('') + '</nav>' +
       '<button id="soundBtn" class="sound" aria-pressed="false" title="Activar o quitar el sonido de los clips">🔇 Sonido</button>';
     var mb = top.querySelector('.menu-btn');
+    if (!PAGES.length) mb.hidden = true;
     mb.addEventListener('click', function () {
       var open = top.classList.toggle('open');
       mb.setAttribute('aria-expanded', open);
@@ -269,7 +286,7 @@
 
   /* ---------- sound toggle (remembered) ---------- */
   var soundBtn = document.getElementById('soundBtn');
-  function paintSound() { if (!soundBtn) return; soundBtn.setAttribute('aria-pressed', soundOn); soundBtn.textContent = soundOn ? '🔊 Sonido' : '🔇 Sonido'; }
+  function paintSound() { if (!soundBtn) return; soundBtn.setAttribute('aria-pressed', soundOn); soundBtn.innerHTML = (soundOn ? '🔊' : '🔇') + '<span> Sonido</span>'; }
   paintSound();
   if (soundBtn) soundBtn.addEventListener('click', function () {
     soundOn = !soundOn;
