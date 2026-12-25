@@ -179,7 +179,7 @@
         var v = c.querySelector('video'), on = k === i;
         c.classList.toggle('front', on);
         if (!v) return;
-        if (on && visible) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        if (on && visible) window.tryPlay(v); else v.pause();
       });
       title.textContent = cards[i].dataset.title;
       sub.textContent = cards[i].dataset.sub;
@@ -207,7 +207,9 @@
         if (i !== front) { // la primera pulsación la trae al frente
           e.preventDefault(); e.stopPropagation();
           var d = ((i - front) % N + N) % N; if (d > N / 2) d -= N; turn(d);
+          return;
         }
+        if (c.dataset.clip) { e.preventDefault(); window.openClip(c.dataset.clip, 0); } // abre el video con sonido y subtítulos
       });
     });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (front >= 0) setFront(front); }, { threshold: 0.2 }).observe(root);
@@ -233,6 +235,7 @@
     var device = sec.querySelector('.device'), vids = Array.prototype.slice.call(device.querySelectorAll('video'));
     var pin = sec.querySelector('.scene-pin'), word = sec.querySelector('.scene-word');
     var cur = -1, seen = false;
+    device.addEventListener('click', function () { var v = device.querySelector('video.on'); if (v) window.openClip(v.dataset.clip, 0); });
     function update() {
       var r = sec.getBoundingClientRect(), total = r.height - innerHeight;
       var p = Math.min(0.999, Math.max(0, -r.top / total)) * slides.length;
@@ -246,7 +249,7 @@
         dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
         vids.forEach(function (v, k) {
           v.classList.toggle('on', k === i);
-          if (k === i && inView) { var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); } else v.pause();
+          if (k === i && inView) window.tryPlay(v); else v.pause();
         });
         pin.style.setProperty('--c', slides[i].dataset.color);
         word.textContent = slides[i].dataset.word;

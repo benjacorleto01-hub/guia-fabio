@@ -112,3 +112,11 @@ body{background:transparent}
   .sound{margin-left:0}
   .menu-btn[hidden]+nav+.sound{margin-left:auto}
 }
+
+/* botón grande de reproducir */
+.big-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:76px;height:76px;border-radius:50%;border:2px solid #fff;background:rgba(10,8,24,.7);color:#fff;font-size:28px;padding-left:6px;cursor:pointer;box-shadow:0 0 34px rgba(139,61,255,.8)}
+.big-play:hover{background:#fff;color:#0a0612}
+.frame.playing .big-play,.big-play[hidden]{display:none}
+.scrolly.phone .step .big-play{top:35%;width:62px;height:62px;font-size:22px}
+.device{cursor:pointer}
+.device::after,.ring-card.front[data-clip]::after{content:"▶ Ver video";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0a0612;font-weight:800;font-size:14px;padding:7px 16px;border-radius:999px;pointer-events:none}

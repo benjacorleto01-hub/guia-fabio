@@ -6,6 +6,17 @@
   var soundOn = false;
   try { soundOn = localStorage.getItem('guia-sound') === '1'; } catch (e) {}
 
+  // Si el navegador bloquea el arranque con sonido, arranca en silencio en vez de quedarse quieto.
+  function tryPlay(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {
+      if (v.muted) return;
+      v.muted = true;
+      var q = v.play(); if (q && q.catch) q.catch(function () {});
+    });
+  }
+  window.tryPlay = tryPlay;
+
   function fmt(sec) {
     sec = Math.floor(sec);
     var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
@@ -300,7 +311,7 @@
       el.classList.add(dir);
       media.appendChild(el);
       setTimeout(function () { el.classList.add('show'); if (el.startTour) el.startTour(); }, 30);
-      if (kind === 'v') { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+      if (kind === 'v') { tryPlay(el); }
       var c = CLIPS[id];
       var badge = kind === 'v' ? '<span class="badge">Clip · subtítulos ES</span>' : '<span class="badge img">Captura</span>';
       cap.innerHTML = badge + (step.dataset.cap || (c ? (VIDEOS[c[0]] || '') + ' · ' + fmt(c[1]) + ' · ' + c[3] : ''));
@@ -316,7 +327,7 @@
       entries.forEach(function (e) {
         var v = media.querySelector('video.show') || media.querySelector('video');
         if (!v) return;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        if (e.isIntersecting) { tryPlay(v); }
         else v.pause();
       });
     }, { threshold: 0.05 }).observe(sc);
@@ -361,8 +372,9 @@
     mMedia.appendChild(v);
     modal.querySelector('.pl-cap').textContent = (c ? (VIDEOS[c[0]] || c[0]) + ' · ' + fmt(c[1]) + ' · ' + c[3] : id) + ' — clip con subtítulos en español';
     modal.hidden = false;
-    document.querySelectorAll('.scrolly video').forEach(function (x) { x.pause(); });
-    function go() { if (offset) v.currentTime = offset; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    document.querySelectorAll('video').forEach(function (x) { if (x !== v) x.pause(); });
+    [].forEach(function (x) { x.pause(); });
+    function go() { if (offset) v.currentTime = offset; tryPlay(v); }
     if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
   }
   window.openClip = openClip;
@@ -494,9 +506,39 @@
   }
 })();
 
+/* ---------- botón grande de reproducir sobre cada video parado ---------- */
+(function () {
+  function mark(e) {
+    var v = e.target, f = v.tagName === 'VIDEO' && v.closest('.frame');
+    if (f && v.classList.contains('show')) f.classList.toggle('playing', e.type === 'playing');
+  }
+  ['playing', 'pause', 'ended'].forEach(function (t) { document.addEventListener(t, mark, true); });
+  function add() {
+    document.querySelectorAll('.frame').forEach(function (f) {
+      if (f.querySelector('.big-play') || !f.querySelector('video')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'big-play'; b.setAttribute('aria-label', 'Reproducir video'); b.textContent = '▶';
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var v = f.querySelector('video.show') || f.querySelector('video');
+        if (v) window.tryPlay(v);
+      });
+      f.appendChild(b);
+    });
+    // el botón solo se ve cuando lo que está en pantalla es un video
+    document.querySelectorAll('.frame').forEach(function (f) {
+      var v = f.querySelector('.media > .show') || f.querySelector('.media > :last-child');
+      var b = f.querySelector('.big-play');
+      if (b) b.hidden = !v || v.tagName !== 'VIDEO';
+      if (v && v.tagName === 'VIDEO') f.classList.toggle('playing', !v.paused);
+    });
+  }
+  add(); setInterval(add, 600);
+})();
+
 /* ---------- capa visual (fx.css + fx.js) ---------- */
 (function () {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=2';
-  l.onload = l.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=3'; document.body.appendChild(s); };
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=3';
+  l.onload = l.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=4'; document.body.appendChild(s); };
   document.head.appendChild(l);
 })();
