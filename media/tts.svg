@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset=".55" stop-color="#8b3dff"/><stop offset="1" stop-color="#00c9a7"/></linearGradient>
+<path id="t" d="M60 60m-44 0a44 44 0 1 1 88 0"/><path id="b" d="M60 60m-49 0a49 49 0 0 0 98 0"/></defs>
+<circle cx="60" cy="60" r="58" fill="#0b0818" stroke="url(#g)" stroke-width="4"/>
+<circle cx="60" cy="60" r="36" fill="none" stroke="url(#g)" stroke-width="1.5"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="800" fill="#fff" font-size="12" letter-spacing="2"><text text-anchor="middle"><textPath href="#t" startOffset="50%">COMMUNITY</textPath></text><text text-anchor="middle" font-size="9"><textPath href="#b" startOffset="50%">★ ORDER FLOW ★</textPath></text></g>
+<g stroke-width="2" stroke="#00e0a4" fill="#00e0a4"><path d="M45 38v20M75 30v22"/><rect x="42" y="42" width="6" height="11"/><rect x="72" y="35" width="6" height="11"/></g>
+<g stroke-width="2" stroke="#ff2e7e" fill="#ff2e7e"><path d="M60 34v20"/><rect x="57" y="38" width="6" height="11"/></g>
+<text x="60" y="78" text-anchor="middle" font-family="Segoe UI Black,Segoe UI,Arial,sans-serif" font-weight="900" font-size="23" fill="#fff">TTS</text>
+</svg>

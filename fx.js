@@ -268,6 +268,139 @@
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
 
+  /* ---------- explicación "con manzanitas" en cada ejemplo ---------- */
+  function explainBox(data) {
+    var box = document.createElement('div');
+    box.className = 'apple';
+    var head = document.createElement('b'); head.textContent = '🍎 Con manzanitas'; box.appendChild(head);
+    var p = document.createElement('p'); p.textContent = data[0]; box.appendChild(p);
+    if (!data[1]) return box;
+    var more = document.createElement('div'); more.className = 'apple-more';
+    var inner = document.createElement('div'); more.appendChild(inner);
+    data[1].split('|').forEach(function (t) { var q = document.createElement('p'); q.textContent = t; inner.appendChild(q); });
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Ver más ▾'; btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var open = box.classList.toggle('open');
+      btn.textContent = open ? 'Ver menos ▴' : 'Ver más ▾';
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    box.appendChild(more); box.appendChild(btn);
+    return box;
+  }
+  (function explain() {
+    var page = here.replace('.html', '');
+    function add(nodes, list) {
+      if (!list) return;
+      nodes.forEach(function (el, i) {
+        if (!list[i]) return;
+        var before = null;
+        for (var k = 0; k < el.children.length; k++) {
+          var ch = el.children[k];
+          if (ch.matches('video,img,figure,.frame') || ch.querySelector('video,.frame')) { before = ch; break; }
+        }
+        el.insertBefore(explainBox(list[i]), before);
+      });
+    }
+    add(document.querySelectorAll('.step'), (window.EXPL || {})[page]);
+    add(document.querySelectorAll('.ex'), (window.EXPL_EX || {})[page]);
+    document.querySelectorAll('article.pat').forEach(function (a) {
+      var img = a.querySelector('figure img'), col = a.querySelector('figure + div');
+      var d = img && (window.EXPL_IMG || {})[img.getAttribute('src').split('/').pop().replace(/\..*$/, '')];
+      if (d && col) col.insertBefore(explainBox(d), col.querySelector('h3').nextSibling);
+    });
+  })();
+
+  /* ---------- marca de agua de la comunidad ---------- */
+  (function mark() {
+    var m = document.createElement('img');
+    m.id = 'tts-mark'; m.src = 'media/tts.svg'; m.alt = 'TTS Community';
+    body.appendChild(m);
+    function onFrames() {
+      document.querySelectorAll('.frame,.device').forEach(function (f) {
+        if (f.querySelector('.tts-clip')) return;
+        var i = document.createElement('img'); i.className = 'tts-clip'; i.src = 'media/tts.svg'; i.alt = '';
+        f.appendChild(i);
+      });
+    }
+    onFrames(); setInterval(onFrames, 800);
+  })();
+
+  /* ---------- aparición en 3D al bajar ---------- */
+  (function rise() {
+    var els = document.querySelectorAll('.step,.ex,.pat,.card,.rule,.door');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.animate) e.target.animate(
+          [{ opacity: 0, translate: '0 60px', rotate: 'x 14deg', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', rotate: 'x 0deg', filter: 'blur(0)' }],
+          { duration: 750, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); });
+  })();
+
+  /* ---------- la pelea en vivo: compradores contra vendedores ---------- */
+  (function battle() {
+    var root = document.getElementById('battle');
+    if (!root) return;
+    var c = root.querySelector('canvas'), x = c.getContext('2d'), say = root.querySelector('.battle-say');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.battle-tabs button'));
+    var TEXT = {
+      abs: 'Absorción: muchos compradores (verdes) empujan, pero hay una pared de vendedores que aguanta. Mucho esfuerzo y el precio no sube.',
+      agr: 'Agresión: los compradores empujan y la pared se rompe. El precio sube: su esfuerzo sí tiene resultado.',
+      ago: 'Agotamiento: cada vez llegan menos compradores y más pequeños. Se les acabaron las ganas y el precio empieza a caer.'
+    };
+    var mode = 'abs', balls = [], start = 0, wall = 0.3, price = 0.66, w = 0, h = 0, visible = false, last = 0;
+    function size() { var d = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
+    function set(m) {
+      mode = m; balls = []; start = performance.now(); wall = 0.3; price = 0.66;
+      say.textContent = TEXT[m];
+      tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.m === m); });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { set(t.dataset.m); }); });
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible || now - last < 16) return;
+      last = now;
+      var age = (now - start) / 1000;
+      if (age > 9) { set(mode); age = 0; }
+      var fade = mode === 'ago' ? Math.max(0, 1 - age / 6) : 1;
+      if (Math.random() < 0.28 * fade + 0.01) balls.push({ x: 0.08 + Math.random() * 0.84, y: 1.05, v: (0.004 + Math.random() * 0.004) * (0.45 + 0.55 * fade), r: (4 + Math.random() * 11) * (0.4 + 0.6 * fade), a: 1 });
+      var line = wall * h;
+      x.clearRect(0, 0, w, h);
+      balls.forEach(function (b) {
+        if (!b.hit) {
+          b.y -= b.v;
+          if (b.y * h - b.r <= line) { b.hit = true; if (mode === 'agr') wall = Math.max(0.08, wall - 0.0035); }
+        } else if (mode === 'agr') { b.y -= b.v * 0.6; b.a -= 0.03; }
+        else { b.y += b.v * 0.35; b.a -= 0.025; }
+        if (b.a <= 0) return;
+        x.globalAlpha = b.a; x.shadowBlur = 14; x.shadowColor = x.fillStyle = '#2ee6a0';
+        x.beginPath(); x.arc(b.x * w, b.y * h, b.r, 0, 6.283); x.fill();
+      });
+      balls = balls.filter(function (b) { return b.a > 0 && b.y > -0.1; });
+      // pared de vendedores
+      x.globalAlpha = mode === 'agr' ? Math.max(0.25, 1 - age / 7) : 1;
+      x.shadowColor = x.fillStyle = '#ff2e7e'; x.shadowBlur = 24;
+      for (var i = 0; i < 14; i++) x.fillRect(w * 0.06 + i * w * 0.063, line - 12 + Math.sin(now / 250 + i) * (mode === 'abs' ? 2 : 1), w * 0.055, 10);
+      // línea del precio
+      var goal = mode === 'agr' ? wall + 0.28 : mode === 'abs' ? 0.5 + Math.sin(age * 5) * 0.015 : 0.45 + Math.max(0, age - 3.5) * 0.07;
+      price += (goal - price) * 0.04;
+      x.globalAlpha = 1; x.shadowColor = x.strokeStyle = '#ffd43b'; x.setLineDash([10, 8]); x.lineWidth = 3;
+      x.beginPath(); x.moveTo(0, price * h); x.lineTo(w, price * h); x.stroke(); x.setLineDash([]);
+      x.shadowBlur = 0; x.font = '800 13px "Segoe UI",sans-serif';
+      x.fillStyle = '#ffd43b'; x.fillText('PRECIO', 10, price * h - 8);
+      x.fillStyle = '#ff8ab8'; x.fillText('VENDEDORES ESPERANDO', 10, line - 20);
+      x.fillStyle = '#7ff0c5'; x.fillText('COMPRADORES APURADOS', 10, h - 10);
+    }
+    new IntersectionObserver(function (e) { var was = visible; visible = e[0].isIntersecting; if (visible && !was) { size(); set(mode); } }).observe(c);
+    addEventListener('resize', size);
+    set(mode); requestAnimationFrame(frame);
+  })();
+
   /* ---------- transición entre páginas ---------- */
   var wipe = document.createElement('div');
   wipe.id = 'wipe'; wipe.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';

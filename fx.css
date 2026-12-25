@@ -120,3 +120,28 @@ body{background:transparent}
 .scrolly.phone .step .big-play{top:35%;width:62px;height:62px;font-size:22px}
 .device{cursor:pointer}
 .device::after,.ring-card.front[data-clip]::after{content:"▶ Ver video";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0a0612;font-weight:800;font-size:14px;padding:7px 16px;border-radius:999px;pointer-events:none}
+
+/* explicación con manzanitas */
+.apple{margin:14px 0;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,110,130,.45);background:linear-gradient(135deg,rgba(255,46,126,.14),rgba(139,61,255,.12));text-align:left;font-size:15.5px;line-height:1.6}
+.apple>b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ff9db8;margin-bottom:6px}
+.apple p{margin:0;color:#f4f1fb}
+.apple-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease,visibility .45s;visibility:hidden}
+.apple.open .apple-more{grid-template-rows:1fr;visibility:visible}
+.apple-more>div{overflow:hidden;min-height:0}
+.apple-more p{margin-top:10px}
+.apple button{margin-top:10px;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;font-size:13px;background:#fff;color:#0a0612;cursor:pointer}
+
+/* marca de agua TTS Community */
+#tts-mark{position:fixed;right:12px;bottom:12px;width:58px;height:58px;z-index:120;opacity:.55;pointer-events:none}
+.tts-clip{position:absolute;left:8px;top:8px;width:34px;height:34px;z-index:2;opacity:.6;pointer-events:none}
+.ring-card .tts-clip{display:none}
+@media (max-width:900px){#tts-mark{width:42px;height:42px;right:8px;bottom:8px;opacity:.5}.tts-clip{width:26px;height:26px}}
+
+/* pelea en vivo */
+.battle{text-align:center;padding-top:50px;padding-bottom:60px}
+.battle-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.battle-tabs button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;transition:.25s}
+.battle-tabs button.on{background:#fff;color:#0a0612;box-shadow:0 0 30px rgba(255,255,255,.45)}
+.battle canvas{display:block;width:100%;max-width:900px;height:clamp(300px,45vw,420px);margin:0 auto;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(8,6,20,.75)}
+.battle-say{max-width:640px;margin:18px auto 0;font-size:18px;min-height:84px}
+.battle .sub{margin-left:auto;margin-right:auto}
