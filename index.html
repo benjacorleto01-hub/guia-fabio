@@ -4,43 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía Order Flow</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="fx.css?v=2">
 </head>
 <body>
+<div id="intro" aria-hidden="true"><svg><line x1="12%" y1="0" x2="12%" y2="100%"/><line x1="22%" y1="0" x2="22%" y2="100%"/><line x1="35%" y1="0" x2="35%" y2="100%"/><line x1="50%" y1="0" x2="50%" y2="100%"/><line x1="65%" y1="0" x2="65%" y2="100%"/><line x1="78%" y1="0" x2="78%" y2="100%"/><line x1="88%" y1="0" x2="88%" y2="100%"/><line x1="0" y1="28%" x2="100%" y2="28%"/><line x1="0" y1="42%" x2="100%" y2="42%"/><line x1="0" y1="58%" x2="100%" y2="58%"/><line x1="0" y1="72%" x2="100%" y2="72%"/><line x1="0" y1="0" x2="100%" y2="100%"/><line x1="100%" y1="0" x2="0" y2="100%"/><circle cx="50%" cy="50%" r="22%"/><circle cx="50%" cy="50%" r="34%"/></svg><div class="word"><span style="--i:0">O</span><span style="--i:1">R</span><span style="--i:2">D</span><span style="--i:3">E</span><span style="--i:4">R</span><span style="--i:5">F</span><span style="--i:6">L</span><span style="--i:7">O</span><span style="--i:8">W</span></div></div>
 <div id="progress"></div>
 <header class="topbar"></header>
-
-<main class="hub">
-  <p class="kicker reveal">Estudio de order flow</p>
-  <h1 class="reveal">Leer el <em class="g">volumen</em>,<br>no adivinar el <em class="p">precio</em>.</h1>
-  <p class="lead reveal">Los mejores momentos de cada video, recortados, con subtítulos y con lo que hay que hacer paso a paso. Elige un apartado.</p>
-  <div class="doors">
-    <a class="door reveal" href="fabio.html">
-      <img src="media/p1_010900.jpg" alt="">
-      <h2>Fabio Valentini</h2>
-      <p>Solo su curso: fundamentos, 8 modelos de entrada, gestión, patrones, biblioteca de clips y checklist.</p>
-      <span class="go">Entrar →</span>
-    </a>
-    <a class="door i reveal" href="ictcrt.html">
-      <img src="media/crt06.jpg" alt="">
-      <h2>ICT y CRT</h2>
-      <p>ICT y CRT combinados con order flow: dónde mirar y cuándo entrar.</p>
-      <span class="go">Entrar →</span>
-    </a>
-    <a class="door v reveal" href="variado.html">
-      <img src="media/or01_poster.jpg" alt="">
-      <h2>Variado</h2>
-      <p>Videos de otros creadores de order flow: rango de apertura, gatillos, ejecuciones y teoría de subasta.</p>
-      <span class="go">Entrar →</span>
-    </a>
+<main>
+<section class="prism-hero">
+  <canvas id="prism" aria-hidden="true"></canvas>
+  <div class="prism-copy">
+    <h1>Leer el volumen, no adivinar el precio.</h1>
+    <p>Los mejores momentos de cada video, con subtítulos y con lo que hay que hacer paso a paso.</p>
+    <a class="pill" href="#pantallas">Explorar ↓</a>
   </div>
-  <a class="ideas-banner reveal" href="ideas.html"><b>¿Tienes una idea?</b><span>Déjala aquí, sin crear cuenta →</span></a>
-</main>
+</section>
 
+<section class="ring" id="ring">
+  <h2 id="pantallas" class="reveal">Mira por dentro</h2>
+  <p class="sub" style="margin:0 auto 10px">Arrastra para girar y toca la pantalla del centro para entrar.</p>
+  <div class="ring-view"><div class="ring-stage">
+      <a class="ring-card" href="orb.html" data-title="Rango de apertura" data-sub="La primera media hora de Nueva York"><video src="media/or01.mp4" poster="media/or01_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="ict.html" data-title="ICT + order flow" data-sub="La entrada en el footprint"><video src="media/ic07.mp4" poster="media/ic07_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="gatillos.html" data-title="Gatillos de entrada" data-sub="CVD: esfuerzo contra resultado"><video src="media/tg09.mp4" poster="media/tg09_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="orderblocks.html" data-title="Order blocks" data-sub="Cómo se ve uno bueno"><video src="media/ob04.mp4" poster="media/ob04_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="amt.html" data-title="Teoría de subasta" data-sub="Entrada con order flow"><video src="media/am08.mp4" poster="media/am08_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="modelos.html" data-title="Fabio Valentini" data-sub="Los 8 modelos de entrada"><video src="media/d06.mp4" poster="media/d06_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="gatillos2.html" data-title="Ejecuciones" data-sub="Absorción y agotamiento"><video src="media/mg04.mp4" poster="media/mg04_poster.jpg" muted loop playsinline preload="none"></video></a>
+      <a class="ring-card" href="crt.html" data-title="CRT + order flow" data-sub="Turtle soup"><img src="media/crt06.jpg" alt=""></a>
+      <a class="ring-card" href="orb.html" data-title="Big trades" data-sub="Ejemplo en gráfico"><video src="media/or07.mp4" poster="media/or07_poster.jpg" muted loop playsinline preload="none"></video></a>
+  </div></div>
+  <div class="ring-info">
+    <h3 class="ring-title" aria-live="polite"></h3>
+    <p class="ring-sub"></p>
+    <div class="ring-ctrl"><button class="prev" aria-label="Anterior">←</button><a class="pill ring-go" href="orb.html">Entrar</a><button class="next" aria-label="Siguiente">→</button></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  ABSORCIÓN · AGRESIÓN · BIG TRADES · DELTA · CVD · VALUE AREA · ORDER BLOCKS · CRT · ICT · SUBASTA · ABSORCIÓN · AGRESIÓN · BIG TRADES · DELTA · CVD · VALUE AREA · ORDER BLOCKS · CRT · ICT · SUBASTA ·
+</div></div>
+
+<section class="scenes" id="scenes">
+  <div class="scene-pin">
+    <div class="scene-word" aria-hidden="true"></div>
+    <div class="scene-texts">
+      <div class="scene" data-color="#0a8f55" data-word="FABIO"><small>Curso completo</small><h3>Fabio<br>Valentini</h3><p>Sus fundamentos, 8 modelos de entrada, gestión, patrones y checklist.</p><a class="pill" href="fabio.html">Entrar →</a></div>
+      <div class="scene" data-color="#b9800a" data-word="ICT CRT"><small>Dónde y cuándo</small><h3>ICT y CRT<br>+ order flow</h3><p>La zona la da ICT o CRT. La entrada la confirma el volumen.</p><a class="pill" href="ictcrt.html">Entrar →</a></div>
+      <div class="scene" data-color="#6b21d9" data-word="FLOW"><small>Varios creadores</small><h3>Variado</h3><p>Rango de apertura, gatillos, ejecuciones y teoría de subasta.</p><a class="pill" href="variado.html">Entrar →</a></div>
+      <div class="scene" data-color="#d81b60" data-word="IDEAS"><small>Tu comunidad</small><h3>Déjanos<br>tu idea</h3><p>Sin crear cuenta. ¿Qué quieres que agreguemos?</p><a class="pill" href="ideas.html">Entrar →</a></div>
+    </div>
+    <div class="device-wrap"><div class="device"><video src="media/d06.mp4" poster="media/d06_poster.jpg" muted loop playsinline preload="none"></video><video src="media/ic07.mp4" poster="media/ic07_poster.jpg" muted loop playsinline preload="none"></video><video src="media/or03.mp4" poster="media/or03_poster.jpg" muted loop playsinline preload="none"></video><video src="media/tg11.mp4" poster="media/tg11_poster.jpg" muted loop playsinline preload="none"></video></div></div>
+    <div class="scene-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+</main>
 <footer class="wrap foot">
   <p>Material educativo. No es asesoría financiera. Los subtítulos salen de una transcripción automática y pueden tener errores.</p>
 </footer>
-
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

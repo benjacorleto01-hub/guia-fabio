@@ -493,3 +493,10 @@
     update();
   }
 })();
+
+/* ---------- capa visual (fx.css + fx.js) ---------- */
+(function () {
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=2';
+  l.onload = l.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=3'; document.body.appendChild(s); };
+  document.head.appendChild(l);
+})();
