@@ -218,7 +218,33 @@
   }
 
   /* ---------- scrollytelling stages ---------- */
+  // Teléfono: nada de panel fijo. Cada paso lleva su propio video o captura debajo del texto.
+  var PHONE = window.matchMedia('(max-width:900px)').matches;
+  function inlineSteps(sc) {
+    sc.classList.add('phone');
+    sc.querySelectorAll('.step').forEach(function (step) {
+      var spec = step.dataset.media || '';
+      var kind = spec.slice(0, 1), id = spec.slice(2);
+      if (!id) return;
+      var frame = document.createElement('div');
+      frame.className = 'frame';
+      frame.innerHTML = '<div class="media"></div><div class="subline"></div>';
+      var el;
+      if (kind === 'v') {
+        el = makeVideo(id, frame.lastElementChild);
+        el.preload = 'none';
+        el.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (v) { if (v !== el) v.pause(); }); });
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && !document.fullscreenElement) el.pause(); }); }).observe(frame);
+      } else el = buildFigure(id, step.dataset.cap);
+      el.classList.add('show');
+      frame.firstElementChild.appendChild(el);
+      if (kind === 'v') addFsButton(frame);
+      step.appendChild(frame);
+    });
+  }
+
   document.querySelectorAll('.scrolly').forEach(function (sc) {
+    if (PHONE) { inlineSteps(sc); return; }
     var steps = Array.prototype.slice.call(sc.querySelectorAll('.step'));
     if (!steps.length) return;
     var media = sc.querySelector('.media');

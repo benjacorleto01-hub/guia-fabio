@@ -444,3 +444,29 @@ body[data-section=variado] .lib-card img{aspect-ratio:16/9}
 @media (max-width:1100px){.switch{margin-left:auto}.menu-btn{margin-left:0}}
 @media (max-width:760px){.doors{grid-template-columns:1fr}.door{min-height:290px}.vcards{grid-template-columns:1fr}}
 @media (max-width:600px){.brand-t,.sound span{display:none}.switch a{padding:4px 10px;font-size:12.5px}}
+
+/* ===== v7: teléfono ===== */
+.scrolly.phone{display:block;padding:0 16px}
+.scrolly.phone .stage{display:none}
+.scrolly.phone .steps{padding:10px 0 30px}
+.scrolly.phone .step{display:block;min-height:0;opacity:1;border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:18px 16px;margin-bottom:18px}
+.scrolly.phone .step > *{opacity:1;transform:none}
+.scrolly.phone .step h3{font-size:22px}
+.scrolly.phone .step .frame{aspect-ratio:auto;margin:14px 0 0;border-radius:12px;box-shadow:none}
+.scrolly.phone .step .media{position:relative;inset:auto;aspect-ratio:16/10;transform:none}
+.scrolly.phone .step .subline{position:static;transform:none;max-width:none;display:none;border-radius:0;font-size:14px;padding:8px 10px;background:#000}
+.scrolly.phone .step .subline.on{display:block}
+.scrolly.phone .step .frame:fullscreen .media,.scrolly.phone .step .frame.pseudo-fs .media{position:absolute;inset:0;aspect-ratio:auto}
+.scrolly.phone .step .frame:fullscreen .subline,.scrolly.phone .step .frame.pseudo-fs .subline{position:absolute;left:50%;transform:translateX(-50%);width:92%;bottom:8%;border-radius:8px;font-size:16px}
+body[data-section=variado] .scrolly.phone .step .frame{aspect-ratio:auto}
+body[data-section=variado] .scrolly.phone .step .media{aspect-ratio:16/9}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:52px 0}
+  .wrap,.howto-wrap{padding-left:16px;padding-right:16px}
+  .page-hero{padding:96px 16px 24px}
+  .page-hero h1{font-size:34px}
+  .howto{padding:18px 14px}
+  .howto ol li{padding-left:40px}
+  .map,.lib-grid,.ex-grid,.grid3{grid-template-columns:1fr}
+}
