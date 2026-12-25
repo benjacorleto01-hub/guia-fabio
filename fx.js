@@ -314,12 +314,12 @@
   /* ---------- marca de agua de la comunidad ---------- */
   (function mark() {
     var m = document.createElement('img');
-    m.id = 'tts-mark'; m.src = 'media/tts.svg'; m.alt = 'TTS Community';
+    m.id = 'tts-mark'; m.src = 'media/tts.png'; m.alt = 'TTS Community';
     body.appendChild(m);
     function onFrames() {
       document.querySelectorAll('.frame,.device').forEach(function (f) {
         if (f.querySelector('.tts-clip')) return;
-        var i = document.createElement('img'); i.className = 'tts-clip'; i.src = 'media/tts.svg'; i.alt = '';
+        var i = document.createElement('img'); i.className = 'tts-clip'; i.src = 'media/tts.png'; i.alt = '';
         f.appendChild(i);
       });
     }

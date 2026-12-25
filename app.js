@@ -538,9 +538,9 @@
 
 /* ---------- capa visual (fx.css + fx.js) ---------- */
 (function () {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=4';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=5';
   l.onload = l.onerror = function () { var e = document.createElement('script'); e.src = 'explain.js?v=1';
-    e.onload = e.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=5'; document.body.appendChild(s); };
+    e.onload = e.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=6'; document.body.appendChild(s); };
     document.body.appendChild(e); };
   document.head.appendChild(l);
 })();
