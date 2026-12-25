@@ -22,25 +22,37 @@
       ['ejecucion.html', 'Gestión y mente'],
       ['patrones.html', 'Patrones (PDF)'],
       ['biblioteca.html', 'Biblioteca de clips'],
-      ['checklist.html', 'Checklist']
+      ['checklist.html', 'Checklist'],
+      ['ideas.html', 'Ideas']
+    ],
+    ict: [
+      ['ictcrt.html', 'Resumen'],
+      ['ict.html', 'Modelo ICT + order flow'],
+      ['orderblocks.html', 'Order blocks'],
+      ['crt.html', 'CRT + order flow'],
+      ['ideas.html', 'Ideas']
     ],
     variado: [
       ['variado.html', 'Todos los videos'],
-      ['orb.html', 'Ruptura del rango de apertura'],
-      ['gatillos.html', 'Gatillos de entrada']
+      ['orb.html', 'Rango de apertura'],
+      ['gatillos.html', 'Gatillos de entrada'],
+      ['gatillos2.html', 'Ejecuciones'],
+      ['amt.html', 'Teoría de subasta'],
+      ['ideas.html', 'Ideas']
     ]
   };
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (here.indexOf('.') < 0) here += '.html'; // hosts that hide the extension
-  var section = Object.keys(SECTIONS).filter(function (k) { return SECTIONS[k].some(function (p) { return p[0] === here; }); })[0] || '';
-  var PAGES = SECTIONS[section] || [];
+  var section = here === 'ideas.html' ? '' : Object.keys(SECTIONS).filter(function (k) { return SECTIONS[k].some(function (p) { return p[0] === here; }); })[0] || '';
+  var PAGES = SECTIONS[section] || (here === 'ideas.html' ? [['index.html', 'Inicio'], ['ideas.html', 'Ideas']] : []);
   if (section) document.body.dataset.section = section;
   var top = document.querySelector('header.topbar');
   if (top) {
     top.innerHTML =
       '<a href="index.html" class="brand"><span class="dot"></span><span class="brand-t">Guía Order Flow</span></a>' +
       '<div class="switch" role="navigation" aria-label="Apartados">' +
-        '<a href="fabio.html"' + (section === 'fabio' ? ' class="on"' : '') + '>Fabio Valentini</a>' +
+        '<a href="fabio.html"' + (section === 'fabio' ? ' class="on"' : '') + '>Fabio<span class="long"> Valentini</span></a>' +
+        '<a href="ictcrt.html"' + (section === 'ict' ? ' class="on"' : '') + '>ICT · CRT</a>' +
         '<a href="variado.html"' + (section === 'variado' ? ' class="on"' : '') + '>Variado</a>' +
       '</div>' +
       '<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>' +

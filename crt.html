@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT con order flow · Guía Order Flow</title>
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+
+<section class="page-hero">
+  <p class="crumbs reveal">ICT y CRT con order flow</p>
+  <h1>CRT con order flow</h1>
+  <p class="lead reveal">Webinar de Sup Dimi. El archivo que hay viene casi sin sonido, así que aquí van sus láminas y gráficos explicados, sin video.</p>
+</section>
+<main>
+<div class="howto-wrap"><div class="howto reveal">
+  <span>En resumen</span>
+  <h4>Qué hay que hacer</h4>
+  <ol>
+    <li><b>Marca el rango</b> de una vela grande: su alto y su bajo (CRT high y CRT low).</li>
+    <li><b>Define el sesgo</b> con hacia dónde se mueve el volumen y dónde abre respecto al valor.</li>
+    <li><b>Espera la toma de liquidez</b> de un extremo.</li>
+    <li><b>Confírmala con order flow:</b> órdenes atrapadas, delta, volumen, imbalances.</li>
+    <li><b>Entra</b> con uno de sus modelos (turtle soup, FVG, order block, “kiss of death” o ruptura).</li>
+    <li><b>Objetivo:</b> el otro extremo del rango; revisa qué pasa en el 50 %.</li>
+  </ol>
+  <p class="res">Estas explicaciones salen de lo que está escrito en sus láminas. Lo que explicó solo hablando no está incluido.</p>
+</div></div>
+<div class="scrolly">
+    <div class="steps">
+      <article class="step" data-media="i:crt01.jpg" data-cap="6:00 del video · CRT es liquidez">
+        <span class="sn">Momento 1</span>
+        <h3>La idea: CRT es liquidez y la liquidez es volumen</h3>
+        <p>CRT usa rangos de velas para rotar de un extremo al otro (AMD), con liquidez, SMT, FVG y order blocks. El order flow permite ver el volumen que hay en esos puntos.</p>
+      </article>
+      <article class="step" data-media="i:crt02.jpg" data-cap="7:00 del video · El libro de órdenes">
+        <span class="sn">Momento 2</span>
+        <h3>Cómo se mueve el precio</h3>
+        <p>En el DOM se ven las órdenes límite que esperan, las ejecutadas y el perfil de volumen.</p>
+      </article>
+      <article class="step" data-media="i:crt03.jpg" data-cap="11:00 del video · Dónde está la liquidez">
+        <span class="sn">Momento 3</span>
+        <h3>Los stops son liquidez</h3>
+        <p>El stop de una compra es una venta a mercado cuando el precio toca ese nivel. Por eso bajo los mínimos hay liquidez.</p>
+      </article>
+      <article class="step" data-media="i:crt04.jpg" data-cap="17:00 del video · Cómo saca el sesgo">
+        <span class="sn">Momento 4</span>
+        <h3>Sesgo bajista en tres pasos</h3>
+        <p>1) El volumen empezó a desplazarse hacia abajo. 2) Abre por debajo del valor. 3) Testea el POC de ayer y lo rechaza. Se busca llenar la ineficiencia de abajo.</p>
+      </article>
+      <article class="step" data-media="i:crt05.jpg" data-cap="18:00 del video · Fractalidad">
+        <span class="sn">Momento 5</span>
+        <h3>Se repite en todas las temporalidades</h3>
+        <p>Lo que pasa en la vela diaria también pasa en H4 y en M15.</p>
+      </article>
+      <article class="step" data-media="i:crt06.jpg" data-cap="22:00 del video · Modelo 1: turtle soup">
+        <span class="sn">Momento 6</span>
+        <h3>Turtle soup</h3>
+        <p>El precio sale del rango por un extremo, falla y regresa. Ahí se entra hacia el otro extremo.</p>
+      </article>
+      <article class="step" data-media="i:crt07.jpg" data-cap="26:00 del video · Lo que confirma el flow">
+        <span class="sn">Momento 7</span>
+        <h3>Órdenes en la toma de liquidez</h3>
+        <p>Ventas fuertes al tomar la liquidez de temporalidad alta y otra vez en el fallo de la temporalidad baja, sin que el precio siga cayendo.</p>
+      </article>
+      <article class="step" data-media="i:crt08.jpg" data-cap="29:00 del video · Resultado del ejemplo">
+        <span class="sn">Momento 8</span>
+        <h3>Cómo termina el trade</h3>
+        <p>Tras la segunda toma, el precio sube hasta el alto del rango.</p>
+      </article>
+      <article class="step" data-media="i:crt09.jpg" data-cap="31:00 del video · Con FVG">
+        <span class="sn">Momento 9</span>
+        <h3>Turtle soup + FVG</h3>
+        <p>Más volumen, ventas absorbidas por compras e imbalances apilados en el FVG.</p>
+      </article>
+      <article class="step" data-media="i:crt10.jpg" data-cap="34:00 del video · Modelo 2: order block">
+        <span class="sn">Momento 10</span>
+        <h3>Order block</h3>
+        <p>Un order block con mucho delta negativo: vendedores atrapados.</p>
+      </article>
+      <article class="step" data-media="i:crt11.jpg" data-cap="37:00 del video · Kiss of death">
+        <span class="sn">Momento 11</span>
+        <h3>“Kiss of death”</h3>
+        <p>Vela 1 marca el rango, vela 2 toma el extremo y vuelve, vela 3 hace un último retroceso corto y sale hacia el otro lado. La entrada es en ese retroceso.</p>
+      </article>
+      <article class="step" data-media="i:crt13.jpg" data-cap="42:00 del video · Ruptura">
+        <span class="sn">Momento 12</span>
+        <h3>También se opera la ruptura</h3>
+        <p>Si llega al máximo con fuerza, big trades y delta positivo, no te pongas en contra: compra el retesteo de la zona de ineficiencia protegida.</p>
+      </article>
+      <article class="step" data-media="i:crt14.jpg" data-cap="43:00 del video · Cuándo falla">
+        <span class="sn">Momento 13</span>
+        <h3>Cuando CRT falla</h3>
+        <p>Su lámina compara un extremo que se barre y regresa con uno que no. Antes de entrar hay que distinguirlos.</p>
+      </article>
+      <article class="step" data-media="i:crt16.jpg" data-cap="48:00 del video · El 50 % del rango">
+        <span class="sn">Momento 14</span>
+        <h3>¿Se queda en el 50 % o rota completo?</h3>
+        <p>Su pregunta: ¿qué había en ese 50 %? ¿Un POC? ¿Cómo se comporta el volumen al testearlo?</p>
+      </article>
+    </div>
+    <div class="stage"><div class="frame"><div class="media"></div><div class="subline"></div></div><div class="cap"></div></div>
+</div>
+</main>
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot">
+  <p>Fragmentos de videos de sus respectivos autores, reunidos para estudiar. Los subtítulos salen de una transcripción automática y pueden tener errores. No es asesoría financiera.</p>
+</footer>
+<script src="variado.js?v=13"></script>
+<script src="app.js?v=13"></script>
+</body>
+</html>

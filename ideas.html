@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas · Guía Order Flow</title>
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+<section class="page-hero">
+  <p class="crumbs">Comunidad</p>
+  <h1>Ideas</h1>
+  <p class="lead">Escribe o sube lo que quieras. No hace falta cuenta y sale al momento.</p>
+</section>
+<main><section class="wrap ideas-box" id="ideas"></section></main>
+<script src="app.js?v=13"></script>
+<script>
+  // Pega aquí el enlace del tablero de Padlet (https://padlet.com/...) para activar las ideas.
+  var TABLERO = '';
+  var box = document.getElementById('ideas');
+  if (TABLERO) {
+    var embed = TABLERO.replace(/padlet\.com\/(?!embed\/)[^\/]+\/(?:[^\/]*-)?([a-z0-9]+)\/?$/i, 'padlet.com/embed/$1');
+    box.innerHTML = '<iframe src="' + embed + '" title="Tablero de ideas" allow="camera;microphone" loading="lazy"></iframe><p><a href="' + TABLERO + '" target="_blank" rel="noopener">Abrir el tablero en otra pestaña →</a></p>';
+  } else box.innerHTML = '<div class="howto"><span>Muy pronto</span><h4>El tablero de ideas todavía no está activado</h4></div>';
+</script>
+</body>
+</html>
