@@ -144,6 +144,8 @@
       el.addEventListener('webkitbeginfullscreen', function () { if (el.textTracks[0]) el.textTracks[0].mode = 'showing'; });
       el.addEventListener('webkitendfullscreen', function () { if (el.textTracks[0]) el.textTracks[0].mode = 'hidden'; });
     }
+    el.addEventListener('webkitbeginfullscreen', function () { enterFull(); full.on = true; });
+    el.addEventListener('webkitendfullscreen', leftFull);
     var cues = SUBS[id] || [];
     el.addEventListener('timeupdate', function () {
       if (isCurrent && !isCurrent(el)) return;
@@ -158,11 +160,30 @@
   }
 
   /* ---------- fullscreen that keeps the subtitles (the whole frame goes fullscreen) ---------- */
+  // Al agrandar, la página de atrás cambia de tamaño y los pasos se mueven: sin este
+  // bloqueo el video se cambiaba por uno anterior. Se guarda dónde estabas y se vuelve ahí.
+  var full = { on: false, until: 0, y: 0 };
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement || document.querySelector('.pseudo-fs')); }
+  function fullBusy() { return full.on || isFull() || Date.now() < full.until; }
+  function enterFull() { if (!fullBusy()) full.y = window.scrollY; }
+  function leftFull() {
+    full.on = false;
+    full.until = Date.now() + 900;
+    var back = function () { window.scrollTo({ top: full.y, behavior: 'instant' }); };
+    [60, 300, 700].forEach(function (ms) { setTimeout(back, ms); });
+  }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (type) {
+    document.addEventListener(type, function () {
+      if (document.fullscreenElement || document.webkitFullscreenElement) full.on = true;
+      else if (full.on) leftFull();
+    });
+  });
   function toggleFull(frame) {
     if (!frame) return;
     var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
     if (fsEl) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
     if (frame.classList.contains('pseudo-fs')) { frame.classList.remove('pseudo-fs'); document.body.classList.remove('no-scroll'); return; }
+    enterFull();
     var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
     if (req) {
       var done = false;
@@ -262,7 +283,7 @@
         el = makeVideo(id, frame.lastElementChild);
         el.preload = 'none';
         el.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (v) { if (v !== el) v.pause(); }); });
-        new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && !document.fullscreenElement) el.pause(); }); }).observe(frame);
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && !fullBusy()) el.pause(); }); }).observe(frame);
       } else el = buildFigure(id, step.dataset.cap);
       el.classList.add('show');
       frame.firstElementChild.appendChild(el);
@@ -290,7 +311,7 @@
     dots.forEach(function (d, i) { d.addEventListener('click', function () { steps[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
 
     function show(step) {
-      if (current === step) return;
+      if (current === step || (current && fullBusy())) return;
       current = step;
       var idx = steps.indexOf(step);
       steps.forEach(function (s) { s.classList.toggle('active', s === step); });
@@ -331,7 +352,7 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = media.querySelector('video.show') || media.querySelector('video');
-        if (!v) return;
+        if (!v || fullBusy()) return;
         if (e.isIntersecting) { tryPlay(v); }
         else v.pause();
       });
