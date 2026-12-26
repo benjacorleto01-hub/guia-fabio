@@ -150,3 +150,19 @@ body{background:transparent}
 #tts-mark{width:86px;height:auto;opacity:.6;filter:drop-shadow(0 0 6px rgba(0,0,0,.9))}
 .tts-clip{width:54px;height:auto;left:10px;top:10px;opacity:.65;filter:drop-shadow(0 0 4px #000) drop-shadow(0 0 4px #000)}
 @media (max-width:900px){#tts-mark{width:62px;height:auto}.tts-clip{width:40px;height:auto}}
+
+/* ===== ejemplo en 3D narrado ===== */
+.apple .story-btn{display:block;background:linear-gradient(100deg,#2ee6a0,#29b6ff);color:#04121c;font-size:14px;padding:10px 18px;box-shadow:0 0 24px rgba(46,230,160,.35)}
+#story{position:fixed;inset:0;z-index:280;display:grid;place-items:center;padding:12px;background:rgba(4,3,10,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.story-box{position:relative;width:min(900px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(170deg,#1a1136,#0a0817 60%);padding:18px 16px 16px;text-align:center}
+.story-title{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7ff0c5}
+.story-x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
+.story-box canvas{display:block;width:100%;height:min(52vh,520px);min-height:230px;touch-action:pan-y;cursor:grab}
+.story-dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}
+.story-dots i{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.2)}
+.story-dots i.on{background:#ffd43b}
+.story-say{max-width:680px;margin:0 auto 14px;font-size:clamp(16px,2.4vw,20px);line-height:1.5;min-height:4.6em;color:#fff}
+.story-ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.story-ctrl button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.story-ctrl button[data-a=play],.story-ctrl button.on{background:#fff;color:#0a0612}
+.story-box small{display:block;margin-top:10px;font-size:12px;color:#8f8aa8}

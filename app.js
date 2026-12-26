@@ -625,9 +625,11 @@
 
 /* ---------- capa visual (fx.css + fx.js) ---------- */
 (function () {
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=5';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=6';
   l.onload = l.onerror = function () { var e = document.createElement('script'); e.src = 'explain.js?v=1';
-    e.onload = e.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=7'; document.body.appendChild(s); };
+    e.onload = e.onerror = function () { var x = document.createElement('script'); x.src = 'stories.js?v=1';
+      x.onload = x.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=8'; document.body.appendChild(s); };
+      document.body.appendChild(x); };
     document.body.appendChild(e); };
   document.head.appendChild(l);
 })();

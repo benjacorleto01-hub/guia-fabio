@@ -260,10 +260,11 @@
     var dpr = Math.min(devicePixelRatio || 1, 2);
     if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-    var scene = S[c.dataset.scene];
+    var scene = c._scene || S[c.dataset.scene];
     if (!scene) return;
     list = []; scene(time + (c.dataset.fixed ? 0 : this.seed));
-    var yaw = -0.32 + Math.sin(time * 0.5 + this.seed) * 0.22 + this.turn, pitch = 0.3;
+    var calm = !!c._scene;
+    var yaw = (calm ? -0.16 + Math.sin(time * 0.4) * 0.08 : -0.32 + Math.sin(time * 0.5 + this.seed) * 0.22) + this.turn, pitch = calm ? 0.18 : 0.3;
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     var k = Math.min(w / 11.4, h / 7.6), dist = 20;
     function pr(p) {
@@ -334,7 +335,7 @@
     last = now;
     views.forEach(function (v) { if (v.visible) v.draw(now / 1000); });
   })(0);
-  window.scan3d = scan; window.SCENES3D = Object.keys(S);
+  window.scan3d = scan; window.H3D = { box: box, ball: ball, line: line, text: text, candle: candle, scan: scan }; window.SCENES3D = Object.keys(S);
   scan();
 
   /* ---------- tarjetas que se inclinan ---------- */

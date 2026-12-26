@@ -270,12 +270,99 @@
   }, { passive: true });
 
   /* ---------- explicación "con manzanitas" en cada ejemplo ---------- */
-  function explainBox(data) {
+  /* ejemplo en 3D narrado: el dibujo y la narración están en stories.js, que se carga al pedirlo */
+  function load(src, ready) {
+    if (ready()) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok;
+      s.onerror = function () { s.remove(); no(); };
+      body.appendChild(s);
+    });
+  }
+  function story(ref) {
+    var all = window.STORIES;
+    if (!all) return null;
+    return ref && (ref[0] === 'img' ? all.img[ref[1]] : (all[ref[0]][ref[1]] || {})[ref[2]]);
+  }
+  function openStory(data) {
+    var old = document.activeElement;
+    var m = document.createElement('div'); m.id = 'story'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Ejemplo en 3D');
+    m.innerHTML = '<div class="story-box"><button type="button" class="story-x" aria-label="Cerrar">✕</button><b class="story-title">Ejemplo en 3D</b>' +
+      '<canvas class="c3d"></canvas><div class="story-dots"><i></i><i></i><i></i></div><p class="story-say" aria-live="polite"></p>' +
+      '<div class="story-ctrl"><button type="button" data-a="prev" aria-label="Paso anterior">←</button><button type="button" data-a="play"></button><button type="button" data-a="next" aria-label="Paso siguiente">→</button><button type="button" data-a="voice">🔇 Voz</button></div>' +
+      '<small>Dibujo de ejemplo para explicar la idea, no datos reales. Arrástralo para girarlo.</small></div>';
+    body.appendChild(m); body.classList.add('no-scroll');
+    var c = m.querySelector('canvas'), say = m.querySelector('.story-say'), dots = m.querySelectorAll('.story-dots i');
+    var play = m.querySelector('[data-a=play]'), voiceBtn = m.querySelector('[data-a=voice]');
+    var phase = 0, t = 0, last = null, paused = false, voice = false, talking = false, dur = 6, timer;
+    var synth = window.speechSynthesis;
+    if (!synth) voiceBtn.hidden = true;
+    function speak() {
+      if (!synth) return;
+      synth.cancel(); talking = false;
+      if (!voice || paused) return;
+      var u = new SpeechSynthesisUtterance(data.say[phase]); u.lang = 'es-ES'; u.rate = 1;
+      talking = true; u.onend = u.onerror = function () { talking = false; };
+      synth.speak(u);
+    }
+    function label() { play.textContent = paused ? (phase === 2 && t >= dur ? '↻ Repetir' : '▶ Seguir') : '❚❚ Pausa'; }
+    function go(i) {
+      phase = i; t = 0; dur = Math.max(5.5, data.say[i].split(' ').length * 0.42);
+      say.textContent = data.say[i];
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k <= i); });
+      label(); speak();
+    }
+    c._scene = function () { window.STORIES.scene(data.t, phase, Math.min(1, t / Math.min(4, dur)), performance.now() / 1000); };
+    timer = setInterval(function () {
+      var now = performance.now(), d = last === null ? 0 : (now - last) / 1000; last = now;
+      if (paused) return;
+      t += Math.min(d, 0.25);
+      if (t >= dur && !talking) {
+        if (phase < 2) go(phase + 1); else { paused = true; t = dur; label(); }
+      }
+    }, 60);
+    window.H3D.scan(m);
+    function close() {
+      clearInterval(timer); if (synth) synth.cancel();
+      c._scene = function () {}; m.remove(); body.classList.remove('no-scroll');
+      document.removeEventListener('keydown', key);
+      if (old && old.focus) old.focus();
+    }
+    function key(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('.story-x')) return close();
+      var b = e.target.closest('[data-a]'); if (!b) return;
+      var a = b.dataset.a;
+      if (a === 'prev') { paused = false; go(Math.max(0, phase - 1)); }
+      if (a === 'next') { paused = false; go(Math.min(2, phase + 1)); }
+      if (a === 'play') {
+        if (paused && phase === 2 && t >= dur) { paused = false; go(0); }
+        else { paused = !paused; label(); if (paused && synth) synth.cancel(); else speak(); }
+      }
+      if (a === 'voice') { voice = !voice; voiceBtn.textContent = voice ? '🔊 Voz' : '🔇 Voz'; voiceBtn.classList.toggle('on', voice); speak(); }
+    });
+    go(0); m.querySelector('.story-x').focus();
+  }
+  function storyButton(ref) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'story-btn'; b.textContent = '🧊 Dame un ejemplo en 3D';
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      b.disabled = true;
+      load('hub3d.js?v=2', function () { return window.H3D; })
+        .then(function () { b.disabled = false; var d = story(ref); if (d) openStory(d); })
+        .catch(function () { b.disabled = false; b.textContent = 'No cargó. Toca para reintentar'; });
+    });
+    return b;
+  }
+
+  function explainBox(data, ref) {
     var box = document.createElement('div');
     box.className = 'apple';
     var head = document.createElement('b'); head.textContent = '🍎 Con manzanitas'; box.appendChild(head);
     var p = document.createElement('p'); p.textContent = data[0]; box.appendChild(p);
-    if (!data[1]) return box;
+    var extra = ref && story(ref) ? storyButton(ref) : null;
+    if (!data[1]) { if (extra) box.appendChild(extra); return box; }
     var more = document.createElement('div'); more.className = 'apple-more';
     var inner = document.createElement('div'); more.appendChild(inner);
     data[1].split('|').forEach(function (t) { var q = document.createElement('p'); q.textContent = t; inner.appendChild(q); });
@@ -286,12 +373,13 @@
       btn.textContent = open ? 'Ver menos ▴' : 'Ver más ▾';
       btn.setAttribute('aria-expanded', String(open));
     });
+    if (extra) inner.appendChild(extra);
     box.appendChild(more); box.appendChild(btn);
     return box;
   }
   (function explain() {
     var page = here.replace('.html', '');
-    function add(nodes, list) {
+    function add(nodes, list, kind) {
       if (!list) return;
       nodes.forEach(function (el, i) {
         if (!list[i]) return;
@@ -300,15 +388,15 @@
           var ch = el.children[k];
           if (ch.matches('video,img,figure,.frame') || ch.querySelector('video,.frame')) { before = ch; break; }
         }
-        el.insertBefore(explainBox(list[i]), before);
+        el.insertBefore(explainBox(list[i], [kind, page, i]), before);
       });
     }
-    add(document.querySelectorAll('.step'), (window.EXPL || {})[page]);
-    add(document.querySelectorAll('.ex'), (window.EXPL_EX || {})[page]);
+    add(document.querySelectorAll('.step'), (window.EXPL || {})[page], 'map');
+    add(document.querySelectorAll('.ex'), (window.EXPL_EX || {})[page], 'ex');
     document.querySelectorAll('article.pat').forEach(function (a) {
       var img = a.querySelector('figure img'), col = a.querySelector('figure + div');
-      var d = img && (window.EXPL_IMG || {})[img.getAttribute('src').split('/').pop().replace(/\..*$/, '')];
-      if (d && col) col.insertBefore(explainBox(d), col.querySelector('h3').nextSibling);
+      var name = img && img.getAttribute('src').split('/').pop().replace(/\..*$/, ''), d = name && (window.EXPL_IMG || {})[name];
+      if (d && col) col.insertBefore(explainBox(d, ['img', name]), col.querySelector('h3').nextSibling);
     });
   })();
 
