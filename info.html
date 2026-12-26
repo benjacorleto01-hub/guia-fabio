@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Más información · Biblioteca de order flow</title>
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="fx.css?v=5">
+<link rel="stylesheet" href="hub.css?v=1">
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar"></header>
+<section class="wrap lib-head">
+  <h1>Biblioteca de order flow</h1>
+  <p class="sub">Todo explicado en sencillo y con dibujos en 3D. Puedes girarlos arrastrando.</p>
+  <input class="lib-search" id="q" type="search" placeholder="Busca: footprint, GEX, delta…" aria-label="Buscar en la biblioteca">
+  <nav class="chips" aria-label="Temas"><a href="#que-es">¿Qué es order flow?</a><a href="#como-funciona">¿Cómo funciona? Órdenes y libro</a><a href="#niveles">Niveles</a><a href="#subasta">El mercado es una subasta</a><a href="#volume-profile">Volume profile</a><a href="#tpo">TPO</a><a href="#bookmap">Bookmap</a><a href="#gex">Niveles GEX</a><a href="#big-trades">Big trades</a><a href="#footprint">Footprint</a><a href="#imbalance">Imbalance</a><a href="#delta">Delta</a><a href="#cvd">CVD</a><a href="#absorcion">Absorción, agresión y agotamiento</a><a href="#speed-of-tape">Speed of tape</a><a href="#vwap">VWAP</a><a href="#cot">COT</a><a href="#glosario">Glosario</a></nav>
+</section>
+<main class="wrap">
+<article class="topic reveal" id="que-es">
+  <div class="draw3d"><canvas class="c3d" data-scene="flow" aria-label="Dibujo en 3D: ¿Qué es order flow?" role="img"></canvas></div>
+  <div>
+    <h2>¿Qué es order flow?</h2>
+    <p>Order flow significa "flujo de órdenes". Es mirar las compras y las ventas que de verdad se están ejecutando, y no solo la vela que dejan al final. La vela te dice a dónde fue el precio; el order flow te ayuda a ver quién lo empujó y con cuánta fuerza.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Un trade ocurre cuando alguien tiene prisa (compra o vende ya) y otro que estaba esperando le da la contraparte.</li><li>Si hay más prisa por comprar y la venta que espera se agota, el precio sube. Al revés, baja.</li><li>No predice el futuro: ayuda a confirmar o descartar una idea en una zona importante.</li></ul>
+    <p class="warn"><b>Ojo:</b> El order flow sirve sobre todo en niveles importantes. Leerlo en medio de la nada da muchas señales falsas.</p>
+  </div>
+</article>
+<article class="topic reveal" id="como-funciona">
+  <div class="draw3d"><canvas class="c3d" data-scene="book" aria-label="Dibujo en 3D: ¿Cómo funciona? Órdenes y libro" role="img"></canvas></div>
+  <div>
+    <h2>¿Cómo funciona? Órdenes y libro</h2>
+    <p>Hay dos tipos básicos de órdenes. La orden límite espera en un precio ("compro, pero solo a este precio"). La orden a mercado no espera ("compro ya, al precio que haya"). Las órdenes que esperan forman el libro de órdenes, también llamado DOM o profundidad de mercado.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Arriba del precio esperan los que quieren vender; abajo, los que quieren comprar.</li><li>Las órdenes a mercado se comen a las que esperan. Cuando se acaban las de un precio, se pasa al siguiente.</li><li>Orden iceberg: enseña solo una parte pequeña y esconde el resto.</li></ul>
+    <p class="warn"><b>Ojo:</b> Lo que se ve en el libro se puede cancelar en cualquier momento. Una orden esperando es una intención, no un trade.</p>
+  </div>
+</article>
+<article class="topic reveal" id="niveles">
+  <div class="draw3d"><canvas class="c3d" data-scene="levels" aria-label="Dibujo en 3D: Niveles" role="img"></canvas></div>
+  <div>
+    <h2>Niveles</h2>
+    <p>Un nivel es un precio donde ya pasó algo importante y donde mucha gente está mirando. Soporte es un piso donde suelen aparecer compradores; resistencia es un techo donde suelen aparecer vendedores.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Máximo y mínimo del día anterior y de la semana.</li><li>Rango de apertura y la sesión de la noche.</li><li>POC, VAH y VAL del volume profile.</li><li>Zonas donde salió un movimiento fuerte (order blocks).</li></ul>
+    <p class="warn"><b>Ojo:</b> Un nivel no es una pared garantizada: es el lugar donde conviene mirar el order flow antes de decidir.</p>
+  </div>
+</article>
+<article class="topic reveal" id="subasta">
+  <div class="draw3d"><canvas class="c3d" data-scene="auction" aria-label="Dibujo en 3D: El mercado es una subasta" role="img"></canvas></div>
+  <div>
+    <h2>El mercado es una subasta</h2>
+    <p>El precio sube y baja buscando dónde hay gente dispuesta a negociar. Cuando compradores y vendedores están de acuerdo, se mueve en un rango (balance). Cuando dejan de estarlo, sale del rango a buscar un precio nuevo (desbalance o tendencia).</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>En balance se suele operar desde los extremos hacia el centro.</li><li>En desbalance se suele operar a favor del movimiento.</li><li>Si sale del rango y vuelve a entrar, la ruptura falló (subasta fallida).</li></ul>
+    <p class="warn"><b>Ojo:</b> Lo primero es saber en cuál de los dos estás: la estrategia cambia por completo.</p>
+  </div>
+</article>
+<article class="topic reveal" id="volume-profile">
+  <div class="draw3d"><canvas class="c3d" data-scene="vprofile" aria-label="Dibujo en 3D: Volume profile (perfil de volumen)" role="img"></canvas></div>
+  <div>
+    <h2>Volume profile (perfil de volumen)</h2>
+    <p>Es un histograma acostado que muestra cuánto se negoció en cada precio, en lugar de cuánto se negoció en cada minuto.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>POC: el precio con más volumen. Actúa como imán.</li><li>Value area: la zona donde se hizo cerca del 70 % del volumen.</li><li>VAH y VAL: el borde de arriba y el borde de abajo de esa zona.</li><li>Zonas con poco volumen: el precio suele atravesarlas rápido.</li></ul>
+    <p class="warn"><b>Ojo:</b> El perfil cambia según desde dónde hasta dónde lo midas. Di siempre qué sesión o qué tramo estás mirando.</p>
+  </div>
+</article>
+<article class="topic reveal" id="tpo">
+  <div class="draw3d"><canvas class="c3d" data-scene="tpo" aria-label="Dibujo en 3D: TPO (Market Profile)" role="img"></canvas></div>
+  <div>
+    <h2>TPO (Market Profile)</h2>
+    <p>TPO significa "precio y oportunidad en el tiempo". Parecido al volume profile, pero cuenta tiempo en vez de contratos: cada letra es un bloque de 30 minutos en el que el precio pasó por ahí.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Muchas letras en un precio: el mercado aceptó ese precio.</li><li>Colas de una sola letra en los extremos: rechazo rápido.</li><li>Initial Balance (IB): el rango de la primera hora (letras A y B).</li><li>Forma de campana: día en balance. Forma alargada y delgada: día de tendencia.</li></ul>
+    <p class="warn"><b>Ojo:</b> El TPO dice cuánto tiempo estuvo el precio en un sitio, no cuánto se negoció. Se complementa con el volumen.</p>
+  </div>
+</article>
+<article class="topic reveal" id="bookmap">
+  <div class="draw3d"><canvas class="c3d" data-scene="bookmap" aria-label="Dibujo en 3D: Bookmap (mapa de calor)" role="img"></canvas></div>
+  <div>
+    <h2>Bookmap (mapa de calor)</h2>
+    <p>Bookmap es un programa que pinta las órdenes que esperan en el libro a lo largo del tiempo, como un mapa de calor. Las ejecuciones aparecen encima como bolitas.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Franjas muy brillantes: muchas órdenes esperando en ese precio.</li><li>Bolitas grandes: mucho volumen ejecutado en poco tiempo.</li><li>Un muro que aguanta los golpes: posible absorción.</li><li>Un muro que desaparece justo antes de que llegue el precio: era solo apariencia.</li></ul>
+    <p class="warn"><b>Ojo:</b> No todas las franjas brillantes son reales. Importa lo que pasa cuando el precio llega.</p>
+  </div>
+</article>
+<article class="topic reveal" id="gex">
+  <div class="draw3d"><canvas class="c3d" data-scene="gex" aria-label="Dibujo en 3D: Niveles GEX" role="img"></canvas></div>
+  <div>
+    <h2>Niveles GEX</h2>
+    <p>GEX significa "exposición gamma". Es un cálculo sobre las opciones que intenta estimar en qué precios los creadores de mercado tendrían que comprar o vender para cubrirse.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Call wall: el strike con más gamma de calls. Suele mirarse como resistencia.</li><li>Put wall: el strike con más gamma de puts. Suele mirarse como soporte.</li><li>Gamma flip: el precio donde el gamma total cambia de signo.</li><li>Gamma positivo: los movimientos tienden a frenarse. Gamma negativo: tienden a acelerarse.</li></ul>
+    <p class="warn"><b>Ojo:</b> Es un modelo con suposiciones (no se ve la posición real de nadie) y cada proveedor lo calcula distinto. Úsalo como una zona para mirar, no como señal.</p>
+  </div>
+</article>
+<article class="topic reveal" id="big-trades">
+  <div class="draw3d"><canvas class="c3d" data-scene="bigtrades" aria-label="Dibujo en 3D: Big trades" role="img"></canvas></div>
+  <div>
+    <h2>Big trades</h2>
+    <p>Son órdenes muy grandes ejecutadas, dibujadas como bolas sobre el gráfico: más grande la bola, más contratos. El filtro (por ejemplo, desde 30 o 60 contratos) lo eliges tú según el mercado.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Bola grande y el precio avanza a su favor: esa agresión tiene resultado.</li><li>Bola grande y el precio no avanza: alguien la está absorbiendo.</li><li>Varias juntas en un nivel importante: ahí hay pelea de verdad.</li></ul>
+    <p class="warn"><b>Ojo:</b> Una bola sola no es señal. Mira dónde salió y qué hizo el precio después.</p>
+  </div>
+</article>
+<article class="topic reveal" id="footprint">
+  <div class="draw3d"><canvas class="c3d" data-scene="footprint" aria-label="Dibujo en 3D: Footprint" role="img"></canvas></div>
+  <div>
+    <h2>Footprint</h2>
+    <p>Es una vela abierta por dentro. En cada precio muestra dos números: a la izquierda, lo que se vendió a mercado; a la derecha, lo que se compró a mercado.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Se comparan en diagonal: la venta de un precio contra la compra del precio de arriba.</li><li>El número enorme de un lado en un extremo puede ser agresión o absorción: depende de si el precio siguió.</li><li>La fila con más volumen de la vela es su POC.</li></ul>
+    <p class="warn"><b>Ojo:</b> Tiene muchísima información. Empieza mirándolo solo cuando el precio llega a tu nivel.</p>
+  </div>
+</article>
+<article class="topic reveal" id="imbalance">
+  <div class="draw3d"><canvas class="c3d" data-scene="imbalance" aria-label="Dibujo en 3D: Imbalance (desequilibrio)" role="img"></canvas></div>
+  <div>
+    <h2>Imbalance (desequilibrio)</h2>
+    <p>Hay imbalance cuando en el footprint un lado es mucho más grande que el otro en la comparación diagonal. Muchos programas usan 300 % (tres veces más) como ajuste.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Un imbalance suelto dice poco.</li><li>Tres o más seguidos se llaman apilados (stacked) y marcan una zona con mucha agresión.</li><li>Si el precio vuelve a esa zona, se mira si la defienden.</li></ul>
+    <p class="warn"><b>Ojo:</b> El porcentaje es un ajuste de la herramienta: con otro ajuste verás otras señales.</p>
+  </div>
+</article>
+<article class="topic reveal" id="delta">
+  <div class="draw3d"><canvas class="c3d" data-scene="delta" aria-label="Dibujo en 3D: Delta" role="img"></canvas></div>
+  <div>
+    <h2>Delta</h2>
+    <p>Delta es la resta: compras a mercado menos ventas a mercado. Positivo: hubo más prisa por comprar. Negativo: más prisa por vender.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Delta positivo y vela verde: el esfuerzo dio resultado.</li><li>Delta muy positivo y vela roja o pequeña: posible absorción de los compradores.</li><li>Cambio de signo en tu nivel (delta flip): puede ser el giro.</li></ul>
+    <p class="warn"><b>Ojo:</b> El delta no mide las órdenes que esperaban, solo quién tuvo prisa.</p>
+  </div>
+</article>
+<article class="topic reveal" id="cvd">
+  <div class="draw3d"><canvas class="c3d" data-scene="cvd" aria-label="Dibujo en 3D: CVD (delta acumulado)" role="img"></canvas></div>
+  <div>
+    <h2>CVD (delta acumulado)</h2>
+    <p>Es el delta sumado vela tras vela. Se dibuja como una línea al lado del precio.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Precio y CVD suben juntos: la subida tiene respaldo.</li><li>El precio sube pero el CVD baja: divergencia, algo no cuadra.</li><li>Sirve para comparar esfuerzo contra resultado.</li></ul>
+    <p class="warn"><b>Ojo:</b> Una divergencia puede durar mucho. No entres solo por verla.</p>
+  </div>
+</article>
+<article class="topic reveal" id="absorcion">
+  <div class="draw3d"><canvas class="c3d" data-scene="absorb" aria-label="Dibujo en 3D: Absorción, agresión y agotamiento" role="img"></canvas></div>
+  <div>
+    <h2>Absorción, agresión y agotamiento</h2>
+    <p>Son las tres cosas que más se buscan. Absorción: muchos empujan y el precio no avanza porque alguien recibe todo. Agresión: empujan y el precio sí se mueve. Agotamiento: cada vez empujan menos.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Absorción en un extremo: aviso de posible giro.</li><li>Agresión después de la absorción, hacia el otro lado: confirmación.</li><li>Agotamiento: velas y volumen cada vez más pequeños al llegar al nivel.</li></ul>
+    <p class="warn"><b>Ojo:</b> La absorción sola no basta: espera a que el otro lado tome el control.</p>
+  </div>
+</article>
+<article class="topic reveal" id="speed-of-tape">
+  <div class="draw3d"><canvas class="c3d" data-scene="tape" aria-label="Dibujo en 3D: Speed of tape (velocidad)" role="img"></canvas></div>
+  <div>
+    <h2>Speed of tape (velocidad)</h2>
+    <p>La cinta (time and sales) es la lista de trades uno por uno. La velocidad de la cinta mide qué tan rápido están entrando.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Se acelera al romper un nivel: hay interés real.</li><li>Ruptura lenta y sin ganas: más riesgo de que falle.</li><li>Acelerón enorme sin que el precio avance: absorción.</li></ul>
+    <p class="warn"><b>Ojo:</b> Lo "rápido" depende del mercado y de la hora: compáralo con lo normal de ese momento.</p>
+  </div>
+</article>
+<article class="topic reveal" id="vwap">
+  <div class="draw3d"><canvas class="c3d" data-scene="vwap" aria-label="Dibujo en 3D: VWAP" role="img"></canvas></div>
+  <div>
+    <h2>VWAP</h2>
+    <p>Es el precio promedio del día teniendo en cuenta el volumen. Muchos grandes lo usan como referencia de caro o barato.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Precio por encima del VWAP: los compradores mandan en el día.</li><li>Por debajo: mandan los vendedores.</li><li>Muy lejos del VWAP: cuidado con perseguir el movimiento.</li></ul>
+    <p class="warn"><b>Ojo:</b> Es un promedio: va detrás del precio.</p>
+  </div>
+</article>
+<article class="topic reveal" id="cot">
+  <div class="draw3d"><canvas class="c3d" data-scene="cot" aria-label="Dibujo en 3D: COT (posiciones de los grandes)" role="img"></canvas></div>
+  <div>
+    <h2>COT (posiciones de los grandes)</h2>
+    <p>Es un reporte semanal de la CFTC de Estados Unidos con las posiciones en futuros de distintos grupos de participantes. Sale normalmente los viernes con datos del martes anterior.</p>
+    <h4>Cómo se lee</h4>
+    <ul><li>Se mira cómo cambian las posiciones semana a semana, no un número suelto.</li><li>Da una idea de fondo para la semana, no una entrada.</li></ul>
+    <p class="warn"><b>Ojo:</b> Llega con retraso. No sirve para decidir un scalp.</p>
+  </div>
+</article>
+<p class="no-hit" hidden>No encontré ese tema. Prueba con otra palabra.</p>
+<section id="glosario">
+  <h2>Glosario rápido</h2>
+  <div class="glos"><div><b>Ask / Bid</b>Mejor precio al que alguien vende / compra ahora mismo.</div><div><b>Spread</b>La diferencia entre el ask y el bid.</div><div><b>Tick</b>El movimiento mínimo del precio. En NQ son 0,25 puntos.</div><div><b>Liquidez</b>Órdenes esperando. Con mucha liquidez cuesta más mover el precio.</div><div><b>Slippage</b>Entrar a un precio peor del que querías.</div><div><b>Stop loss</b>La salida que limita la pérdida.</div><div><b>Break-even</b>Mover el stop a tu entrada para no perder en ese trade.</div><div><b>Squeeze</b>Los atrapados de un lado cierran a la fuerza y empujan el precio en contra.</div><div><b>Sweep (barrida)</b>El precio pasa un máximo o mínimo, activa órdenes y regresa.</div><div><b>Order block</b>Zona desde donde salió un movimiento fuerte.</div><div><b>IB (Initial Balance)</b>El rango de la primera hora de la sesión.</div><div><b>R (riesgo)</b>Lo que arriesgas en un trade. Ganar 2R es ganar el doble.</div></div>
+</section>
+</main>
+<nav class="page-nav" aria-label="Secciones"></nav>
+<footer class="wrap foot"><p>Material educativo. No es asesoría financiera ni señales. Los dibujos son ejemplos inventados para explicar la idea, no datos reales del mercado.</p></footer>
+<script src="app.js?v=18"></script>
+<script src="hub3d.js?v=1"></script>
+<script>
+(function () {
+  var q = document.getElementById('q'), all = [].slice.call(document.querySelectorAll('.topic')), none = document.querySelector('.no-hit');
+  function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  q.addEventListener('input', function () {
+    var v = plain(q.value.trim()), n = 0;
+    all.forEach(function (a) { a.hidden = !!v && plain(a.textContent).indexOf(v) < 0; if (!a.hidden) { n++; a.classList.add('in'); } });
+    none.hidden = !v || n > 0;
+  });
+  document.querySelector('.chips').addEventListener('click', function () { q.value = ''; q.dispatchEvent(new Event('input')); });
+})();
+</script>
+</body>
+</html>

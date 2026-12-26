@@ -5,26 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICT y CRT con order flow · Guía Order Flow</title>
 <link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="fx.css?v=5">
+<link rel="stylesheet" href="hub.css?v=1">
 </head>
 <body>
+<div id="intro" aria-hidden="true"><svg><line x1="12%" y1="0" x2="12%" y2="100%"/><line x1="30%" y1="0" x2="30%" y2="100%"/><line x1="50%" y1="0" x2="50%" y2="100%"/><line x1="70%" y1="0" x2="70%" y2="100%"/><line x1="88%" y1="0" x2="88%" y2="100%"/><line x1="0" y1="28%" x2="100%" y2="28%"/><line x1="0" y1="50%" x2="100%" y2="50%"/><line x1="0" y1="72%" x2="100%" y2="72%"/><line x1="0" y1="0" x2="100%" y2="100%"/><line x1="100%" y1="0" x2="0" y2="100%"/><circle cx="50%" cy="50%" r="22%"/><circle cx="50%" cy="50%" r="34%"/></svg><div class="word"><span style="--i:0">I</span><span style="--i:1">C</span><span style="--i:2">T</span><span style="--i:3">&nbsp;</span><span style="--i:4">·</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">R</span><span style="--i:8">T</span></div></div>
 <div id="progress"></div>
 <header class="topbar"></header>
 
-<section class="page-hero">
-  <p class="crumbs reveal">Apartado</p>
-  <h1>ICT y CRT con order flow</h1>
-  <p class="lead reveal">ICT y CRT dicen dónde puede pasar algo. El order flow dice cuándo entrar.</p>
+<section class="prism-hero">
+  <canvas id="prism" data-words="ICT|CRT" aria-hidden="true"></canvas>
+  <div class="prism-copy">
+    <h1>ICT y CRT con order flow</h1>
+    <p>ICT y CRT dicen dónde puede pasar algo. El order flow dice cuándo entrar.</p>
+    <a class="pill" href="#mapa">Explorar ↓</a>
+  </div>
 </section>
-<main><section class="wrap"><div class="vcards">
-    <a class="card reveal" href="ict.html"><img src="media/ic01_poster.jpg" alt=""><div><h3>Mi modelo de entrada: ICT con order flow</h3><p>Cómo combino ICT con order flow</p><span class="tag">9 momentos · 16 min</span></div></a>
-    <a class="card reveal" href="orderblocks.html"><img src="media/ob01_poster.jpg" alt=""><div><h3>Los mejores order blocks, con order flow</h3><p>Cómo identificar los mejores order blocks (Sup Dimi) · audio en inglés, subtítulos en español</p><span class="tag">6 momentos · 14 min</span></div></a>
-    <a class="card reveal" href="crt.html"><img src="media/crt06.jpg" alt=""><div><h3>CRT con order flow</h3><p>CRT + Order Flow (Sup Dimi, webinar de ATAS) · en capturas</p><span class="tag">14 capturas explicadas</span></div></a>
-</div></section></main>
+<main>
+<section class="wrap">
+  <h2 class="reveal">Míralo en 3D</h2>
+  <p class="sub reveal">Toca un botón.</p>
+  <div class="stage3d reveal">
+    <div class="tabs3d"><button type="button" data-show="block" data-say="Un order block es la zona desde donde salió un movimiento fuerte. Cuando el precio regresa a esa zona, se mira el order flow: si ahí vuelven los compradores, hay entrada." class="on">Order block</button><button type="button" data-show="crt" data-say="CRT usa tres velas: la primera marca un rango, la segunda barre un extremo y regresa, y la tercera se mueve hacia el otro lado.">CRT</button></div>
+    <canvas class="c3d big" data-scene="block" data-fixed="1"></canvas>
+    <p class="say3d" aria-live="polite">Un order block es la zona desde donde salió un movimiento fuerte. Cuando el precio regresa a esa zona, se mira el order flow: si ahí vuelven los compradores, hay entrada.</p>
+    <small>Arrastra el dibujo para girarlo.</small>
+  </div>
+</section>
+<section class="wrap" id="mapa">
+  <h2 class="reveal">Elige tu camino</h2>
+  <div class="map3d">
+    <a href="ict.html" class="card3d tilt reveal"><canvas class="c3d" data-scene="block" data-labels="off"></canvas><div><span class="n">01</span><h3>Mi modelo de entrada: ICT con order flow</h3><p>Cómo combino ICT con order flow. 9 momentos · 16 min.</p><span class="go">Entrar →</span></div></a>
+    <a href="orderblocks.html" class="card3d tilt reveal"><canvas class="c3d" data-scene="absorb" data-labels="off"></canvas><div><span class="n">02</span><h3>Los mejores order blocks</h3><p>Cómo identificar los buenos (Sup Dimi). Audio en inglés, subtítulos en español. 6 momentos · 14 min.</p><span class="go">Entrar →</span></div></a>
+    <a href="crt.html" class="card3d tilt reveal"><canvas class="c3d" data-scene="crt" data-labels="off"></canvas><div><span class="n">03</span><h3>CRT con order flow</h3><p>CRT + Order Flow (Sup Dimi, webinar de ATAS). 14 capturas explicadas.</p><span class="go">Entrar →</span></div></a>
+  </div>
+</section>
+</main>
 <nav class="page-nav" aria-label="Secciones"></nav>
 <footer class="wrap foot">
   <p>Fragmentos de videos de sus respectivos autores, reunidos para estudiar. Los subtítulos salen de una transcripción automática y pueden tener errores. No es asesoría financiera.</p>
 </footer>
 <script src="variado.js?v=14"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
+<script src="hub3d.js?v=1"></script>
 </body>
 </html>

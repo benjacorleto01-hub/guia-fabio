@@ -47,6 +47,7 @@
     fabio: ['#0fbf6a', '#4533d6', '#00a3c4'],
     ict: ['#e0a100', '#e8395f', '#6a2bd9'],
     variado: ['#8b3dff', '#ff2e7e', '#1f6fff'],
+    info: ['#1f8bff', '#8b3dff', '#00c9a7'],
     home: ['#ff2e7e', '#5b2bff', '#00c9a7']
   };
   function palette() { return PALETTES[body.dataset.section] || PALETTES.home; }
@@ -125,8 +126,8 @@
       var step = Math.max(40, w / 18);
       for (var i = step / 2; i < w; i += step) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); }
       for (var j = step / 2; j < h; j += step) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
-      var words = ['ORDER', 'FLOW'];
-      if (w / h > 2) words = ['ORDERFLOW'];
+      var words = (c.dataset.words || 'ORDER|FLOW').split('|');
+      if (w / h > 2) words = [words.join(c.dataset.words ? ' ' : '')];
       x.fillStyle = 'rgb(255,0,0)'; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.globalCompositeOperation = 'lighter';
       var fs = 100; x.font = '900 100px "Segoe UI Black","Segoe UI",system-ui,sans-serif';
@@ -153,7 +154,7 @@
     var el = document.getElementById('intro');
     if (!el) return;
     var seen = false;
-    try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
+    try { var key = 'intro:' + here; seen = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
     if (seen) { el.remove(); return; }
     function done() { el.classList.add('out'); body.classList.remove('no-scroll'); setTimeout(function () { el.remove(); }, 900); }
     body.classList.add('no-scroll');
@@ -401,20 +402,4 @@
     set(mode); requestAnimationFrame(frame);
   })();
 
-  /* ---------- transición entre páginas ---------- */
-  var wipe = document.createElement('div');
-  wipe.id = 'wipe'; wipe.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
-  body.appendChild(wipe);
-  try { if (sessionStorage.getItem('wipe') === '1') { sessionStorage.removeItem('wipe'); wipe.className = 'out'; } } catch (e) {}
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
-    var href = a.getAttribute('href');
-    if (!/^[\w-]+\.html$/.test(href) || href === here) return;
-    e.preventDefault();
-    try { sessionStorage.setItem('wipe', '1'); } catch (x) {}
-    wipe.className = 'in';
-    setTimeout(function () { location.href = href; }, 480);
-  });
-  addEventListener('pageshow', function (e) { if (e.persisted) wipe.className = ''; });
 })();

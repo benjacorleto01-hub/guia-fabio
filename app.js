@@ -36,6 +36,10 @@
       ['checklist.html', 'Checklist'],
       ['ideas.html', 'Ideas']
     ],
+    info: [
+      ['info.html', 'Biblioteca de order flow'],
+      ['ideas.html', 'Ideas']
+    ],
     ict: [
       ['ictcrt.html', 'Resumen'],
       ['ict.html', 'Modelo ICT + order flow'],
@@ -65,6 +69,7 @@
         '<a href="fabio.html"' + (section === 'fabio' ? ' class="on"' : '') + '>Fabio<span class="long"> Valentini</span></a>' +
         '<a href="ictcrt.html"' + (section === 'ict' ? ' class="on"' : '') + '>ICT · CRT</a>' +
         '<a href="variado.html"' + (section === 'variado' ? ' class="on"' : '') + '>Variado</a>' +
+        '<a href="info.html"' + (section === 'info' ? ' class="on"' : '') + '><span class="long">Más información</span><span class="short">+ Info</span></a>' +
       '</div>' +
       '<button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>' +
       '<nav>' + PAGES.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('') + '</nav>' +
@@ -536,11 +541,93 @@
   add(); setInterval(add, 600);
 })();
 
+/* ---------- cambio de página en 3D con una frase ----------
+   Va aquí (y no en fx.js) para tapar la página nueva desde el primer momento. */
+(function () {
+  var FRASES = [
+    'No risk, no money.',
+    'Protege tu capital primero.',
+    'La paciencia también es una posición.',
+    'Sin confirmación no hay trade.',
+    'Planifica el trade. Opera el plan.',
+    'Un stop pequeño hoy te deja operar mañana.',
+    'No persigas el precio: espéralo.',
+    'Disciplina antes que dinero.',
+    'El mercado paga a quien sabe esperar.',
+    'Perder poco también es ganar.',
+    'Opera lo que ves, no lo que quieres.',
+    'El volumen habla. Escúchalo.'
+  ];
+  var css = document.createElement('style');
+  css.textContent = '#warp{position:fixed;inset:0;z-index:290;display:none;place-items:center;perspective:1100px;cursor:pointer}' +
+    '#warp.in,#warp.hold,#warp.out{display:grid}' +
+    '#warp i{position:absolute;top:0;bottom:0;width:20.2%;backface-visibility:hidden;background:linear-gradient(180deg,#1b0f3d,#07060d 55%,#08231f);border-left:1px solid rgba(255,255,255,.16)}' +
+    '#warp i:nth-of-type(1){left:0}#warp i:nth-of-type(2){left:20%}#warp i:nth-of-type(3){left:40%}#warp i:nth-of-type(4){left:60%}#warp i:nth-of-type(5){left:80%}' +
+    '#warp.in i{animation:flipIn .45s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--n)*55ms)}' +
+    '#warp.out i{animation:flipOut .5s cubic-bezier(.7,0,.3,1) both;animation-delay:calc(var(--n)*55ms)}' +
+    '@keyframes flipIn{from{transform:rotateY(-92deg) translateZ(300px);opacity:0}to{transform:none;opacity:1}}' +
+    '@keyframes flipOut{from{transform:none;opacity:1}to{transform:rotateY(92deg) translateZ(300px);opacity:0}}' +
+    '#warp .mid{position:relative;text-align:center;padding:0 24px;transform-style:preserve-3d}' +
+    '#warp.in .mid{animation:midIn .55s .12s cubic-bezier(.2,.8,.2,1) both}' +
+    '#warp.out .mid{animation:midOut .4s ease-in both}' +
+    '@keyframes midIn{from{opacity:0;transform:translateZ(-700px) rotateX(50deg)}to{opacity:1;transform:none}}' +
+    '@keyframes midOut{to{opacity:0;transform:translateZ(500px)}}' +
+    '#warp .cube{width:84px;height:84px;margin:0 auto 54px;position:relative;transform-style:preserve-3d;animation:spin 2.2s linear infinite}' +
+    '#warp .cube b{backface-visibility:hidden;position:absolute;inset:0;border:2px solid rgba(255,255,255,.75);border-radius:12px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff}' +
+    '#warp .cube b:nth-child(1){transform:translateZ(42px);background:rgba(46,230,160,.55)}' +
+    '#warp .cube b:nth-child(2){transform:rotateY(180deg) translateZ(42px);background:rgba(255,46,126,.55)}' +
+    '#warp .cube b:nth-child(3){transform:rotateY(90deg) translateZ(42px);background:rgba(139,61,255,.55)}' +
+    '#warp .cube b:nth-child(4){transform:rotateY(-90deg) translateZ(42px);background:rgba(41,182,255,.55)}' +
+    '#warp .cube b:nth-child(5){transform:rotateX(90deg) translateZ(42px);background:rgba(255,212,59,.55)}' +
+    '#warp .cube b:nth-child(6){transform:rotateX(-90deg) translateZ(42px);background:rgba(255,255,255,.2)}' +
+    '@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}' +
+    '#warp p{margin:0 auto;max-width:720px;font-size:clamp(24px,4.6vw,50px);line-height:1.15;font-weight:900;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 0 #8b3dff,0 2px 0 #7a32e6,0 3px 0 #6a2bd0,0 4px 0 #5a24b8,0 14px 30px rgba(0,0,0,.8)}' +
+    '#warp small{display:block;margin-top:18px;letter-spacing:.3em;font-size:11px;font-weight:800;color:#7ff0c5}';
+  document.head.appendChild(css);
+  var w = document.createElement('div');
+  w.id = 'warp';
+  w.innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<i style="--n:' + n + '"></i>'; }).join('') +
+    '<div class="mid"><div class="cube"><b>▲</b><b>▼</b><b>$</b><b>Δ</b><b></b><b></b></div><p></p><small>TTS COMMUNITY</small></div>';
+  document.body.appendChild(w);
+  var say = w.querySelector('p'), leaving = null, timer = 0;
+  function out() {
+    clearTimeout(timer);
+    w.className = 'out';
+    timer = setTimeout(function () { w.className = ''; }, 800);
+  }
+  var phrase = null;
+  try { phrase = sessionStorage.getItem('warp'); sessionStorage.removeItem('warp'); } catch (e) {}
+  // si la página estrena su introducción, la frase sale dentro de ella
+  var intro = document.getElementById('intro'), seen = false;
+  try { seen = sessionStorage.getItem('intro:' + (location.pathname.split('/').pop() || 'index.html').toLowerCase()) === '1'; } catch (e) {}
+  if (phrase && intro && !seen) {
+    var q = document.createElement('div'); q.className = 'intro-say'; q.textContent = phrase; intro.appendChild(q);
+  } else if (phrase) { say.textContent = phrase; w.className = 'hold'; timer = setTimeout(out, 900); }
+  w.addEventListener('click', function () { if (leaving) location.href = leaving; else out(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+    var href = a.getAttribute('href');
+    var now = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (now.indexOf('.') < 0) now += '.html';
+    if (!/^[\w-]+\.html$/.test(href) || href === now) return;
+    e.preventDefault();
+    var n, last = -1;
+    try { last = +localStorage.getItem('frase'); } catch (x) {}
+    do { n = Math.floor(Math.random() * FRASES.length); } while (n === last);
+    try { localStorage.setItem('frase', n); sessionStorage.setItem('warp', FRASES[n]); } catch (x) {}
+    say.textContent = FRASES[n];
+    leaving = href; clearTimeout(timer); w.className = 'in';
+    timer = setTimeout(function () { location.href = href; }, 1100);
+  });
+  addEventListener('pageshow', function (e) { if (e.persisted) { w.className = ''; leaving = null; } });
+})();
+
 /* ---------- capa visual (fx.css + fx.js) ---------- */
 (function () {
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=5';
   l.onload = l.onerror = function () { var e = document.createElement('script'); e.src = 'explain.js?v=1';
-    e.onload = e.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=6'; document.body.appendChild(s); };
+    e.onload = e.onerror = function () { var s = document.createElement('script'); s.src = 'fx.js?v=7'; document.body.appendChild(s); };
     document.body.appendChild(e); };
   document.head.appendChild(l);
 })();
