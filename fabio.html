@@ -6,12 +6,23 @@
 <title>Fabio Valentini · Guía Order Flow</title>
 <link rel="stylesheet" href="style.css?v=14">
 <link rel="stylesheet" href="fx.css?v=6">
-<link rel="stylesheet" href="hub.css?v=1">
+<link rel="stylesheet" href="hub.css?v=2">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><svg><line x1="12%" y1="0" x2="12%" y2="100%"/><line x1="30%" y1="0" x2="30%" y2="100%"/><line x1="50%" y1="0" x2="50%" y2="100%"/><line x1="70%" y1="0" x2="70%" y2="100%"/><line x1="88%" y1="0" x2="88%" y2="100%"/><line x1="0" y1="28%" x2="100%" y2="28%"/><line x1="0" y1="50%" x2="100%" y2="50%"/><line x1="0" y1="72%" x2="100%" y2="72%"/><line x1="0" y1="0" x2="100%" y2="100%"/><line x1="100%" y1="0" x2="0" y2="100%"/><circle cx="50%" cy="50%" r="22%"/><circle cx="50%" cy="50%" r="34%"/></svg><div class="word"><span style="--i:0">F</span><span style="--i:1">A</span><span style="--i:2">B</span><span style="--i:3">I</span><span style="--i:4">O</span></div></div>
 <div id="progress"></div>
 <header class="topbar"></header>
+
+<section id="cine" class="cine" aria-label="Recorrido 3D por las ideas de Fabio">
+  <div class="cine-pin">
+    <canvas aria-hidden="true"></canvas>
+    <ul class="cine-list"><li>Order flow</li><li>Profile framing</li><li>Scalping en Nasdaq</li></ul>
+    <div class="cine-tag" aria-live="polite"></div>
+    <div class="cine-hint">Baja para entrar ↓</div>
+    <div class="cine-bar" aria-hidden="true"><i></i></div>
+    <button type="button" class="cine-skip">Saltar recorrido</button>
+  </div>
+</section>
 
 <section class="prism-hero">
   <canvas id="prism" data-words="FABIO|VALENTINI" aria-hidden="true"></canvas>
@@ -108,5 +119,6 @@
 <script src="subs3.js?v=14"></script>
 <script src="app.js?v=19"></script>
 <script src="hub3d.js?v=2"></script>
+<script src="cine.js?v=1"></script>
 </body>
 </html>
